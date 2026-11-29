@@ -100,6 +100,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 | 接一个新游戏，定义地图和动作 | [适配器接口与示例](docs/adapters.md) |
 | 理解调度、动作恢复和会话取舍 | [架构设计](DESIGN.md) |
 | 看真实模型在哪些地图通过、失败，以及每步耗时 | [实验方法与结果](docs/experiments.md) |
+| 验证直播自主游玩：发呆、回应观众、说到做到、恢复、成本 | [直播验证](docs/stream-eval.md) |
 | 检查某一局的模型请求数、每一步的游戏结果 | [逐局索引](benchmarks/data/episodes.json) · [逐步原始状态摘录](benchmarks/data/native-steps.jsonl) |
 
 默认游戏状态保存在 `state/`，运行状态、会话和轨迹保存在 `data/`。可用 `GAMEAGENT_ROOT` 和 `GAMEAGENT_HOME` 指定项目内两个不同且互不包含的目录。监控读取相同的 `GAMEAGENT_HOME`。行动期间每轮模型判断结束后，以新采样开始下一轮，游戏持续执行已接单的动作。现场关键变化可以中止过期判断。需要定期复核相同空闲现场时，可将 `GAMEAGENT_INTERVAL` 设为正秒数。
