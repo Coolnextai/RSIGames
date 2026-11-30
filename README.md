@@ -1,107 +1,94 @@
-# GameAgent
+# General-Purpose AI Gameplay Framework
 
-GameAgent 是一个可接入不同游戏的本地 LLM 运行时。游戏适配器提供玩家能获得的现场信息、目标与可选动作，模型决定下一步，游戏回执记录实际结果。仓库内可以启动最小沙盒，也可以让模型玩 Gymnasium 的 Taxi-v4 和 MiniGrid 的多种关卡。
+**通用 AI 打游戏框架**让语言模型在游戏里观察局面、选择动作，并从游戏返回的结果决定下一步。换一款游戏时，开发者只需告诉框架两件事：玩家能看到什么，以及一个动作怎样在游戏中执行。仓库里的出租车和迷宫示例共用同一套决策循环。
 
-![GameAgent 在 Taxi-v4 中接客并到站](docs/media/taxi-demo.gif)
+[游戏案例](#游戏案例) · [快速开始](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [实验记录](docs/experiments.md)
 
-*早期 Taxi-v4 现场演示。DeepSeek 在第 2 步接到乘客，第 11 步送达，全程 13 次模型请求。录像对应的原生轨迹为 `demo/live`。画面由 Gymnasium 渲染。* [实测记录](docs/experiments.md) · [Gymnasium 许可](docs/licenses/gymnasium.txt)
+## 游戏案例
 
-## 最新实测
+**Taxi-v4 · 乘客中途改目的地**  
+乘客上车后把目的地从 Y 改成了 B。模型从下一次观察读到新站点，调整路线，把乘客送到 B。DeepSeek Flash 在 seed 42 的这一局执行了 10 个游戏动作，发起了 10 次模型请求。可以按下文的命令在本机逐步回放这局行程。
 
-2026-11-26，用 DeepSeek Flash 通过同一个启动入口各跑一局。**Taxi 4 局全部送达，MiniGrid 5 关全部通关，共 169 个原生动作。**
+![早期 Taxi-v4 演示：出租车驶向乘客，接客后前往目的地](docs/media/taxi-demo.gif)
 
-| 场景 | Seed | 原生步数 | 模型请求 | 用时（秒） | 原生结果 |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Taxi · 晴天 | 11 | 16 | 16 | 24.65 | 送达，达到最短步数 |
-| Taxi · 晴天 | 33 | 9 | 9 | 17.78 | 送达，达到最短步数 |
-| Taxi · 雨天 | 23 | 18 | 18 | 28.41 | 偏离一次后仍送达 |
-| Taxi · 乘客途中改目的地 | 42 | 10 | 10 | 14.65 | 从 Y 改到 B，送到 B |
-| MiniGrid · DoorKey 6×6 | 31 | 11 | 9 | 16.49 | 通关 |
-| MiniGrid · LavaCrossing S9N2 | 107 | 28 | 32 | 53.23 | 通关 |
-| MiniGrid · UnlockPickup | 19 | 20 | 18 | 28.66 | 通关 |
-| MiniGrid · Dynamic Obstacles 6×6 | 29 | 19 | 22 | 33.63 | 通关 |
-| MiniGrid · MultiRoom N4-S5 | 73 | 38 | 41 | 65.94 | 通关 |
+*上图为另一局早期演示（seed 7）：出租车在第 2 步接客，第 11 步送达。画面由 Gymnasium 渲染。* [轨迹与实验条件](docs/experiments.md) · [素材许可](docs/licenses/gymnasium.txt)
 
-两次 MiniGrid 提交违反了动作 ID 与编号的二选一要求。工具拒绝时游戏状态未推进，模型调整后继续通关。每个场景只跑了一局，场景设置、奖励与原生回执见[实测记录](docs/experiments.md)和[逐局数据](benchmarks/data/episodes.json)。
+**MiniGrid · 拿钥匙、开门、到达目标**  
+在 DoorKey 6×6 的 seed 31 中，模型可以查看全图、朝向和背包，选择转身、前进或与物体交互。它用了 9 次模型请求、11 个游戏动作完成任务。同一适配器也有穿越熔岩通道、躲避移动障碍和探索多个房间的通关记录。[MiniGrid 适配器](adapters/doorworld.py) · [逐局数据](benchmarks/data/episodes.json)
+
+后续游戏案例视频将在这里更新。
+
+### 如何读这些结果
+
+上游于 2026-11-26 用 DeepSeek Flash 记录了以下 9 局，每个场景与种子组合运行一次。表中的步数按游戏引擎实际执行的动作计数。
+
+| 游戏 | 场景（seed） | 原生步数 | 结果 |
+| --- | --- | ---: | --- |
+| Taxi-v4 | 晴天（11 / 33） | 16 / 9 | 两局均以最短步数送达 |
+| Taxi-v4 | 雨天（23） | 18 | 偏离路线一次后送达 |
+| Taxi-v4 | 乘客改址（42） | 10 | 送至新站点 B |
+| MiniGrid | DoorKey（31） / UnlockPickup（19） | 11 / 20 | 两局均完成任务 |
+| MiniGrid | LavaCrossing（107） / Dynamic Obstacles（29） / MultiRoom（73） | 28 / 19 / 38 | 三局均抵达目标 |
+
+归档也保留了失败的尝试。例如在另一组固定地图的 LavaGap 测试中，常规适配器的 10 局有 8 局通关，另 2 局用完了 35 步。可以对照每一步的位置和朝向，检查模型从哪个岔口开始绕远。[实验方法与结果](docs/experiments.md) · [原生动作记录](benchmarks/data/native-steps.jsonl)
 
 ## 快速开始
 
-支持 macOS 和 Linux。准备 Python 3.9+、Node.js 24+ 和 npm。MiniGrid 示例与历史回放使用 Python 3.12。
+支持 macOS 和 Linux。运行框架需要 Python 3.9+、Node.js 24+ 和 npm。以下游戏示例和回放使用 Python 3.12。
 
 ```sh
-git clone https://github.com/JunyeZzzz/gameagent.git
-cd gameagent
-(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
-python3 -m unittest discover -s tests -v
-node --test tests/test_*.mjs
-```
-
-以上测试使用本地模拟模型，覆盖真实的模型客户端、工具调用、执行回执、跨轮状态和监控查询。连接实际模型时，先在当前终端设置 `GAMEAGENT_API_KEY` 或 `DEEPSEEK_API_KEY`。默认模型 ID 为 `deepseek-flash`，默认服务为 `https://api.deepseek.com`。兼容流式 Chat Completions 和工具调用的服务可通过 `GAMEAGENT_MODEL_URL` 与 `GAMEAGENT_MODEL` 配置。
-
-实时决策在 DeepSeek 官方端点显式使用快速回复模式。请求达到输出上限却没有给出动作时，运行时保留会话，读取新现场后继续判断。运行记录中的 `output_limit` 表示本轮输出不完整。[DeepSeek 模式说明](https://api-docs.deepseek.com/guides/thinking_mode/)
-
-模型可以在观察时给出本轮公开判断并保持当前状态。一次性目标完成后，模型可引用本局最后一步的成功回执，进入持续观察。观察器仍采样，当前运行在目标或游戏会话变化后恢复决策。换目标时，上一目标已有的回执会标为历史信息，新要求的动作须取得新的证据。对于“保持跟随”等持续性目标，模型在动作执行过程中继续复核。
-
-```sh
-mkdir -p local
-world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
-cp state/fixture.json "$world/fixture.json"
-GAMEAGENT_ROOT="$world" python3 run.py
-```
-
-沙盒从位置 0 出发，目标是位置 3。到达目标后进程会等待；按 Ctrl+C 停止。运行 `python3 run.py --once` 可在默认环境执行一个观察与决策周期。另开终端，在同一项目根目录运行 `python3 monitor.py` 并访问它打印的本机地址，可查看每轮观察、模型公开输出、工具调用和游戏回执。单轮可能包含多个模型请求。
-
-## 让模型玩 Taxi-v4
-
-沿用快速开始配置的模型密钥，使用 Python 3.12 安装游戏依赖。
-
-```sh
+git clone https://github.com/Coolnextai/general-purpose-ai-gameplay-framework.git
+cd general-purpose-ai-gameplay-framework
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
+```
+
+### 回放一局已有记录
+
+安装游戏依赖后即可离线回放，无需模型密钥。下面的命令会在 Taxi-v4 中重新执行乘客改址那局的动作，并将结果与归档逐步核对。省略 `--episode` 可校验全部 62 局、1,050 个原生动作。
+
+```sh
+.venv/bin/python benchmarks/replay.py --episode live-20261126/taxi-redirect-42
+```
+
+### 让模型自己玩一局
+
+先安装模型客户端依赖，在当前终端设置 `GAMEAGENT_API_KEY` 或 `DEEPSEEK_API_KEY`。默认服务为 DeepSeek，模型 ID 为 `deepseek-flash`。其他支持流式 Chat Completions 和工具调用的服务可通过 `GAMEAGENT_MODEL_URL` 与 `GAMEAGENT_MODEL` 配置。
+
+```sh
+(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
 mkdir -p local
 world=$(mktemp -d "$PWD/local/taxi.XXXXXX")
 cp examples/taxi/episode.json "$world/episode.json"
 GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
 ```
 
-默认从晴天 seed 11 开始。每局用新的状态目录，可在启动前修改 `seed`，或设置 `is_rainy`、`fickle_passenger` 来测试雨天或改目的地。适配器给出一格一格的动作和到当前站点的路线首步，乘客改站后按原生观察刷新。 [Taxi-v4 环境说明](https://gymnasium.farama.org/environments/toy_text/taxi/)
-
-## 让模型玩 MiniGrid
-
-在项目根目录用 Python 3.12 安装示例依赖，使用上面设置的模型密钥启动。
+默认是晴天、seed 11。要改玩迷宫，在项目根目录为新的一局创建状态目录，换用 DoorKey 配置和适配器即可。
 
 ```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r examples/minigrid/requirements.txt
-mkdir -p local
 world=$(mktemp -d "$PWD/local/minigrid.XXXXXX")
 cp examples/minigrid/worlds/door-key-b.json "$world/episode.json"
 GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 ```
 
-模型需要转身、拾取钥匙、开门并走到目标。换用 `door-key-8x8.json` 或 `lava-gap-24.json`，可以在新局里观察大地图和熔岩岔路上的选择。该示例使用 MiniGrid 的全图观察，提供朝向、面前地块、背包、原生动作和到已知地标的路线首步。
+另开终端，在同一项目根目录运行 `python3 monitor.py`，打开它打印的本机地址，即可查看模型每轮看到的现场、选择的动作和游戏回执。按 Ctrl+C 结束运行。
 
-已安装示例依赖后，可在本机逐步核对归档中的 62 局、1,050 个游戏动作。回放可以离线运行，无需模型密钥。
+## 接入自己的游戏
+
+新建 `adapters/<名称>.py`，实现两个函数，再用 `python3 run.py --adapter <名称>` 启动。最小的可运行示例是一个从位置 0 走到位置 3 的沙盒。[沙盒源码](adapters/sandbox.py) · [完整适配器协议](docs/adapters.md)
+
+| 接口 | 游戏适配器负责什么 |
+| --- | --- |
+| `observe(root)` | 返回当前目标、玩家可见的信息和可选动作，附上游戏会话、状态版本和快照有效期。例如，乘客改址后要更新目的地与版本。 |
+| `act(root, intent)` | 执行前复核会话和版本，按意图 ID 去重，再从游戏读取实际结果。例如，只有引擎确认乘客在目标站下车，才能记录送达。 |
+
+模型思考期间，观察进程会继续采样。动作完成后，运行时读取新现场再做下一次选择。开发适配器时，可以用本地模拟模型运行以下检查，覆盖工具调用、动作回执、跨轮状态和监控查询。[架构设计](DESIGN.md)
 
 ```sh
-.venv/bin/python benchmarks/replay.py
-.venv/bin/python benchmarks/replay.py --episode live-20261126/taxi-redirect-42
+.venv/bin/python -m unittest discover -s tests -v
+node --test tests/test_*.mjs
 ```
 
-## 一次行动如何发生
+## 项目来源
 
-1. Python 从适配器读取带会话、版本和有效期的快照，附上最近已确认的动作。
-2. 持久运行的 Pi 客户端把目标、事实、候选动作发给模型。模型可刷新观察、等待，或提交一个动作。地图导航提供到地标的下一步，模型仍可选择任一原生动作。
-3. 运行时校验当前快照并持久化意图。适配器调用游戏，回传完成、失败或仍待确认的证据。待确认期间保留意图，防止重复执行。
-4. 独立观察进程在模型推理和游戏执行期间持续采样。重要变化会唤起新决策，动作完成会打断过时的模型请求。当前采样写入 `perception.json`，逐轮事件写入 SQLite。
-
-| 想做的事 | 入口 |
-| --- | --- |
-| 接一个新游戏，定义地图和动作 | [适配器接口与示例](docs/adapters.md) |
-| 理解调度、动作恢复和会话取舍 | [架构设计](DESIGN.md) |
-| 看真实模型在哪些地图通过、失败，以及每步耗时 | [实验方法与结果](docs/experiments.md) |
-| 检查某一局的模型请求数、每一步的游戏结果 | [逐局索引](benchmarks/data/episodes.json) · [逐步原始状态摘录](benchmarks/data/native-steps.jsonl) |
-
-默认游戏状态保存在 `state/`，运行状态、会话和轨迹保存在 `data/`。可用 `GAMEAGENT_ROOT` 和 `GAMEAGENT_HOME` 指定项目内两个不同且互不包含的目录。监控读取相同的 `GAMEAGENT_HOME`。行动期间每轮模型判断结束后，以新采样开始下一轮，游戏持续执行已接单的动作。现场关键变化可以中止过期判断。需要定期复核相同空闲现场时，可将 `GAMEAGENT_INTERVAL` 设为正秒数。
-
-当前实测覆盖有结构化观察和离散动作的短局游戏。开放世界中的自主选目标、持续操控载具和高频实时响应仍待验证。
+本仓库由 Coolnextai 从 [JunyeZzzz/GameAgent](https://github.com/JunyeZzzz/gameagent) 派生。感谢上游作者提供运行时、游戏适配器和可回放的实验数据。
