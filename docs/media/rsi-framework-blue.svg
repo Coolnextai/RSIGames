@@ -1,29 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1010" viewBox="0 0 1400 1010" role="img" aria-labelledby="title desc">
-<title id="title">RSIGames 游戏智能体训练架构：三层循环</title>
-<desc id="desc">第一层单局运行：游戏适配器由开发者实现，运行时独立采样现场、由模型从候选中选择动作，提交前复核并以游戏回执确认结果，全程记录可回放。第二层跨局学习：从对局轨迹提出经验、用反例修订、冻结复测并做成对评测，下一局在场景匹配时把经验附加给模型。第三层递归改进为规划中，用评测结果改进提出和筛选经验的方法。</desc>
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A15AF"/></marker>
-<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A45D9"/></marker>
-<marker id="d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8FAE"/></marker>
-</defs>
-<rect x="0" y="0" width="1400" height="1010" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
+<title id="title">RSIGames 游戏智能体训练架构：单局运行与跨局学习</title>
+<desc id="desc">单局运行层从游戏读取现场并确认每步动作。跨局学习与递归改进层从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。</desc>
+<rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
 <text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames  /  ARCHITECTURE</text>
 <text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">玩游戏：从单局决策到跨局学习</text>
-<rect x="1150" y="30" width="22" height="14" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
-<text x="1182" y="43" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#DAD9FB" text-anchor="start">已实现</text>
-<rect x="1150" y="56" width="22" height="14" rx="3" fill="none" stroke="#DAD9FB" stroke-width="1.3" stroke-dasharray="4 3"/>
-<text x="1182" y="69" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#DAD9FB" text-anchor="start">规划中</text>
-<rect x="1150" y="82" width="22" height="14" rx="3" fill="#FFC71F" stroke="none" stroke-width="1.5"/>
-<text x="1182" y="95" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#DAD9FB" text-anchor="start">接入时编写（游戏适配器）</text>
-<text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">三层循环：每一步由游戏核实动作，每一轮从对局中提炼经验，每一代改进学习方法。</text>
+<text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">单局记录动作和结果。跨局用这些记录修订经验，再用评测反馈改进学习方法。</text>
 <rect x="40" y="180" width="1320" height="412" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
 <circle cx="82" cy="226" r="18" fill="#1A15AF"/>
 <text x="82" y="232" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
 <text x="110" y="235" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">单局运行</text>
 <text x="64" y="272" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">每一步 · 秒级</text>
-<rect x="64" y="288" width="57" height="26" rx="13" fill="#E6E5FB" stroke="none" stroke-width="1.5"/>
-<text x="92.5" y="306" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="600" fill="#4A45D9" text-anchor="middle">已实现</text>
 <line x1="232" y1="202" x2="232" y2="570" stroke="#E4E5F3" stroke-width="1.5"/>
 <text x="248" y="211" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="600" fill="#6E7393" text-anchor="start" letter-spacing="2">游戏侧</text>
 <text x="724" y="211" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="600" fill="#6E7393" text-anchor="start" letter-spacing="2">运行时 · 框架提供</text>
@@ -38,8 +25,10 @@
 <text x="284" y="361" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">你的游戏</text>
 <text x="266" y="456" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">原生状态、奖励</text>
 <text x="266" y="478" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">和终局判定</text>
-<polyline points="420,352 450,352" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="452,384 422,384" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="420,352 450,352" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="450,352 441,356.5 441,347.5" fill="#1A15AF"/>
+<polyline points="452,384 422,384" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="422,384 431,379.5 431,388.5" fill="#1A15AF"/>
 <rect x="454" y="224" width="200" height="268" rx="10" fill="#FFF9E3" stroke="#F2B400" stroke-width="2.4"/>
 <rect x="472" y="240" width="83" height="26" rx="13" fill="#FFC71F" stroke="none" stroke-width="1.5"/>
 <text x="513.5" y="258" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="700" fill="#14117A" text-anchor="middle">接入时编写</text>
@@ -64,32 +53,38 @@
 <text x="1068" y="431" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">模型决策</text>
 <text x="1068" y="457" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">任意 OpenAI 兼容模型</text>
 <text x="1068" y="479" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">只能从当前候选中选一个</text>
-<polyline points="656,270 720,270" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="656,270 720,270" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="720,270 711,274.5 711,265.5" fill="#1A15AF"/>
 <rect x="653.9" y="247" width="70.19999999999999" height="21" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <text x="689" y="260" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15" font-weight="600" fill="#1A15AF" text-anchor="middle">observe</text>
-<polyline points="1012,270 1046,270" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="1193,320 1193,394" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="1012,270 1046,270" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1046,270 1037,274.5 1037,265.5" fill="#1A15AF"/>
+<polyline points="1193,320 1193,394" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1193,394 1188.5,385 1197.5,385" fill="#1A15AF"/>
 <text x="1207" y="362" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">发起 / 中止本轮判断</text>
-<polyline points="1048,444 1014,444" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="722,430 658,430" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="1048,444 1014,444" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1014,444 1023,439.5 1023,448.5" fill="#1A15AF"/>
+<polyline points="722,430 658,430" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="658,430 667,425.5 667,434.5" fill="#1A15AF"/>
 <rect x="671.1" y="407" width="35.8" height="21" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <text x="689" y="420" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15" font-weight="600" fill="#1A15AF" text-anchor="middle">act</text>
-<polyline points="658,466 720,466" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="658,466 720,466" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="720,466 711,470.5 711,461.5" fill="#1A15AF"/>
 <rect x="670.0" y="473" width="38" height="21" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <text x="689" y="486" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="600" fill="#1A15AF" text-anchor="middle">回执</text>
 <text x="867" y="364" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="middle" font-style="italic">模型思考期间，观察照常进行</text>
-<polyline points="867,494 867,514" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="867,494 867,514" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="867,514 862.5,505 871.5,505" fill="#1A15AF"/>
 <rect x="248" y="518" width="782" height="50" rx="10" fill="#EEF0FB" stroke="#D5D7EF" stroke-width="1.5"/>
 <text x="268" y="549" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#14117A" text-anchor="start">追踪与回放</text>
 <text x="378" y="549" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">每轮快照、模型请求和游戏回执 → 监控页 · 逐步回放 · CI 复核</text>
-<rect x="40" y="622" width="1320" height="170" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
+<rect x="40" y="622" width="1320" height="232" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
 <circle cx="82" cy="668" r="18" fill="#1A15AF"/>
 <text x="82" y="674" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-<text x="110" y="677" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">跨局学习</text>
-<text x="64" y="714" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">每一轮 · 跨多局</text>
-<rect x="64" y="730" width="138.4" height="26" rx="13" fill="#E6E5FB" stroke="none" stroke-width="1.5"/>
-<text x="133.2" y="748" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="600" fill="#4A45D9" text-anchor="middle">已实现 · LavaGap</text>
-<line x1="232" y1="644" x2="232" y2="770" stroke="#E4E5F3" stroke-width="1.5"/>
+<text x="110" y="677" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">跨局学习与</text>
+<text x="110" y="710" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">递归改进</text>
+<text x="64" y="752" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">跨对局 · 跨轮次</text>
+<line x1="232" y1="644" x2="232" y2="832" stroke="#E4E5F3" stroke-width="1.5"/>
 <rect x="248" y="652" width="200" height="118" rx="10" fill="#F5F6FC" stroke="#CDCFE9" stroke-width="1.5"/>
 <text x="266" y="680" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#4A45D9" text-anchor="start">01</text>
 <text x="266" y="708" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#14117A" text-anchor="start">收集对局</text>
@@ -115,28 +110,22 @@
 <text x="1154" y="708" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#14117A" text-anchor="start">成对评测</text>
 <text x="1154" y="735" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">同地图、同预算</text>
 <text x="1154" y="757" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">比较有无经验的通关率</text>
-<polyline points="451,711.0 467,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="673,711.0 689,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="895,711.0 911,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="1117,711.0 1133,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<polyline points="348,570 348,648" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<polyline points="451,711.0 467,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="467,711 458,715.5 458,706.5" fill="#1A15AF"/>
+<polyline points="673,711.0 689,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="689,711 680,715.5 680,706.5" fill="#1A15AF"/>
+<polyline points="895,711.0 911,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="911,711 902,715.5 902,706.5" fill="#1A15AF"/>
+<polyline points="1117,711.0 1133,711.0" fill="none" stroke="#1A15AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1133,711 1124,715.5 1124,706.5" fill="#1A15AF"/>
+<polyline points="348,570 348,648" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="348,648 343.5,639 352.5,639" fill="#4A45D9"/>
 <text x="362" y="614" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">对局轨迹</text>
-<polyline points="1082,650 1082,496" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
-<text x="1096" y="540" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">下一局：场景匹配时</text>
-<text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">把经验附给模型</text>
-<rect x="40" y="822" width="1320" height="162" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
-<circle cx="82" cy="868" r="18" fill="#1A15AF"/>
-<text x="82" y="874" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="110" y="877" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">递归改进</text>
-<text x="64" y="914" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">每一代 · 跨多轮</text>
-<rect x="64" y="930" width="57" height="26" rx="13" fill="none" stroke="#8A8FAE" stroke-width="1.3" stroke-dasharray="5 4"/>
-<text x="92.5" y="948" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="600" fill="#5E6386" text-anchor="middle">规划中</text>
-<line x1="232" y1="844" x2="232" y2="962" stroke="#E4E5F3" stroke-width="1.5"/>
-<rect x="248" y="862" width="1088" height="86" rx="12" fill="#FAFAFE" stroke="#8A8FAE" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="272" y="897" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#14117A" text-anchor="start">用评测结果改进“怎样提出、筛选经验”</text>
-<text x="272" y="926" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">每一代记录来源、预算、提升与退步；成对评测通过后才启用，并保留回退版本。</text>
-<polyline points="1236,770 1236,858" fill="none" stroke="#8A8FAE" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#d)"/>
-<text x="1222" y="814" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#5E6386" text-anchor="end">评测结果与反例</text>
-<polyline points="570,860 570,772" fill="none" stroke="#8A8FAE" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#d)"/>
-<text x="584" y="814" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#5E6386" text-anchor="start">改进提取方法</text>
+<polyline points="1236,650 1236,580 1082,580 1082,496" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1082,496 1086.5,505 1077.5,505" fill="#4A45D9"/>
+<text x="1096" y="540" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">下一局遇到相同条件时</text>
+<text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">向模型提供验证过的规则</text>
+<polyline points="1236,772 1236,824 570,824 570,774" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="570,774 574.5,783 565.5,783" fill="#4A45D9"/>
+<text x="903" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="middle">下一轮用评测结果和反例改进规则的提出与筛选方法</text>
 </svg>
