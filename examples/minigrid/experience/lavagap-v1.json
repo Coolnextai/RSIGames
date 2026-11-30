@@ -1,0 +1,36 @@
+{
+  "version": "lavagap-v1",
+  "game": "MiniGrid-LavaGapS7-v0",
+  "training_episodes": [
+    "holdout/lava24",
+    "effects/lava24",
+    "repeat/base-01",
+    "repeat/base-02",
+    "repeat/base-03",
+    "repeat/base-04",
+    "repeat/base-05",
+    "repeat/base-06",
+    "repeat/base-07",
+    "repeat/base-08",
+    "repeat/base-09",
+    "repeat/base-10"
+  ],
+  "rules": [
+    {
+      "front_tile": "~",
+      "action": "forward",
+      "observed_outcome": "immediate_loss",
+      "evidence": [
+        {
+          "episode": "holdout/lava24",
+          "step": 2
+        },
+        {
+          "episode": "effects/lava24",
+          "step": 6
+        }
+      ],
+      "counterexamples": 0
+    }
+  ]
+}

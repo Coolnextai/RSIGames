@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1010" viewBox="0 0 1540 1010" role="img" aria-labelledby="title desc"><title id="title">通用 AI 打游戏框架：运行层与学习层</title><desc id="desc">左侧为 main 的六层运行架构。右侧为学习层。实线表示已实现的数据提取、冻结评估和可选提示，虚线表示规划中的技能与反射规则。</desc>
+<rect x="0" y="0" width="1540" height="1010" rx="0" fill="#faf9f5" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1540" height="9" rx="0" fill="#1149bc" stroke="none" stroke-width="1.7"/>
+<text x="52" y="55" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="650" fill="#1149bc">COOLNEXTAI    /    GENERAL-PURPOSE AI GAMEPLAY FRAMEWORK</text>
+<text x="50" y="120" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="52" font-weight="650" fill="#142635">运行架构与跨局学习</text>
+<text x="54" y="163" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="24" font-weight="400" fill="#485d68">用原生游戏回执提取经验，在新种子上验证，再按场景交给模型。</text>
+<polyline points="54,202 1485,202" stroke="#cad6df" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<text x="54" y="251" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="30" font-weight="650" fill="#142635">单局运行</text>
+<text x="222" y="250" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="19" font-weight="650" fill="#1149bc">已实现</text>
+<text x="918" y="251" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="30" font-weight="650" fill="#142635">跨局学习层</text>
+<text x="1127" y="250" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="19" font-weight="650" fill="#1149bc">首个实验 · LavaGap</text>
+<rect x="54" y="282" width="630" height="66" rx="8" fill="#ffffff" stroke="#cad6df" stroke-width="1.7"/>
+<text x="69" y="321" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L6</text>
+<text x="108" y="323" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">启动与配置层</text>
+<text x="252" y="322" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">选择适配器与模型，锁定会话目录。</text>
+<rect x="54" y="362" width="630" height="66" rx="8" fill="#ffffff" stroke="#cad6df" stroke-width="1.7"/>
+<text x="69" y="401" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L5</text>
+<text x="108" y="403" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">编排层</text>
+<text x="252" y="402" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">持续采样，决定何时发起、复核或中止一轮。</text>
+<rect x="54" y="442" width="630" height="66" rx="8" fill="#eaf1fd" stroke="#a5badc" stroke-width="1.7"/>
+<text x="69" y="481" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L4</text>
+<text x="108" y="483" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">模型决策层</text>
+<text x="252" y="482" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">读取现场、目标与候选动作，选择下一步。</text>
+<rect x="54" y="522" width="630" height="66" rx="8" fill="#eaf1fd" stroke="#a5badc" stroke-width="1.7"/>
+<text x="69" y="561" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L3</text>
+<text x="108" y="563" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">动作控制层</text>
+<text x="252" y="562" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">核对会话与有效期，持久化意图，匹配回执。</text>
+<rect x="54" y="602" width="630" height="66" rx="8" fill="#ffffff" stroke="#cad6df" stroke-width="1.7"/>
+<text x="69" y="641" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L2</text>
+<text x="108" y="643" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">游戏适配层</text>
+<text x="252" y="642" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">observe(root) 读取现场，act(root, intent) 执行动作。</text>
+<rect x="54" y="682" width="630" height="66" rx="8" fill="#ffffff" stroke="#cad6df" stroke-width="1.7"/>
+<text x="69" y="721" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L1</text>
+<text x="108" y="723" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">游戏环境层</text>
+<text x="252" y="722" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="400" fill="#485d68">原生游戏状态推进，产生奖励、终局或动作结果。</text>
+<rect x="918" y="282" width="568" height="465" rx="12" fill="#f2f6fc" stroke="#a5badc" stroke-width="1.7"/>
+<text x="943" y="326" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="23" font-weight="650" fill="#142635">从 12 局原生轨迹提取候选经验</text>
+<text x="943" y="362" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="18" font-weight="400" fill="#485d68">记录前方地块、动作、失败步号和同条件反例。</text>
+<polyline points="944,385 1460,385" stroke="#e4cdb6" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<text x="944" y="418" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="650" fill="#9b430c">输出到运行时</text>
+<rect x="943" y="442" width="516" height="65" rx="7" fill="#ffffff" stroke="#dfc6ac" stroke-width="1.7"/>
+<text x="959" y="470" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="20" font-weight="650" fill="#142635">冻结经验 · 已实现</text>
+<text x="959" y="493" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="400" fill="#485d68">可选提示：在匹配地块时附上历史失败证据。</text>
+<rect x="943" y="521" width="516" height="65" rx="7" fill="#fffaf2" stroke="#bb733d" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="959" y="549" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="20" font-weight="650" fill="#142635">技能 API 与反射规则 · 规划</text>
+<text x="959" y="573" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="400" fill="#485d68">把可复用动作或即时反应放到控制层。</text>
+<polyline points="944,611 1460,611" stroke="#e4cdb6" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<text x="943" y="647" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">冻结评估 · 已实现</text>
+<text x="943" y="682" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="18" font-weight="400" fill="#485d68">在 14 种未见布局上，逐步核对风险预测。</text>
+<text x="943" y="714" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="18" font-weight="400" fill="#485d68">同时比较无预警基线与适配器已有动作提示。</text>
+<polyline points="942,475 686,475" stroke="#1149bc" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<polygon points="686,475 696.0,480.0 696.0,470.0" fill="#1149bc"/>
+<text x="738" y="464" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="650" fill="#1149bc">情境提示</text>
+<polyline points="942,555 686,555" stroke="#9b430c" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 5"/>
+<polygon points="686,555 696.0,560.0 696.0,550.0" fill="#9b430c"/>
+<text x="738" y="544" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="650" fill="#9b430c">技能 / 反射</text>
+<polyline points="368,751 368,792" stroke="#1149bc" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<polygon points="368,792 373.0,782.0 363.0,782.0" fill="#1149bc"/>
+<rect x="54" y="793" width="630" height="80" rx="9" fill="#e7f0ff" stroke="#b8c8e4" stroke-width="1.7"/>
+<text x="72" y="826" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="20" font-weight="650" fill="#1149bc">当局证据</text>
+<text x="72" y="854" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="18" font-weight="400" fill="#142635">游戏回执、模型选择、原生动作轨迹和可复现回放。</text>
+<polyline points="686,835 1201,835 1201,751" stroke="#1149bc" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<polygon points="1201,751 1196.0,761.0 1206.0,761.0" fill="#1149bc"/>
+<text x="774" y="820" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="650" fill="#1149bc">回放、提取、对照</text>
+<polyline points="54,909 1486,909" stroke="#cad6df" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<text x="54" y="950" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="22" font-weight="650" fill="#142635">RSI 的验证问题</text>
+<text x="287" y="949" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="400" fill="#485d68">上一轮验证过的经验，能否帮助系统在新关卡中产生并筛选出更好的下一条经验？</text>
+<text x="54" y="987" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="400" fill="#485d68">实现入口  benchmarks/learning.py     /     启用提示  examples/minigrid/worlds/lava-gap-experience.json</text>
+</svg>

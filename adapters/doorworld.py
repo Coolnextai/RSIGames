@@ -3,8 +3,10 @@ Assume deterministic reset and native transitions for a fixed seed and version.
 Replaying short histories on each read costs time but keeps this one-user test isolated.
 If a receipt disagrees with a native replay its integrity takes precedence over progress.
 """
+from functools import lru_cache
 import json
 import os
+from pathlib import Path
 import time
 
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
@@ -341,6 +343,18 @@ def latest_receipt(steps):
                 native_actions=[step["action"] for step in native])
 
 
+@lru_cache(maxsize=1)
+def load_lavagap_experience():
+    path = Path(__file__).resolve().parents[1] / "examples/minigrid/experience/lavagap-v1.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def match_experience(knowledge, game, front_tile):
+    if knowledge["game"] != game:
+        return []
+    return [rule for rule in knowledge["rules"] if rule["front_tile"] == front_tile]
+
+
 def observe(root):
     run,env,obs = restore(root)
     try:
@@ -354,6 +368,11 @@ def observe(root):
         facts = {**view(obs,env,include_objects=True),"map_legend":LEGEND,"step":len(steps)}
         if isinstance(env.unwrapped, DynamicObstaclesEnv):
             facts["obstacles_move_each_action"] = True
+        if reason is None and run.get("experience") == "lavagap-v1":
+            knowledge = load_lavagap_experience()
+            matches = match_experience(knowledge, run["game"], facts["front_tile"])
+            if matches:
+                facts["prior_experience"] = {"version": knowledge["version"], "matches": matches}
         actions = choices(env, facts, obs["image"], obs["mission"])
         routes = {}
         if run["routes"]:
