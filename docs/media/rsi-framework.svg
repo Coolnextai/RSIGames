@@ -8,7 +8,7 @@
 <text x="54" y="251" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="30" font-weight="650" fill="#142635">单局运行</text>
 <text x="222" y="250" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="19" font-weight="650" fill="#1149bc">已实现</text>
 <text x="918" y="251" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="30" font-weight="650" fill="#142635">跨局学习层</text>
-<text x="1127" y="250" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="19" font-weight="650" fill="#1149bc">首个实验 · LavaGap</text>
+<text x="1127" y="250" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="19" font-weight="650" fill="#1149bc">训练示例 · LavaGap</text>
 <rect x="54" y="282" width="630" height="66" rx="8" fill="#ffffff" stroke="#cad6df" stroke-width="1.7"/>
 <text x="69" y="321" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="650" fill="#1149bc">L6</text>
 <text x="108" y="323" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="650" fill="#142635">启动与配置层</text>
@@ -63,7 +63,7 @@
 <polygon points="1201,751 1196.0,761.0 1206.0,761.0" fill="#1149bc"/>
 <text x="774" y="820" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="17" font-weight="650" fill="#1149bc">回放、提取、对照</text>
 <polyline points="54,909 1486,909" stroke="#cad6df" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
-<text x="54" y="950" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="22" font-weight="650" fill="#142635">RSI 的验证问题</text>
-<text x="287" y="949" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="400" fill="#485d68">上一轮验证过的经验，能否帮助系统在新关卡中产生并筛选出更好的下一条经验？</text>
+<text x="54" y="950" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="22" font-weight="650" fill="#142635">递归训练目标 · 规划</text>
+<text x="287" y="949" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="21" font-weight="400" fill="#485d68">用上一轮反例修订经验提取方法，在相同预算和新关卡上比较多代通关表现。</text>
 <text x="54" y="987" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="15" font-weight="400" fill="#485d68">实现入口  benchmarks/learning.py     /     启用提示  examples/minigrid/worlds/lava-gap-experience.json</text>
 </svg>

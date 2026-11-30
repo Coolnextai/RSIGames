@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="992" viewBox="0 0 1440 992" role="img" aria-labelledby="title desc"><title id="title">Respawn Lab RSI 游戏智能体训练框架</title><desc id="desc">游戏提供任务、观察、动作、结果与可复测起点。单局产生轨迹，跨局修订经验，用保留任务复测。虚线区域表示多代训练目标。</desc>
+<rect x="0" y="0" width="1440" height="992" rx="0" fill="#F8FAF6" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1440" height="184" rx="0" fill="#152F2A" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="56" y="48" fill="#A3D9B9" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="18">RESPAWN LAB   /   GAME AGENT TRAINING</text>
+<text x="54" y="113" fill="#FFFFFF" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="49">用 RSI 训练游戏智能体的通用框架</text>
+<text x="56" y="156" fill="#D0E6DA" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="23">从对局中提取规则，在新关卡复测，把验证过的经验带回下一局。</text>
+<text x="56" y="235" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="28">游戏接入</text>
+<text x="253" y="232" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="21">为每款游戏准备五项训练输入</text>
+<rect x="56" y="254" width="254" height="87" rx="9" fill="#E8EFE8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="73" y="290" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="24">任务目标</text>
+<text x="73" y="322" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">怎样算完成？</text>
+<rect x="324" y="254" width="254" height="87" rx="9" fill="#E8EFE8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="341" y="290" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="24">可见状态</text>
+<text x="341" y="322" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">行动前能看到什么？</text>
+<rect x="592" y="254" width="254" height="87" rx="9" fill="#E8EFE8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="609" y="290" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="24">合法动作</text>
+<text x="609" y="322" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">可以做什么？</text>
+<rect x="860" y="254" width="254" height="87" rx="9" fill="#E8EFE8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="877" y="290" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="24">游戏结果</text>
+<text x="877" y="322" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">这一步实际发生了什么？</text>
+<rect x="1128" y="254" width="254" height="87" rx="9" fill="#E8EFE8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1145" y="290" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="24">复测起点</text>
+<text x="1145" y="322" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">如何重开、留出新任务？</text>
+<path d="M56 370H1384" stroke="#B8CDC2" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="56" y="414" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="28">单局执行</text>
+<text x="56" y="446" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">编排层 · 控制层</text>
+<rect x="268" y="390" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="284" y="426" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">观察</text>
+<text x="284" y="458" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">读取当前游戏状态</text>
+<path d="M529 433h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="550" y="390" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="566" y="426" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">决策</text>
+<text x="566" y="458" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">根据目标与经验选择动作</text>
+<path d="M811 433h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="832" y="390" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="848" y="426" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">执行</text>
+<text x="848" y="458" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">检查并提交合法动作</text>
+<path d="M1093 433h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="1114" y="390" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="1130" y="426" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">回执</text>
+<text x="1130" y="458" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">记录动作及其原生结果</text>
+<path d="M1239 477v24H393v-18" stroke="#126747" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="m387 490 6 -8 6 8" fill="none" stroke="#126747" stroke-width="2"/>
+<rect x="651" y="487" width="335" height="28" rx="0" fill="#F8FAF6" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="676" y="508" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="17">下一步重新观察，直至本局结束</text>
+<text x="56" y="572" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="28">跨局学习</text>
+<text x="56" y="604" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">学习层 · 评估</text>
+<rect x="268" y="545" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="284" y="581" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">提取经验</text>
+<text x="284" y="613" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">从多局轨迹提出候选规则</text>
+<path d="M529 588h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="550" y="545" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="566" y="581" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">寻找反例</text>
+<text x="566" y="613" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">用训练记录修订触发条件</text>
+<path d="M811 588h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="832" y="545" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="848" y="581" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">冻结复测</text>
+<text x="848" y="613" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">在保留任务上与基线比较</text>
+<path d="M1093 588h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<rect x="1114" y="545" width="251" height="87" rx="9" fill="#FFFFFF" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="none"/>
+<text x="1130" y="581" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="25">下一局使用</text>
+<text x="1130" y="613" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="18">按条件向决策层提供提示</text>
+<rect x="56" y="668" width="1328" height="128" rx="12" fill="#E1EFE4" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="78" y="705" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="22">已验证   /   MiniGrid · LavaGap</text>
+<text x="78" y="750" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="28">“前进就预警”</text>
+<path d="M288 741h12m-6 -6 6 6 -6 6" fill="none" stroke="#126747" stroke-width="2.5"/>
+<text x="320" y="750" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="28">“面朝熔岩时前进才预警”</text>
+<text x="875" y="724" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="28">误报    546 → 0</text>
+<text x="875" y="758" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="21">两条规则均识别 47 / 47 次立即失败</text>
+<text x="78" y="782" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="17">同一批 1,806 个动作，覆盖 14 种未见布局。指标为单步风险预测。</text>
+<rect x="56" y="823" width="1328" height="126" rx="12" fill="#F8FAF6" stroke="#B8CDC2" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="78" y="861" fill="#126747" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="23">多代训练目标   /   递归自我改进</text>
+<text x="78" y="903" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="600" font-size="26">用上一轮的反例，改进下一轮提出和筛选经验的方法。</text>
+<text x="78" y="934" fill="#43645A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="19">当前由维护者审核固定提取器生成的经验。后续将用相同预算和全新关卡，比较不同代方法的通关率。</text>
+</svg>
