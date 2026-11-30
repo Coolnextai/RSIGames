@@ -8,7 +8,7 @@
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
+[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Model comparison](#model-comparison) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
 <a id="框架分层"></a>
 
@@ -31,6 +31,14 @@ In one LavaGap episode, the agent moved forward onto an empty tile, then forward
 ![Replay of two forward moves from the same LavaGap episode, followed by the revised rule and its held-out evaluation.](docs/media/lavagap-replay-en.gif)
 
 On 1,806 held-out actions, both rules detected all 47 immediate failures, while the revision reduced false alarms from 546 to 0. [Reproduce this example](docs/lavagap-evaluation.md)
+
+## Model comparison
+
+**Planned benchmark.** How often does each model win under the same conditions, and does a rule learned from earlier episodes help it win more often? MiniGrid LavaGap is the proposed first game. We can replay its maps and check each outcome directly in the game engine. We will select leading international and Chinese models available at the start of testing and publish their exact model IDs and test dates.
+
+- **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
+- **Test the effect of experience.** For LavaGap, the proposed first round uses four held-out maps and three pairs per map (24 episodes per model). In each pair, both runs receive the adapter’s usual hints. One also receives the frozen rule. Each run starts a fresh session.
+- **Publish the evidence.** For each model and condition, report wins out of episodes played, lava deaths and mean native steps. List timeouts and interrupted runs separately and link the per-episode records alongside the summary. [Paired gameplay runner](benchmarks/paired_play.py)
 
 ## Replay offline
 
