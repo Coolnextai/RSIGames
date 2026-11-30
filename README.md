@@ -10,22 +10,6 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 
 [Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
-## What changes after one failure?
-
-![Two recorded moves from MiniGrid LavaGap. Moving forward onto an empty tile is safe. Moving forward onto lava ends the episode. A rule that checks the tile ahead eliminates 546 false alarms on held-out actions.](docs/media/lavagap-replay-en.gif)
-
-In one archived episode the agent moved forward twice. The first move was safe. The second ended the game. Across 12 training episodes on that map, the action “forward” occurred in **154 steps that did not immediately fail**. The learning script uses those counterexamples to narrow the warning to a condition the agent can see before it acts: **moving forward while facing lava**.
-
-We froze the rule and scored it on the same 1,806 actions as two comparison methods, across 53 held-out seeds and 14 unseen layouts. The v0.1 learning tools cover [rule extraction and frozen retesting](benchmarks/learning.py), [optional decision hints](adapters/doorworld.py), and [paired gameplay evaluation](benchmarks/paired_play.py).
-
-| Immediate-failure predictor | Failures detected | False alarms |
-| --- | ---: | ---: |
-| Warn on any forward move | 47 / 47 | 546 |
-| Warn on a forward move facing lava | 47 / 47 | 0 |
-| Adapter’s built-in action-effect hint | 47 / 47 | 0 |
-
-These results measure one-step risk prediction. To measure whether a hint improves win rate, run the [paired gameplay evaluation](#measure-gameplay-outcomes) with a live model. [Frozen rule and source steps](examples/minigrid/experience/lavagap-v1.json) · [Extraction and scoring code](benchmarks/learning.py)
-
 <a id="框架分层"></a>
 
 ## Architecture
@@ -38,7 +22,15 @@ These results measure one-step risk prediction. To measure whether a hint improv
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
 | Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare wins, lava deaths and native steps. |
 
-[Evaluation notes (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsigames-v0.1-architecture.png)
+[LavaGap evaluation](docs/lavagap-evaluation.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsigames-v0.1-architecture.png)
+
+## How the Learning Agent revises a rule
+
+In one LavaGap episode, the agent moved forward onto an empty tile, then forward again into lava. The first move is a counterexample to “warn whenever the agent moves forward.” The offline learning script checks the tile before each recorded move and narrows the rule to **warn when moving forward into lava**.
+
+![Replay of two forward moves from the same LavaGap episode, followed by the revised rule and its held-out evaluation.](docs/media/lavagap-replay-en.gif)
+
+On 1,806 held-out actions, both rules detected all 47 immediate failures, while the revision reduced false alarms from 546 to 0. [Reproduce this example](docs/lavagap-evaluation.md)
 
 ## Replay offline
 
