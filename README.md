@@ -163,6 +163,4 @@ node --test tests/test_*.mjs
 
 ## 项目来源与许可
 
-本仓库由 Coolnextai 从 [JunyeZzzz/GameAgent](https://github.com/JunyeZzzz/gameagent) 派生。感谢上游作者提供运行时、游戏适配器、对局归档与学习层设计。Coolnextai 在此基础上提供 LavaGap 经验提取、冻结评测、可选决策提示和游戏控制层接入参考。
-
 仓库随附上游的 [Apache License 2.0](LICENSE)。游戏演示素材的相关依赖许可分别见 [Gymnasium](docs/licenses/gymnasium.txt) 和 [MiniGrid](docs/licenses/minigrid.txt)。各第三方控制层的源码与许可见对应项目。
