@@ -88,6 +88,18 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
       <p>对局录像待补充</p>
     </td>
   </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Grok</strong><br>xAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Llama</strong><br>Meta</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
 </table>
 
 - **统一条件。** 所有模型使用同一框架提交、地图、基础提示词和候选动作，每局的动作上限与时间上限也相同。
