@@ -6,31 +6,41 @@
 
 ## 游戏案例
 
-**Taxi-v4 · 乘客中途改目的地**  
-乘客上车后把目的地从 Y 改成了 B。模型从下一次观察读到新站点，调整路线，把乘客送到 B。DeepSeek Flash 在 seed 42 的这一局执行了 10 个游戏动作，发起了 10 次模型请求。可以按下文的命令在本机逐步回放这局行程。
+以下是计划展示的五款游戏。当前使用 Steam 商店封面占位，后续将在对应位置更新 AI 游玩视频。
 
-![早期 Taxi-v4 演示：出租车驶向乘客，接客后前往目的地](docs/media/taxi-demo.gif)
-
-*上图为另一局早期演示（seed 7）：出租车在第 2 步接客，第 11 步送达。画面由 Gymnasium 渲染。* [轨迹与实验条件](docs/experiments.md) · [素材许可](docs/licenses/gymnasium.txt)
-
-**MiniGrid · 拿钥匙、开门、到达目标**  
-在 DoorKey 6×6 的 seed 31 中，模型可以查看全图、朝向和背包，选择转身、前进或与物体交互。它用了 9 次模型请求、11 个游戏动作完成任务。同一适配器也有穿越熔岩通道、躲避移动障碍和探索多个房间的通关记录。[MiniGrid 适配器](adapters/doorworld.py) · [逐局数据](benchmarks/data/episodes.json)
-
-后续游戏案例视频将在这里更新。
-
-### 如何读这些结果
-
-上游于 2026-11-26 用 DeepSeek Flash 记录了以下 9 局，每个场景与种子组合运行一次。表中的步数按游戏引擎实际执行的动作计数。
-
-| 游戏 | 场景（seed） | 原生步数 | 结果 |
-| --- | --- | ---: | --- |
-| Taxi-v4 | 晴天（11 / 33） | 16 / 9 | 两局均以最短步数送达 |
-| Taxi-v4 | 雨天（23） | 18 | 偏离路线一次后送达 |
-| Taxi-v4 | 乘客改址（42） | 10 | 送至新站点 B |
-| MiniGrid | DoorKey（31） / UnlockPickup（19） | 11 / 20 | 两局均完成任务 |
-| MiniGrid | LavaCrossing（107） / Dynamic Obstacles（29） / MultiRoom（73） | 28 / 19 / 38 | 三局均抵达目标 |
-
-归档也保留了失败的尝试。例如在另一组固定地图的 LavaGap 测试中，常规适配器的 10 局有 8 局通关，另 2 局用完了 35 步。可以对照每一步的位置和朝向，检查模型从哪个岔口开始绕远。[实验方法与结果](docs/experiments.md) · [原生动作记录](benchmarks/data/native-steps.jsonl)
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>GTA V</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="Grand Theft Auto V 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>赛博朋克 2077</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>荒野大镖客 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>潜水员戴夫</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="DAVE THE DIVER 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>杀戮尖塔 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+    </td>
+  </tr>
+</table>
 
 ## 快速开始
 
