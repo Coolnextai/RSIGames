@@ -73,6 +73,23 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
       <p>Gameplay footage pending</p>
     </td>
   </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GLM</strong><br>Z.ai (Zhipu AI)</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>MiniMax</strong><br>MiniMax</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Step</strong><br>StepFun</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
 </table>
 
 - **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
