@@ -8,7 +8,7 @@
 
 ## 框架分层
 
-![RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架。策略 Agent 调用 LLM 选择动作。Learning Agent 从对局中提取和验证规则，将适用的经验反馈给策略 Agent，并根据评测改进下一轮规则提取。](docs/media/rsigames-v1-gameplay-framework-770ef822.png)
+![RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架。打游戏 Agent（Gameplay Agent）负责单局运行，其中的策略 Agent 调用 LLM 选择动作。Learning Agent 从对局中提取和验证规则，将适用的经验反馈给策略 Agent，并根据评测改进下一轮规则提取。](docs/media/rsigames-v1-gameplay-framework-49281aaa.png)
 
 | 能力 | 当前进展 |
 | --- | --- |
