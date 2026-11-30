@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
-<title id="title">RSIGames 游戏智能体训练架构：单局运行与跨局学习</title>
-<desc id="desc">单局运行层从游戏读取现场并确认每步动作。跨局学习与递归改进层从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。</desc>
+<title id="title">RSIGames v1.0 · 打游戏智能体如何从对局中学习</title>
+<desc id="desc">单局运行层从游戏读取现场并确认每步动作。跨局学习与递归改进层从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。游戏创作模块将在后续版本发布。</desc>
 <rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
 <text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames  /  ARCHITECTURE</text>
-<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">玩游戏：从单局决策到跨局学习</text>
-<text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">单局记录动作和结果。跨局用这些记录修订经验，再用评测反馈改进学习方法。</text>
+<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">v1.0 · 打游戏智能体如何从对局中学习</text>
+<text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">智能体在单局中选择动作，跨局用反例修订经验，再用评测结果改进学习方法。游戏创作模块将在后续版本发布。</text>
 <rect x="40" y="180" width="1320" height="412" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
 <circle cx="82" cy="226" r="18" fill="#1A15AF"/>
 <text x="82" y="232" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
