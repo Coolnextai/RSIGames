@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
 <title id="title">RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架</title>
-<desc id="desc">单局运行层从游戏读取现场并确认每步动作。跨局学习与递归改进层从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。游戏创作模块将在后续版本发布。</desc>
+<desc id="desc">策略 Agent 在单局中调用 LLM，根据目标和现场选择动作，并记录复核条件。Learning Agent 对应整个跨局学习与递归改进流程，从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。游戏创作模块将在后续版本发布。</desc>
 <rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
 <text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames  /  ARCHITECTURE</text>
@@ -43,16 +43,16 @@
 <text x="742" y="305" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">只保留最新快照</text>
 <rect x="1050" y="224" width="286" height="94" rx="10" fill="#F5F6FC" stroke="#CDCFE9" stroke-width="1.5"/>
 <text x="1068" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">编排循环</text>
-<text x="1068" y="283" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">决定何时请求模型判断</text>
+<text x="1068" y="283" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">决定何时唤起策略 Agent</text>
 <text x="1068" y="305" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">关键变化时中止过期判断</text>
 <rect x="724" y="398" width="286" height="94" rx="10" fill="#F5F6FC" stroke="#CDCFE9" stroke-width="1.5"/>
 <text x="742" y="431" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">动作控制</text>
 <text x="742" y="457" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">提交前复核会话、版本、有效期</text>
 <text x="742" y="479" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">先记意图，等游戏回执确认</text>
-<rect x="1050" y="398" width="286" height="94" rx="10" fill="#F5F6FC" stroke="#CDCFE9" stroke-width="1.5"/>
-<text x="1068" y="431" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">模型决策</text>
-<text x="1068" y="457" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">任意 OpenAI 兼容模型</text>
-<text x="1068" y="479" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">只能从当前候选中选一个</text>
+<rect x="1050" y="398" width="286" height="94" rx="10" fill="#EEF0FF" stroke="#7773D8" stroke-width="1.5"/>
+<text x="1068" y="431" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">策略 Agent</text>
+<text x="1068" y="457" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">LLM 根据目标与现场选择动作</text>
+<text x="1068" y="479" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">记录当前意图与复核条件</text>
 <polyline points="656,270 720,270" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="720,270 711,274.5 711,265.5" fill="#1A15AF"/>
 <rect x="653.9" y="247" width="70.19999999999999" height="21" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
@@ -83,7 +83,9 @@
 <text x="82" y="674" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
 <text x="110" y="677" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">跨局学习与</text>
 <text x="110" y="710" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14117A" text-anchor="start">递归改进</text>
-<text x="64" y="752" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">跨对局 · 跨轮次</text>
+<rect x="64" y="729" width="151" height="32" rx="8" fill="#EEF0FF" stroke="#7773D8"/>
+<text x="139.5" y="751" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#14117A" text-anchor="middle">Learning Agent</text>
+<text x="64" y="795" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#6E7393" text-anchor="start">跨对局 · 跨轮次</text>
 <line x1="232" y1="644" x2="232" y2="832" stroke="#E4E5F3" stroke-width="1.5"/>
 <rect x="248" y="652" width="200" height="118" rx="10" fill="#F5F6FC" stroke="#CDCFE9" stroke-width="1.5"/>
 <text x="266" y="680" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#4A45D9" text-anchor="start">01</text>
@@ -124,8 +126,8 @@
 <polyline points="1236,650 1236,580 1082,580 1082,496" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="1082,496 1086.5,505 1077.5,505" fill="#4A45D9"/>
 <text x="1096" y="540" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">下一局遇到相同条件时</text>
-<text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">向模型提供验证过的规则</text>
+<text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="start">向策略 Agent 提供已验证的规则</text>
 <polyline points="1236,772 1236,824 570,824 570,774" fill="none" stroke="#4A45D9" stroke-width="2.2" stroke-linejoin="round"/>
 <polygon points="570,774 574.5,783 565.5,783" fill="#4A45D9"/>
-<text x="903" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="middle">下一轮用评测结果和反例改进规则的提出与筛选方法</text>
+<text x="903" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#4A45D9" text-anchor="middle">Learning Agent 用评测结果和反例改进下一轮提取与筛选规则的方法</text>
 </svg>
