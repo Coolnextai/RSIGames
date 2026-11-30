@@ -1,4 +1,4 @@
-# RSI for Games
+# RSI Games
 
 **用 RSI 训练打游戏智能体的通用框架。**
 
@@ -8,7 +8,7 @@
 
 [免密钥看训练](#快速开始) · [让模型玩一局](#让模型自己玩一局) · [接入自己的游戏](#接入自己的游戏) · [贡献游戏适配器](#贡献游戏适配器)
 
-![RSI for Games 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
+![RSI Games 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
 
 | 当前可以做什么 | 覆盖范围 |
 | --- | --- |
@@ -30,8 +30,8 @@
 **想看智能体怎么学？** 用 Python 3.12 在本机重放失败、修订规则、比较误报，全程免模型密钥。想直接观察模型驾驶 Taxi，可在安装 Python 依赖后跳到[让模型自己玩一局](#让模型自己玩一局)。在 macOS 或 Linux 上运行：
 
 ```sh
-git clone https://github.com/Coolnextai/rsi-for-games.git
-cd rsi-for-games
+git clone https://github.com/Coolnextai/rsigames.git
+cd rsigames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
 .venv/bin/python benchmarks/learning.py --show-revision
@@ -79,6 +79,8 @@ node --test tests/test_*.mjs
 ```
 
 ## 框架分层
+
+![RSI Games 三层循环：单局中核实动作，跨局修订并复测经验，多代递归改进为规划目标。](docs/media/rsi-framework-blue.svg)
 
 | 对局中遇到的问题 | 框架怎样处理 |
 | --- | --- |
@@ -169,7 +171,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 
 从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
 
-欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/rsi-for-games/compare)
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/rsigames/compare)
 
 ## 项目来源与许可
 
