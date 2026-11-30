@@ -167,4 +167,4 @@ node --test tests/test_*.mjs
 
 ## 特别鸣谢
 
-感谢 [@JunyeZzzz](https://github.com/JunyeZzzz) 的参与和支持。
+感谢 [@JunyeZzzz](https://github.com/JunyeZzzz) 和 [@belfiore04](https://github.com/belfiore04) 的参与和支持。
