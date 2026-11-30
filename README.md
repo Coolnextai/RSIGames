@@ -6,7 +6,7 @@
 
 ## 游戏案例
 
-以下是计划展示的五款游戏。当前使用 Steam 商店封面占位，后续将在对应位置更新 AI 游玩视频。
+以下是计划展示的六款游戏。当前使用 Steam 商店封面占位，后续将在对应位置更新 AI 游玩视频。
 
 <table width="100%">
   <tr>
@@ -38,6 +38,12 @@
       <p><strong>杀戮尖塔 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 游戏封面" width="100%">
       <p>实机视频待补充</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>胡闹厨房 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 游戏封面" width="100%">
+      <p>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef 插件源码</a>（MIT）<br>读取厨房状态，通过虚拟手柄控制第二位厨师。</p>
     </td>
   </tr>
 </table>
