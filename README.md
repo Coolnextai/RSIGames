@@ -2,11 +2,13 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**An open-source framework for game-playing agents that learn from past episodes.** A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
+**An open-source framework for game-playing agents that learn from past episodes.**
 
 **Available in v0.1:** Taxi and MiniGrid gameplay, episode replay, LavaGap rule learning, and paired gameplay evaluation. Multi-generation recursive self-improvement (RSI) and game creation are on the [roadmap](#roadmap).
 
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Build an adapter](#build-an-adapter)
+A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
+
+[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
 ## What changes after one failure?
 
@@ -23,6 +25,20 @@ We froze the rule and scored it on the same 1,806 actions as two comparison meth
 | Adapter’s built-in action-effect hint | 47 / 47 | 0 |
 
 These results measure one-step risk prediction. To measure whether a hint improves win rate, run the [paired gameplay evaluation](#measure-gameplay-outcomes) with a live model. [Frozen rule and source steps](examples/minigrid/experience/lavagap-v1.json) · [Extraction and scoring code](benchmarks/learning.py)
+
+<a id="框架分层"></a>
+
+## Architecture
+
+![RSIGames v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+
+| Module | How it works in v0.1 |
+| --- | --- |
+| Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
+| Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
+| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare wins, lava deaths and native steps. |
+
+[Evaluation notes (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsigames-v0.1-architecture.png)
 
 ## Replay offline
 
@@ -73,14 +89,6 @@ With the live setup above, run one pair per map. Both arms receive the adapter�
 
 This configuration calls the model for eight episodes. Each pair uses the same map, model and budget, with a fresh session for each episode. The runner prints its output directory. After all pairs complete, inspect `report.json` for wins, lava deaths and native steps. [Paired evaluation code](benchmarks/paired_play.py)
 
-<a id="框架分层"></a>
-
-## Architecture
-
-![RSIGames v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
-
-The adapter owns game state and action semantics. The runtime keeps observing while the LLM decides and rechecks the session, state version and expiry before submitting an action. An acknowledgment from the game confirms the outcome. The Learning Agent in v0.1 runs as offline scripts with maintainer review. [Runtime design (中文)](DESIGN.md) · [Evaluation notes (中文)](docs/learning.md) · [Detailed architecture diagram (中文)](docs/media/rsigames-v0.1-architecture.png)
-
 ## Build an adapter
 
 Create `adapters/<name>.py` and implement two functions. The sandbox shows the complete path from a starting position of 0 to a goal of 3. [Sandbox source](adapters/sandbox.py) · [Adapter protocol (中文)](docs/adapters.md)
@@ -111,18 +119,56 @@ For learning or evaluation, also define reproducible starts, an outcome metric a
 - [ ] Windows support and remote adapters.
 - [ ] Game creation with playable levels revised from playtest outcomes.
 
-### Games seeking adapters
+## Games seeking adapters
 
-These are proposed tasks with third-party control references. The shipping examples are Taxi, MiniGrid and a local sandbox. Turn-based games are the easiest starting point for the current runtime. For real-time games, expose longer actions such as driving to a checkpoint and let the agent reassess progress while they run. [Illustrated game gallery (中文)](README.zh-CN.md#游戏案例)
+These six games are proposed integrations. Each card shows a task and a third-party control project developers can use as a starting point. Cover art comes from Steam. Gameplay footage will follow as adapters become available.
 
-| Game | Proposed task | Third-party control reference |
-| --- | --- | --- |
-| GTA V | Drive to a checkpoint on a new route | [ScriptHookVDotNet](https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA) |
-| Cyberpunk 2077 | Walk to a mission marker and measure detours | [WkMCP / CETBridge](https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge) |
-| Red Dead Redemption 2 | Reach a waypoint on horseback from different starts | [Cradle](https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2) |
-| Dave the Diver | Return to the surface with oxygen remaining | [Daves the Divers](https://github.com/masonan777/Daves-the-Diver-Coop-Mod) |
-| Slay the Spire 2 | Choose a card sequence and compare combat outcomes | [autoSpire](https://github.com/LightEnding/autoSpire) |
-| Overcooked! 2 | Coordinate two cooks to deliver orders on time | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin) |
+Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-based game such as Slay the Spire 2 is a practical first target. For real-time games, an adapter can expose longer actions such as driving to a checkpoint and let the agent reassess progress along the way. [Latency measurements and run records (中文)](docs/experiments.md)
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>GTA V</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA V cover art" width="100%">
+      <p><strong>Proposed task</strong> · Drive to a checkpoint and compare arrival rates on new routes.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a> (zlib)<br>Read the player’s position and send movement and driving inputs through .NET scripts in PC single-player mode.</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>Cyberpunk 2077</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 cover art" width="100%">
+      <p><strong>Proposed task</strong> · Walk to a mission marker and measure detour distance and travel time.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP / CETBridge</a> (MIT)<br>Use Cyber Engine Tweaks to read player position, health and inventory, or move the player to specific coordinates.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>Red Dead Redemption 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 cover art" width="100%">
+      <p><strong>Proposed task</strong> · Ride to a waypoint and compare arrival rates from different starting positions.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle</a> (MIT)<br>Choose actions from game frames and use keyboard and mouse inputs to move, mount and dismount.</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>Dave the Diver</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="Dave the Diver cover art" width="100%">
+      <p><strong>Proposed task</strong> · Return to the surface before oxygen runs out and record the safe-return rate.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a> (MIT)<br>This local co-op mod in development maps a second controller to swimming, dashing and firing a harpoon.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>Slay the Spire 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 cover art" width="100%">
+      <p><strong>Proposed task</strong> · Choose a card sequence and compare combat win rates across encounters.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a> (MIT)<br>Read the current run and use MCP to play cards, select rewards and choose a route.</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>Overcooked! 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 cover art" width="100%">
+      <p><strong>Proposed task</strong> · Coordinate two cooks to serve orders on time and compare completion rates in new kitchens.<br>Gameplay video pending</p>
+      <p>Third-party control reference · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef plugin</a> (MIT)<br>Read the kitchen state and control the second chef with a virtual gamepad.</p>
+    </td>
+  </tr>
+</table>
 
 ## Contribute
 
