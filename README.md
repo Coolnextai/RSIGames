@@ -2,9 +2,16 @@
 
 **用 RSI 训练打游戏智能体的通用框架。** 接入一款游戏，定义什么算成功，再让智能体从每一局的动作和结果中学习。框架把经验写成有适用条件、可回放验证的规则，供下一局决策使用。
 
-[运行训练示例](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [查看分层架构](#框架分层) · [游戏案例与控制层](#游戏案例)
+[免密钥看训练](#快速开始) · [让模型玩一局](#让模型自己玩一局) · [接入自己的游戏](#接入自己的游戏) · [贡献游戏适配器](#贡献游戏适配器)
 
 ![Respawn Lab 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
+
+| 当前可以做什么 | 覆盖范围 |
+| --- | --- |
+| 运行游戏 | Taxi-v4、MiniGrid 和本地沙盒已有适配器。归档的 Taxi 与 MiniGrid 对局支持逐步回放。 |
+| 跨局学习 | LavaGap 可从失败回执提取规则、冻结复测，并在下一局按条件给出提示。 |
+| 递归训练 | 多代自动修订经验提取方法、衡量各代通关表现，是后续开发目标。 |
+| 商业游戏 | 六款游戏正在征集适配器，每款已列出拟训练任务和第三方控制层参考。 |
 
 ## 训练流程
 
@@ -16,7 +23,7 @@
 
 ## 快速开始
 
-**离线复现**只需 Python 3.12 和游戏依赖，无需模型密钥或 Node.js。在 macOS 或 Linux 上运行：
+**想看智能体怎么学？** 用 Python 3.12 在本机重放失败、修订规则、比较误报，全程免模型密钥。想直接观察模型驾驶 Taxi，可在安装 Python 依赖后跳到[让模型自己玩一局](#让模型自己玩一局)。在 macOS 或 Linux 上运行：
 
 ```sh
 git clone https://github.com/Coolnextai/respawn-lab.git
@@ -26,7 +33,7 @@ python3.12 -m venv .venv
 .venv/bin/python benchmarks/learning.py --show-revision
 ```
 
-从输出里找 `first_counterexample`，可以定位推翻初始假设的那一步。末尾的 `action_only` 与 `frozen_experience` 两行比较修订前后的误报与漏报。
+从输出里找 `first_counterexample`，可以定位推翻初始假设的那一步。再看末尾表格里的两行预测结果：`action_only` 的 FP（误报）为 546，`frozen_experience` 的 FP 为 0，两者 FN（漏报）均为 0。
 
 | 想尝试什么 | 命令或入口 |
 | --- | --- |
@@ -47,7 +54,7 @@ python3.12 -m venv .venv
 | 修订经验：面朝熔岩才对前进发出预警 | 47 / 47 | 0 |
 | 独立对照：适配器原有的动作效果提示 | 47 / 47 | 0 |
 
-经验来自同一种子的 12 局。冻结后在 53 个种子、14 种未见布局上复测，三种方法判断同一批动作。修订后识别出全部 47 次立即失败，误报降到 0，与适配器已有提示持平。这项指标衡量单步风险预测。提示对通关率的影响需要另行评估。[数据与复现方法](docs/learning.md)
+经验来自同一种子的 12 局。冻结后在 53 个种子、14 种未见布局上复测，三种方法判断同一批动作。修订后识别出全部 47 次立即失败，误报降到 0，与适配器已有提示持平。这项指标衡量单步风险预测。要测提示是否帮助模型通关，可在相同地图和预算下运行[成对游玩评测](docs/learning.md#成对游玩评测)。[数据与复现方法](docs/learning.md)
 
 ## 接入自己的游戏
 
@@ -69,13 +76,21 @@ node --test tests/test_*.mjs
 
 ## 框架分层
 
-游戏环境产生事实，适配层将事实转成观察和回执。编排层决定何时请求或中止判断，模型决策层选择动作，控制层在提交前复核状态并确认执行结果。学习层跨越多局，把回执提炼为带来源的经验，在后续决策中按条件调用。
+| 对局中遇到的问题 | 框架怎样处理 |
+| --- | --- |
+| 模型还在思考，Taxi 乘客已经改了目的地 | 编排层持续采样。动作控制层在提交前再核对会话、状态版本和有效期，拒绝已经过期的选择。 |
+| 模型选了下车，乘客真的送到了吗？ | 适配器从游戏读回动作结果。可以在 Taxi 的原生状态、奖励和终局记录中核对是否送达。 |
+| 一条经验在新地图上误报，怎样定位原因？ | 学习层保留规则的来源对局与步号。回放动作前的地块和动作后的结果，找到反例后再冻结复测。 |
 
 [查看分层图](docs/media/rsi-framework.svg) · [查看训练流程图](docs/media/training-framework.svg)
 
 [运行时设计](DESIGN.md) · [归档对局与评测记录](docs/experiments.md)
 
 ## 让模型自己玩一局
+
+![Taxi-v4 的归档演示：智能体驾驶出租车接客并送达。](docs/media/taxi-demo.gif)
+
+这段录像来自归档对局 `demo/live`。乘客在第 11 个原生动作后送达。下面的命令会启动一局新的 Taxi，由你配置的模型选择动作。[归档记录](benchmarks/data/episodes.json) · [Gymnasium 许可](docs/licenses/gymnasium.txt)
 
 完成快速开始的 Python 环境配置后，准备 Node.js 24+ 和 npm，在当前终端设置 `GAMEAGENT_API_KEY` 或 `DEEPSEEK_API_KEY`。默认服务为 DeepSeek，模型 ID 为 `deepseek-flash`。其他支持流式 Chat Completions 和工具调用的服务可通过 `GAMEAGENT_MODEL_URL` 与 `GAMEAGENT_MODEL` 配置。
 
@@ -146,6 +161,14 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
   </tr>
 </table>
 
-## 项目来源
+## 贡献游戏适配器
+
+从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
+
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/respawn-lab/compare)
+
+## 项目来源与许可
 
 本仓库由 Coolnextai 从 [JunyeZzzz/GameAgent](https://github.com/JunyeZzzz/gameagent) 派生。感谢上游作者提供运行时、游戏适配器、对局归档与学习层设计。Coolnextai 在此基础上提供 LavaGap 经验提取、冻结评测、可选决策提示和游戏控制层接入参考。
+
+仓库随附上游的 [Apache License 2.0](LICENSE)。游戏演示素材的相关依赖许可分别见 [Gymnasium](docs/licenses/gymnasium.txt) 和 [MiniGrid](docs/licenses/minigrid.txt)。各第三方控制层的源码与许可见对应项目。
