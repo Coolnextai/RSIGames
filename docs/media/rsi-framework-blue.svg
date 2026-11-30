@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
-<title id="title">RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架</title>
-<desc id="desc">打游戏 Agent 负责单局运行，其中的策略 Agent 调用 LLM，根据目标和现场选择动作，并记录复核条件。Learning Agent 对应整个跨局学习与递归改进流程，从轨迹提出规则，用反例修订并在新关卡复测。验证过的经验用于下一局，评测结果与反例用于改进下一轮提出和筛选规则的方法。游戏创作模块将在后续版本发布。</desc>
+<title id="title">RSIGames v0.1 · 基于 RSI 的通用 AI 打游戏智能体框架</title>
+<desc id="desc">打游戏 Agent 负责单局运行，策略 Agent 调用 LLM 从候选中选择动作。学习 Agent 在 v0.1 由离线脚本运行，经维护者审核发布的冻结规则可在下一局条件匹配时提示决策。虚线为规划中的多代递归改进。</desc>
 <rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
 <text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames  /  ARCHITECTURE</text>
-<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架</text>
+<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">v0.1 · 基于 RSI 的通用 AI 打游戏智能体框架</text>
+<rect x="1150" y="30" width="22" height="14" rx="3" fill="#FFFFFF"/>
+<text x="1182" y="43" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">已实现</text>
+<rect x="1150" y="56" width="22" height="14" rx="3" fill="none" stroke="#FFFFFF" stroke-dasharray="4 3"/>
+<text x="1182" y="69" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">规划中</text>
+<rect x="1150" y="82" width="22" height="14" rx="3" fill="#FFC71F"/>
+<text x="1182" y="95" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">接入时编写（游戏适配器）</text>
 <text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">打游戏 Agent 记录每一步的结果，学习 Agent 从多局记录中提炼经验，供下一局决策使用。游戏创作模块将在后续版本发布。</text>
 <rect x="40" y="180" width="1320" height="412" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
 <rect x="49" y="191" width="180" height="390" rx="10" fill="#F0F0FC"/>
@@ -85,9 +91,9 @@
 <text x="63" y="673" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="25" font-weight="700" fill="#145B56">学习 Agent</text>
 <text x="63" y="700" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="600" fill="#145B56">Learning Agent</text>
 <line x1="63" y1="721" x2="212" y2="721" stroke="#145B56" stroke-opacity="0.23"/>
-<text x="63" y="752" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" fill="#145B56">跨局学习与递归改进</text>
-<text x="63" y="783" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#3F4366">从多局记录提取规则</text>
-<text x="63" y="807" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#3F4366">用反例和评测修订方法</text>
+<text x="63" y="752" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" fill="#145B56">跨局学习</text>
+<text x="63" y="783" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#3F4366">v0.1：离线脚本运行</text>
+<text x="63" y="807" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#3F4366">由维护者审核发布经验</text>
 <rect x="248" y="652" width="200" height="118" rx="10" fill="#F5F9F8" stroke="#C8DED8" stroke-width="1.5"/>
 <text x="266" y="680" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#216B62" text-anchor="start">01</text>
 <text x="266" y="708" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">收集对局</text>
@@ -124,11 +130,13 @@
 <polyline points="348,570 348,648" fill="none" stroke="#216B62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="348,648 343.5,639 352.5,639" fill="#216B62"/>
 <text x="362" y="614" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="start">对局轨迹</text>
-<polyline points="1236,650 1236,580 1082,580 1082,496" fill="none" stroke="#216B62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1082,650 1082,496" fill="none" stroke="#216B62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="1082,496 1086.5,505 1077.5,505" fill="#216B62"/>
 <text x="1096" y="540" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="start">已验证的规则</text>
 <text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="start">下一局条件匹配时提示策略 Agent</text>
-<polyline points="1236,772 1236,824 570,824 570,774" fill="none" stroke="#216B62" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="570,774 574.5,783 565.5,783" fill="#216B62"/>
-<text x="903" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="middle">用评测结果和反例，改进下一轮提取与筛选规则的方法</text>
+<polyline points="1236,772 1236,824 570,824 570,774" fill="none" stroke="#898EAF" stroke-dasharray="7 5" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="570,774 574.5,783 565.5,783" fill="#898EAF"/>
+<rect x="674" y="794" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#898EAF" stroke-dasharray="4 3"/>
+<text x="706" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#5F6587">规划中</text>
+<text x="748" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#5F6587" text-anchor="start">用评测结果和反例，改进下一轮提取与筛选规则的方法</text>
 </svg>
