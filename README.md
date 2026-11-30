@@ -36,6 +36,45 @@ On 1,806 held-out actions, both rules detected all 47 immediate failures, while 
 
 **Planned benchmark.** How often does each model win under the same conditions, and does a rule learned from earlier episodes help it win more often? MiniGrid LavaGap is the proposed first game. We can replay its maps and check each outcome directly in the game engine. We will select leading international and Chinese models available at the start of testing and publish their exact model IDs and test dates.
 
+Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Claude</strong><br>Anthropic</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GPT</strong><br>OpenAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Gemini</strong><br>Google</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>DeepSeek</strong><br>DeepSeek</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Qwen</strong><br>Alibaba</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Kimi</strong><br>Moonshot AI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+</table>
+
 - **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
 - **Test the effect of experience.** For LavaGap, the proposed first round uses four held-out maps and three pairs per map (24 episodes per model). In each pair, both runs receive the adapter’s usual hints. One also receives the frozen rule. Each run starts a fresh session.
 - **Publish the evidence.** For each model and condition, report wins out of episodes played, lava deaths and mean native steps. List timeouts and interrupted runs separately and link the per-episode records alongside the summary. [Paired gameplay runner](benchmarks/paired_play.py)

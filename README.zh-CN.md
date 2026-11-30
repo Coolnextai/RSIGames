@@ -34,6 +34,45 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 
 **首轮对比筹备中。** 同样的地图和预算下，哪个模型更常通关？对同一个模型，加入从过去对局中学到的规则，能多赢几局？首选参考游戏是 MiniGrid LavaGap，它支持复现地图，并由游戏引擎直接判定结局。开测时将选取届时可用的国际头部模型和国内代表性模型，公开具体模型 ID 和测试日期。
 
+以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Claude</strong><br>Anthropic</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GPT</strong><br>OpenAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Gemini</strong><br>Google</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>DeepSeek</strong><br>深度求索</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Qwen</strong><br>阿里巴巴</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Kimi</strong><br>月之暗面</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+</table>
+
 - **统一条件。** 所有模型使用同一框架提交、地图、基础提示词和候选动作，每局的动作上限与时间上限也相同。
 - **比较经验提示的作用。** LavaGap 首轮拟用 4 张未见地图，每张跑 3 对，每个模型共 24 局。每对均保留适配器原有提示，其中一局额外提供冻结规则；每局使用独立会话。
 - **公开逐局结果。** 按模型和条件报告通关局数与总局数、熔岩死亡次数、平均原生动作数；另列超时与中断记录，并附逐局数据，方便复核。[成对游玩评测脚本](benchmarks/paired_play.py)
