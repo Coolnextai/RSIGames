@@ -8,7 +8,7 @@
 
 ## 框架分层
 
-![RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体训练框架。单局运行记录游戏回执，跨局学习与递归改进将经验用于下一局，将评测反馈用于下一轮规则提取。](docs/media/rsigames-v1-gameplay-framework.png)
+![RSIGames v1.0 · 基于 RSI 的通用 AI 打游戏智能体框架。单局运行记录游戏回执，跨局学习与递归改进将经验用于下一局，将评测反馈用于下一轮规则提取。](docs/media/rsigames-v1-gameplay-framework.png)
 
 | 能力 | 当前进展 |
 | --- | --- |
