@@ -19,7 +19,7 @@
 
 在训练集里，动作名 `forward` 同时出现在两次立即失败和 154 次未立即失败的记录中。最早的反例是 `holdout/lava24` 第 1 步：角色前方是空地，前进后仍能继续。到了第 2 步，前方换成熔岩，再前进就触发零奖励终局。修订对照展示了加入“动作前的地块”这一可见条件所起的作用。提取器的候选特征由代码预先指定。
 
-首页前两帧分别为这局执行第 2 步和第 1 步前的原生游戏画面。第三帧来自保留种子 1000，在固定探测策略执行第 57 步之前截取。三帧由 MiniGrid 渲染。[MiniGrid](https://github.com/Farama-Foundation/Minigrid) · [渲染来源许可](licenses/minigrid.txt)
+[回放图](media/lavagap-rule-revision.png)的前两帧分别为这局执行第 2 步和第 1 步前的原生游戏画面。第三帧来自保留种子 1000，在固定探测策略执行第 57 步之前截取。三帧由 MiniGrid 渲染。[MiniGrid](https://github.com/Farama-Foundation/Minigrid) · [渲染来源许可](licenses/minigrid.txt)
 
 ## 结果
 
@@ -33,6 +33,16 @@
 | 适配器已有的即时效果提示 | 47 | 0 | 1,759 | 0 |
 
 ¹ 这里的“风险”只指这一步立即导致零奖励终局。表中结果表明，从归档提取的条件能迁移到同类关卡的新种子。现有适配器已经能识别相同风险。模型使用经验后的通关率、跨游戏迁移和多轮自我改进都仍待单独测量。
+
+## 在线模型配置
+
+完成[快速开始](../README.md#快速开始)中的 Python 环境配置，安装 Node.js 24+ 和 npm，在项目根目录运行：
+
+```sh
+(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
+```
+
+在当前终端设置 `GAMEAGENT_API_KEY` 或 `DEEPSEEK_API_KEY`。默认使用 DeepSeek 的 `deepseek-flash`。其他支持流式 Chat Completions 和工具调用的服务可通过 `GAMEAGENT_MODEL_URL` 和 `GAMEAGENT_MODEL` 指定。
 
 ## 在模型决策时使用冻结经验
 
@@ -53,7 +63,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 
 使用同一个模型在每张地图上玩两局，一局沿用适配器的原有动作效果提示，另一局额外启用 `lavagap-v1`。两组均保留地图路线和相同的动作候选。每局单独创建游戏与模型会话目录，避免上一局的上下文泄漏到下一局。
 
-先完成[在线模型配置](../README.md#让模型自己玩一局)，然后运行：
+先完成[在线模型配置](#在线模型配置)，然后运行：
 
 ```sh
 .venv/bin/python benchmarks/paired_play.py --seeds 1000 1001 1003 1004 --repeats 1 --steps 35 --seconds 180

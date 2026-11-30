@@ -6,7 +6,7 @@
 
 游戏记录每一步的动作和结果。智能体从失败中提取经验，用反例修订规则，再到新关卡检验这条规则是否有用。
 
-[免密钥看训练](#快速开始) · [让模型玩一局](#让模型自己玩一局) · [接入自己的游戏](#接入自己的游戏) · [贡献游戏适配器](#贡献游戏适配器)
+[框架分层](#框架分层) · [快速开始](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [游戏案例](#游戏案例) · [贡献适配器](#贡献游戏适配器)
 
 ## 框架分层
 
@@ -23,7 +23,7 @@
 
 ## 快速开始
 
-**想看智能体怎么学？** 用 Python 3.12 在本机重放失败、修订规则、比较误报，全程免模型密钥。想直接观察模型驾驶 Taxi，可在安装 Python 依赖后跳到[让模型自己玩一局](#让模型自己玩一局)。在 macOS 或 Linux 上运行：
+使用 Python 3.12 在本机复现一次规则修订，无需模型密钥。以下命令适用于 macOS 和 Linux。
 
 ```sh
 git clone https://github.com/Coolnextai/RSIGames.git
@@ -33,28 +33,7 @@ python3.12 -m venv .venv
 .venv/bin/python benchmarks/learning.py --show-revision
 ```
 
-从输出里找 `first_counterexample`，可以定位推翻初始假设的那一步。再看末尾表格里的两行预测结果：`action_only` 的 FP（误报）为 546，`frozen_experience` 的 FP 为 0，两者 FN（漏报）均为 0。
-
-| 想尝试什么 | 命令或入口 |
-| --- | --- |
-| 打印冻结经验及两条失败证据 | `.venv/bin/python benchmarks/learning.py --show-knowledge` |
-| 核对全部 62 局、1,050 个归档动作 | `.venv/bin/python benchmarks/replay.py` |
-| 单独回放 Taxi 乘客改址的一局 | `.venv/bin/python benchmarks/replay.py --episode live-20261126/taxi-redirect-42` |
-| 让模型在匹配场景读取经验 | [启用可选提示](docs/learning.md#在模型决策时使用冻结经验) |
-
-## 训练示例 · 从一次熔岩失误学到什么
-
-同一局的前两步，角色都选择了前进。第一步踏上空地，第二步踏入熔岩，游戏立即结束。仅凭动作名得出的“前进就预警”，在训练记录中遇到 154 个反例。加入角色行动前能看到的地块后，规则变成了“面朝熔岩时前进才预警”。
-
-![LavaGap 原生回放：seed 24 第 2 步前进掉入熔岩，但同局第 1 步前进安全；在 seed 1000 的不同布局中测试修订后的预警。](docs/media/lavagap-rule-revision.png)
-
-| 在相同的 1,806 个原生动作上检验 | 识别出立即失败 | 误报 |
-| --- | ---: | ---: |
-| 初始假设：只要前进就预警 | 47 / 47 | 546 |
-| 修订经验：面朝熔岩才对前进发出预警 | 47 / 47 | 0 |
-| 独立对照：适配器原有的动作效果提示 | 47 / 47 | 0 |
-
-经验来自同一种子的 12 局。冻结后在 53 个种子、14 种未见布局上复测，三种方法判断同一批动作。修订后识别出全部 47 次立即失败，误报降到 0，与适配器已有提示持平。这项指标衡量单步风险预测。要测提示是否帮助模型通关，可在相同地图和预算下运行[成对游玩评测](docs/learning.md#成对游玩评测)。[数据与复现方法](docs/learning.md)
+输出中的 `first_counterexample` 指向触发修订的反例。比较 `action_only` 和 `frozen_experience` 两行，可以查看修订前后的误报与漏报。
 
 ## 接入自己的游戏
 
@@ -67,40 +46,7 @@ python3.12 -m venv .venv
 
 要把游戏用于训练，还要准备可重复的起点，指定结果指标，并留出独立的复测任务。当前仓库提供 LavaGap 的提取与评分实现，接入其他游戏时需按自己的状态和结果定义学习规则。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
-模型思考期间，观察进程会继续采样。动作完成后，运行时读取新现场再做下一次选择。开发适配器时，可以用本地模拟模型运行以下检查，覆盖工具调用、动作回执、跨轮状态和监控查询。[架构设计](DESIGN.md)
-
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-node --test tests/test_*.mjs
-```
-
-[运行时设计](DESIGN.md) · [归档对局与评测记录](docs/experiments.md)
-
-## 让模型自己玩一局
-
-![Taxi-v4 的归档演示：智能体驾驶出租车接客并送达。](docs/media/taxi-demo.gif)
-
-这段录像来自归档对局 `demo/live`。乘客在第 11 个原生动作后送达。下面的命令会启动一局新的 Taxi，由你配置的模型选择动作。[归档记录](benchmarks/data/episodes.json) · [Gymnasium 许可](docs/licenses/gymnasium.txt)
-
-完成快速开始的 Python 环境配置后，准备 Node.js 24+ 和 npm，在当前终端设置 `GAMEAGENT_API_KEY` 或 `DEEPSEEK_API_KEY`。默认服务为 DeepSeek，模型 ID 为 `deepseek-flash`。其他支持流式 Chat Completions 和工具调用的服务可通过 `GAMEAGENT_MODEL_URL` 与 `GAMEAGENT_MODEL` 配置。
-
-```sh
-(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
-mkdir -p local
-world=$(mktemp -d "$PWD/local/taxi.XXXXXX")
-cp examples/taxi/episode.json "$world/episode.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
-```
-
-默认是晴天、seed 11。要改玩迷宫，在项目根目录为新的一局创建状态目录，换用 DoorKey 配置和适配器即可。
-
-```sh
-world=$(mktemp -d "$PWD/local/minigrid.XXXXXX")
-cp examples/minigrid/worlds/door-key-b.json "$world/episode.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
-```
-
-另开终端，在同一项目根目录运行 `python3 monitor.py`，打开它打印的本机地址，即可查看模型每轮看到的现场、选择的动作和游戏回执。按 Ctrl+C 结束运行。
+[配置在线模型](docs/learning.md#在线模型配置) · [运行时设计](DESIGN.md) · [归档对局与评测记录](docs/experiments.md)
 
 ## 游戏案例
 
@@ -155,7 +101,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 
 从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
 
-欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/RSIGames/compare)
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。[创建 PR](https://github.com/Coolnextai/RSIGames/compare)
 
 ## 项目来源与许可
 
