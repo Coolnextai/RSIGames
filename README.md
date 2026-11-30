@@ -1,14 +1,16 @@
-# RSI Games
+# RSIGames
 
 **用 RSI 训练打游戏智能体的通用框架。**
 
 *A framework for training agents to play games through recursive self-improvement.*
 
-接入一款游戏，定义什么算成功，再让智能体从每一局的动作和结果中学习。框架把经验写成有适用条件、可回放验证的规则，供下一局决策使用。
+游戏记录每一步的动作和结果。智能体从失败中提取经验，用反例修订规则，再到新关卡检验这条规则是否有用。
 
 [免密钥看训练](#快速开始) · [让模型玩一局](#让模型自己玩一局) · [接入自己的游戏](#接入自己的游戏) · [贡献游戏适配器](#贡献游戏适配器)
 
-![RSI Games 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
+## 框架分层
+
+![RSIGames 三层循环：单局中核实动作，跨局修订并复测经验，多代递归改进为规划目标。](docs/media/rsi-framework-blue.svg)
 
 | 当前可以做什么 | 覆盖范围 |
 | --- | --- |
@@ -17,21 +19,15 @@
 | 递归训练 | 多代自动修订经验提取方法、衡量各代通关表现，是后续开发目标。 |
 | 商业游戏 | 六款游戏正在征集适配器，每款已列出拟训练任务和第三方控制层参考。 |
 
-## 训练流程
-
-1. **定义任务。** 选定目标、起点和计分方式。例如，在迷宫中记录角色到达出口、掉入熔岩或耗尽步数的结果。预先留出一组地图，供规则定稿后复测。
-2. **积累对局。** 智能体从玩家可见的信息中选择动作。适配器从游戏读回实际结果，把动作前的状态与动作后的变化对应起来。
-3. **修订玩法。** 从多局记录中提出一条经验，再找出相同动作成功或失败的反例，收窄规则的适用条件。冻结版本，在保留关卡与已有方法比较，再按条件把提示交给下一局。
-
-**RSI（递归自我改进）还多一层反馈。** 一轮训练可以改进“遇到什么情况该怎样玩”。递归训练进一步使用这一轮的反例和评测结果，改进“下一轮怎样提出、筛选经验”。当前学习层在 LavaGap 使用固定提取器，由维护者审核经验版本。多代提取器自动修订及其通关收益是后续实现目标。[学习层与评测方法](docs/learning.md)
+[训练与评测方法](docs/learning.md)
 
 ## 快速开始
 
 **想看智能体怎么学？** 用 Python 3.12 在本机重放失败、修订规则、比较误报，全程免模型密钥。想直接观察模型驾驶 Taxi，可在安装 Python 依赖后跳到[让模型自己玩一局](#让模型自己玩一局)。在 macOS 或 Linux 上运行：
 
 ```sh
-git clone https://github.com/Coolnextai/rsigames.git
-cd rsigames
+git clone https://github.com/Coolnextai/RSIGames.git
+cd RSIGames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
 .venv/bin/python benchmarks/learning.py --show-revision
@@ -77,18 +73,6 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 node --test tests/test_*.mjs
 ```
-
-## 框架分层
-
-![RSI Games 三层循环：单局中核实动作，跨局修订并复测经验，多代递归改进为规划目标。](docs/media/rsi-framework-blue.svg)
-
-| 对局中遇到的问题 | 框架怎样处理 |
-| --- | --- |
-| 模型还在思考，Taxi 乘客已经改了目的地 | 编排层持续采样。动作控制层在提交前再核对会话、状态版本和有效期，拒绝已经过期的选择。 |
-| 模型选了下车，乘客真的送到了吗？ | 适配器从游戏读回动作结果。可以在 Taxi 的原生状态、奖励和终局记录中核对是否送达。 |
-| 一条经验在新地图上误报，怎样定位原因？ | 学习层保留规则的来源对局与步号。回放动作前的地块和动作后的结果，找到反例后再冻结复测。 |
-
-[查看分层图](docs/media/rsi-framework.svg) · [查看训练流程图](docs/media/training-framework.svg)
 
 [运行时设计](DESIGN.md) · [归档对局与评测记录](docs/experiments.md)
 
@@ -171,7 +155,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 
 从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
 
-欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/rsigames/compare)
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/RSIGames/compare)
 
 ## 项目来源与许可
 
