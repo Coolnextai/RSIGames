@@ -4,7 +4,7 @@
 
 ## 复现
 
-在项目根目录按 [快速开始](../README.zh-CN.md#快速开始) 安装 Python 3.12 和游戏依赖。示例只在本机运行，无需模型密钥。
+在项目根目录按 [快速开始](../README.md#快速开始) 安装 Python 3.12 和游戏依赖。示例只在本机运行，无需模型密钥。
 
 ```sh
 .venv/bin/python benchmarks/learning.py --show-revision
@@ -36,7 +36,7 @@
 
 ## 在线模型配置
 
-完成[快速开始](../README.zh-CN.md#快速开始)中的 Python 环境配置，安装 Node.js 24+ 和 npm，在项目根目录运行：
+完成[快速开始](../README.md#快速开始)中的 Python 环境配置，安装 Node.js 24+ 和 npm，在项目根目录运行：
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
