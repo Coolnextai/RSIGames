@@ -164,3 +164,7 @@ node --test tests/test_*.mjs
 ## 项目来源与许可
 
 仓库随附上游的 [Apache License 2.0](LICENSE)。游戏演示素材的相关依赖许可分别见 [Gymnasium](docs/licenses/gymnasium.txt) 和 [MiniGrid](docs/licenses/minigrid.txt)。各第三方控制层的源码与许可见对应项目。
+
+## 特别鸣谢
+
+感谢 [@JunyeZzzz](https://github.com/JunyeZzzz) 的参与和支持。
