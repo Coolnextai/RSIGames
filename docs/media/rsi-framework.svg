@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1010" viewBox="0 0 1540 1010" role="img" aria-labelledby="title desc"><title id="title">通用 AI 打游戏框架：运行层与学习层</title><desc id="desc">左侧为 main 的六层运行架构。右侧为学习层。实线表示已实现的数据提取、冻结评估和可选提示，虚线表示规划中的技能与反射规则。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1010" viewBox="0 0 1540 1010" role="img" aria-labelledby="title desc"><title id="title">Respawn Lab 运行层与学习层</title><desc id="desc">左侧为 main 的六层运行架构。右侧为学习层。实线表示已实现的数据提取、冻结评估和可选提示，虚线表示规划中的技能与反射规则。</desc>
 <rect x="0" y="0" width="1540" height="1010" rx="0" fill="#faf9f5" stroke="none" stroke-width="1.7"/>
 <rect x="0" y="0" width="1540" height="9" rx="0" fill="#1149bc" stroke="none" stroke-width="1.7"/>
-<text x="52" y="55" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="650" fill="#1149bc">COOLNEXTAI    /    GENERAL-PURPOSE AI GAMEPLAY FRAMEWORK</text>
+<text x="52" y="55" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="16" font-weight="650" fill="#1149bc">COOLNEXTAI    /    RESPAWN LAB</text>
 <text x="50" y="120" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="52" font-weight="650" fill="#142635">运行架构与跨局学习</text>
 <text x="54" y="163" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="24" font-weight="400" fill="#485d68">用原生游戏回执提取经验，在新种子上验证，再按场景交给模型。</text>
 <polyline points="54,202 1485,202" stroke="#cad6df" stroke-width="2.6" stroke-linejoin="round" fill="none"/>

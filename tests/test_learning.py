@@ -33,6 +33,16 @@ class LearningTest(unittest.TestCase):
         self.assertEqual(scores["adapter_effect"], scores["frozen_experience"])
         self.assertEqual(scores["no_warning"]["fn"], 47)
 
+    def test_revision_scores_the_old_and_new_rules_on_the_same_actions(self):
+        from benchmarks.learning import derive_experience, training_steps, evaluate
+        adapter = adapter_for("doorworld")
+        knowledge, revisions = derive_experience(training_steps(adapter))
+        self.assertEqual(revisions, [dict(action="forward", counterexamples=154,
+                         first_counterexample=dict(episode="holdout/lava24", step=1, front_tile="."))])
+        scores, _, _ = evaluate(adapter, knowledge, coarse_actions={r["action"] for r in revisions})
+        self.assertEqual(scores["action_only"], dict(tp=47, fp=546, tn=1213, fn=0))
+        self.assertEqual(sum(scores["action_only"].values()), sum(scores["frozen_experience"].values()))
+
     def test_hint_appears_only_when_enabled_and_does_not_block_an_action(self):
         adapter = adapter_for("doorworld")
         with TemporaryDirectory() as tmp:
