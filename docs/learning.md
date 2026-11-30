@@ -71,4 +71,4 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 - **规则与技能。** 从多次正例及反例中提议带前提、停止条件的可复用动作。先在影子模式记录触发结果，再用保留关卡与历史回放检查退步。
 - **递归收益。** 比较固定提取器与能利用上一轮经验修订提议或筛选方法的版本。至少跨多轮使用新的保留任务，记录每个版本的来源、预算、提升和退步；评估通过后再启用，保留回退版本。
 
-历史设计分支还提出文本经验、控制层技能和反射规则的分组对照。[学习层设计原案](https://github.com/Coolnextai/respawn-lab/blob/e2fa17d99d8459d7096f1b0eba89a25f2a4ad3b9/NEXTLEVEL.md)
+历史设计分支还提出文本经验、控制层技能和反射规则的分组对照。[学习层设计原案](https://github.com/Coolnextai/rsi-for-games/blob/e2fa17d99d8459d7096f1b0eba89a25f2a4ad3b9/NEXTLEVEL.md)

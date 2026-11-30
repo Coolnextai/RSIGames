@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="780" viewBox="0 0 1180 780" role="img" aria-labelledby="title desc">
-  <title id="title">Respawn Lab · 用 RSI 训练打游戏智能体的通用框架</title>
+  <title id="title">RSI for Games · 用 RSI 训练打游戏智能体的通用框架</title>
   <desc id="desc">左侧从启动配置到游戏环境共六层。右侧学习层读取对局回执，提取经验并在新关卡复测，经验在下一局按条件进入决策层。虚线框为规划中的多代递归训练。</desc>
   <rect x="0" y="0" width="1180" height="780" fill="#F8FAF7" stroke="none" rx="0" />
   <rect x="0" y="0" width="1180" height="127" fill="#19372F" stroke="none" rx="0" />
-  <text x="40" y="42" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#ACD6B9">RESPAWN LAB    /    ARCHITECTURE</text>
+  <text x="40" y="42" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#ACD6B9">RSI for Games    /    ARCHITECTURE</text>
   <text x="38" y="98" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="42" font-weight="650" fill="#FFFFFF">用 RSI 训练打游戏智能体的通用框架</text>
   <text x="40" y="173" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="650" fill="#19372F">单局运行架构</text>
   <text x="729" y="173" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="650" fill="#19372F">跨局学习层</text>

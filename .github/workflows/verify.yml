@@ -1,4 +1,4 @@
-name: Verify Respawn Lab
+name: Verify RSI for Games
 on: [push, pull_request]
 permissions:
   contents: read

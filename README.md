@@ -1,10 +1,14 @@
-# Respawn Lab
+# RSI for Games
 
-**用 RSI 训练打游戏智能体的通用框架。** 接入一款游戏，定义什么算成功，再让智能体从每一局的动作和结果中学习。框架把经验写成有适用条件、可回放验证的规则，供下一局决策使用。
+**用 RSI 训练打游戏智能体的通用框架。**
+
+*A framework for training agents to play games through recursive self-improvement.*
+
+接入一款游戏，定义什么算成功，再让智能体从每一局的动作和结果中学习。框架把经验写成有适用条件、可回放验证的规则，供下一局决策使用。
 
 [免密钥看训练](#快速开始) · [让模型玩一局](#让模型自己玩一局) · [接入自己的游戏](#接入自己的游戏) · [贡献游戏适配器](#贡献游戏适配器)
 
-![Respawn Lab 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
+![RSI for Games 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
 
 | 当前可以做什么 | 覆盖范围 |
 | --- | --- |
@@ -26,8 +30,8 @@
 **想看智能体怎么学？** 用 Python 3.12 在本机重放失败、修订规则、比较误报，全程免模型密钥。想直接观察模型驾驶 Taxi，可在安装 Python 依赖后跳到[让模型自己玩一局](#让模型自己玩一局)。在 macOS 或 Linux 上运行：
 
 ```sh
-git clone https://github.com/Coolnextai/respawn-lab.git
-cd respawn-lab
+git clone https://github.com/Coolnextai/rsi-for-games.git
+cd rsi-for-games
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
 .venv/bin/python benchmarks/learning.py --show-revision
@@ -46,7 +50,7 @@ python3.12 -m venv .venv
 
 同一局的前两步，角色都选择了前进。第一步踏上空地，第二步踏入熔岩，游戏立即结束。仅凭动作名得出的“前进就预警”，在训练记录中遇到 154 个反例。加入角色行动前能看到的地块后，规则变成了“面朝熔岩时前进才预警”。
 
-![LavaGap 原生回放：seed 24 第 2 步前进掉入熔岩，但同局第 1 步前进安全；在 seed 1000 的不同布局中测试修订后的预警。](docs/media/respawn-lab.png)
+![LavaGap 原生回放：seed 24 第 2 步前进掉入熔岩，但同局第 1 步前进安全；在 seed 1000 的不同布局中测试修订后的预警。](docs/media/lavagap-rule-revision.png)
 
 | 在相同的 1,806 个原生动作上检验 | 识别出立即失败 | 误报 |
 | --- | ---: | ---: |
@@ -165,7 +169,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter doorworld
 
 从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
 
-欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/respawn-lab/compare)
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。可以从最小沙盒起步。[沙盒源码](adapters/sandbox.py) · [适配器协议](docs/adapters.md) · [创建 PR](https://github.com/Coolnextai/rsi-for-games/compare)
 
 ## 项目来源与许可
 
