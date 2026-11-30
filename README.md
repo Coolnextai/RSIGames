@@ -4,7 +4,7 @@
 
 [运行训练示例](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [查看分层架构](#框架分层) · [游戏案例与控制层](#游戏案例)
 
-![RSI 训练框架：游戏提供任务和结果，智能体在单局中决策，从多局记录修订规则，再到新关卡复测。](docs/media/training-framework.svg)
+![Respawn Lab 分层架构。左侧为六层单局运行架构，右侧为学习层。对局轨迹进入学习层，冻结经验在下一局按条件返回决策层。](docs/media/rsi-framework.svg)
 
 ## 训练流程
 
@@ -71,7 +71,7 @@ node --test tests/test_*.mjs
 
 游戏环境产生事实，适配层将事实转成观察和回执。编排层决定何时请求或中止判断，模型决策层选择动作，控制层在提交前复核状态并确认执行结果。学习层跨越多局，把回执提炼为带来源的经验，在后续决策中按条件调用。
 
-![从游戏环境、适配、控制、决策、编排到启动配置的六层运行架构，以及跨局学习层如何读取回执和返回经验。](docs/media/rsi-framework.svg)
+[查看分层图](docs/media/rsi-framework.svg) · [查看训练流程图](docs/media/training-framework.svg)
 
 [运行时设计](DESIGN.md) · [归档对局与评测记录](docs/experiments.md)
 
