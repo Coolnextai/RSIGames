@@ -1,10 +1,10 @@
-# RSIGames
+# RSIPlayGames
 
 [English](README.md) · **简体中文**
 
 **基于递归自我改进（RSI）的通用 AI 打游戏智能体框架。**
 
-v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对评测。多代自动递归改进和游戏创作见[路线图](#路线图)。
+v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对评测。多代自动递归改进见[路线图](#路线图)。
 
 打游戏 Agent 记录每一步的观察、动作和游戏结果。学习 Agent 从这些记录中提取并检验规则，供后续对局决策时使用。
 
@@ -12,7 +12,7 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 
 ## 框架分层
 
-![RSIGames v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsigames-v0.1-architecture.png)
+![RSIPlayGames v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsiplaygames-v0.1-architecture.png)
 
 | 模块 | v0.1 的工作方式 |
 | --- | --- |
@@ -111,8 +111,8 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 在 macOS 或 Linux 上使用 Python 3.12，先回放归档对局，再复现一次 LavaGap 规则修订。两步均可离线运行，无需模型密钥。
 
 ```sh
-git clone https://github.com/Coolnextai/RSIGames.git
-cd RSIGames
+git clone https://github.com/Coolnextai/RSIPlayGames.git
+cd RSIPlayGames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
 .venv/bin/python benchmarks/replay.py
@@ -181,7 +181,6 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 - [ ] 多代递归改进，用评测结果和反例自动修订下一轮提取经验的方法。
 - [ ] 接入第一款商业游戏，优先选择回合制游戏。
 - [ ] 支持 Windows 和远程适配器。
-- [ ] 游戏创作模块，设计可试玩的关卡，并根据试玩结果调整布局或规则。
 
 ## 游戏案例
 
@@ -246,9 +245,9 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 从一个能明确判定成功的小任务开始。以《胡闹厨房 2》为例，先读取订单和工作台状态，让一位厨师执行一次交付，保存游戏确认的交单或超时结果。再固定搭档策略和时间预算，在留出的厨房布局比较按时交付率。
 
-欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。[创建 PR](https://github.com/Coolnextai/RSIGames/compare)
+欢迎直接向 `main` 提交草案 PR，标题可用 `adapter: 游戏名`。请附上控制层来源、启动命令、一条动作前后的游戏回执，以及复测任务的成功条件。[创建 PR](https://github.com/Coolnextai/RSIPlayGames/compare)
 
-如果想先讨论接入方案，可[提交游戏适配提案](https://github.com/Coolnextai/RSIGames/issues/new?template=game-adapter.md)。如复现结果不同，请[反馈复现问题](https://github.com/Coolnextai/RSIGames/issues/new?template=reproduction.md)。
+如果想先讨论接入方案，可[提交游戏适配提案](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=game-adapter.md)。如复现结果不同，请[反馈复现问题](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=reproduction.md)。
 
 提交前请在完成快速开始的环境中运行测试和回放。测试使用本地模拟模型，无需密钥。
 

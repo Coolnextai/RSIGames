@@ -1,10 +1,10 @@
-# RSIGames
+# RSIPlayGames
 
 **English** · [简体中文](README.zh-CN.md)
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
-**Available in v0.1:** Taxi and MiniGrid gameplay, episode replay, LavaGap rule learning, and paired gameplay evaluation. Multi-generation recursive self-improvement (RSI) and game creation are on the [roadmap](#roadmap).
+**Available in v0.1:** Taxi and MiniGrid gameplay, episode replay, LavaGap rule learning, and paired gameplay evaluation. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
@@ -14,7 +14,7 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 
 ## Architecture
 
-![RSIGames v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+![RSIPlayGames v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
 
 | Module | How it works in v0.1 |
 | --- | --- |
@@ -22,7 +22,7 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
 | Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare wins, lava deaths and native steps. |
 
-[LavaGap evaluation](docs/lavagap-evaluation.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsigames-v0.1-architecture.png)
+[LavaGap evaluation](docs/lavagap-evaluation.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsiplaygames-v0.1-architecture.png)
 
 ## How the Learning Agent revises a rule
 
@@ -113,8 +113,8 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 Use Python 3.12 on macOS or Linux. After dependency installation, both commands run locally without a model account.
 
 ```sh
-git clone https://github.com/Coolnextai/RSIGames.git
-cd RSIGames
+git clone https://github.com/Coolnextai/RSIPlayGames.git
+cd RSIPlayGames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r examples/minigrid/requirements.txt
 .venv/bin/python benchmarks/replay.py
@@ -185,7 +185,6 @@ For learning or evaluation, also define reproducible starts, an outcome metric a
 - [ ] Multi-generation RSI using evaluation feedback to automatically revise how rules are extracted or selected.
 - [ ] First commercial-game adapter, with a turn-based game as the initial target.
 - [ ] Windows support and remote adapters.
-- [ ] Game creation with playable levels revised from playtest outcomes.
 
 ## Games seeking adapters
 
@@ -248,7 +247,7 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
 
 ## Contribute
 
-Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Propose an adapter](https://github.com/Coolnextai/RSIGames/issues/new?template=game-adapter.md) · [Report a reproducibility issue](https://github.com/Coolnextai/RSIGames/issues/new?template=reproduction.md) · [Open a draft pull request](https://github.com/Coolnextai/RSIGames/compare)
+Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Propose an adapter](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=game-adapter.md) · [Report a reproducibility issue](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=reproduction.md) · [Open a draft pull request](https://github.com/Coolnextai/RSIPlayGames/compare)
 
 Run the local checks from the project root after the Python setup. Tests use a simulated model and require no API key.
 
