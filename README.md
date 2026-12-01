@@ -24,16 +24,6 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 
 [Learning and evaluation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
-## How the Learning Agent revises a rule
-
-The learning script starts with actions that preceded a failure, then looks for successful uses of the same action. Those counterexamples narrow the rule to the conditions that matter. The revised rule is frozen and tested on held-out starts before it can be used as a hint. [Learning and evaluation (中文)](docs/learning.md)
-
-## Taxi episode replay
-
-In this archived run, the model picks up the passenger on step 2 and drops them off at the destination on step 11. The game returns a reward of +20.
-
-![Taxi replay showing pickup, navigation and drop-off at the destination.](docs/media/taxi-demo.gif)
-
 ## Model comparison
 
 **Planned benchmark.** The proposed first task is Taxi passenger delivery. We will compare delivery rates and native steps across models using the same starting conditions and budgets, and publish the exact model IDs and test dates.
@@ -153,7 +143,7 @@ cp examples/taxi/episode.json "$world/episode.json"
 GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
 ```
 
-In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Watch an archived Taxi run](docs/media/taxi-demo.gif) · [Runtime entry point](run.py)
+In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Runtime entry point](run.py)
 
 Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
 
