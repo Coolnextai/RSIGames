@@ -4,7 +4,7 @@
 
 **基于递归自我改进（RSI）的通用 AI 打游戏智能体框架。**
 
-v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对评测。多代自动递归改进见[路线图](#路线图)。
+v0.1 提供 Taxi 单局运行与对局回放，并包含跨局规则学习和成对评测工具。多代自动递归改进见[路线图](#路线图)。
 
 打游戏 Agent 记录每一步的观察、动作和游戏结果。学习 Agent 从这些记录中提取并检验规则，供后续对局决策时使用。
 
@@ -12,7 +12,7 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 
 ## 框架分层
 
-![RSIPlayGames v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsiplaygames-v0.1-architecture.png)
+![RSIPlayGames v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsi-framework-blue.svg)
 
 | 模块 | v0.1 的工作方式 |
 | --- | --- |
@@ -24,15 +24,17 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 
 ## 学习 Agent 如何用反例修订经验
 
-同一局 LavaGap 中，智能体第一次前进时走到空地，第二次前进时踏入熔岩。第一步就是“只要前进就预警”的反例。离线学习脚本对照每次行动前的地块，把规则收窄为**面朝熔岩并选择前进时才预警**。
+学习脚本先从失败回执中找出可能导致失败的动作，再回看同一动作成功执行的记录。对比行动前的状态，可以收窄规则的触发条件。修订后的规则固定版本，在留出的起点上复测，通过审核后才用于提示后续对局。[训练与评测方法](docs/learning.md)
 
-![LavaGap 同一局中两次前进的回放，以及规则修订后在未见布局上的复测结果。](docs/media/lavagap-replay-zh.gif)
+## Taxi 对局回放
 
-在用于复测的 1,806 个动作上，两条规则都识别出全部 47 次立即失败，修订后的误报从 546 次降至 0。[复现这个案例](docs/learning.md#复现)
+在这局归档演示中，模型第 2 步接到乘客，第 11 步在目的地送达，游戏返回 +20 奖励。
+
+![Taxi 回放：接客、行驶并在目的地下客。](docs/media/taxi-demo.gif)
 
 ## 模型实测
 
-**首轮对比筹备中。** 同样的地图和预算下，哪个模型更常通关？对同一个模型，加入从过去对局中学到的规则，能多赢几局？首选参考游戏是 MiniGrid LavaGap，它支持复现地图，并由游戏引擎直接判定结局。开测时将选取届时可用的国际头部模型和国内代表性模型，公开具体模型 ID 和测试日期。
+**首轮对比筹备中。** 拟从 Taxi 乘客接送任务开始，在相同起点和预算下比较各模型的送达率和动作步数。开测时将公开具体模型 ID 和测试日期。
 
 以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
 
@@ -103,38 +105,37 @@ v0.1 支持 Taxi 和 MiniGrid 单局运行、LavaGap 跨局规则学习与成对
 </table>
 
 - **统一条件。** 所有模型使用同一框架提交、地图、基础提示词和候选动作，每局的动作上限与时间上限也相同。
-- **比较经验提示的作用。** LavaGap 首轮拟用 4 张未见地图，每张跑 3 对，每个模型共 24 局。每对均保留适配器原有提示，其中一局额外提供冻结规则；每局使用独立会话。
-- **公开逐局结果。** 按模型和条件报告通关局数与总局数、熔岩死亡次数、平均原生动作数；另列超时与中断记录，并附逐局数据，方便复核。[成对游玩评测脚本](benchmarks/paired_play.py)
+- **重复运行。** 每个模型使用相同的一组种子，每次从新会话开始。分别记录固定目的地和途中改址的对局。
+- **公开逐局结果。** 按模型报告成功送达局数与总局数、平均原生动作数，并单列超时和中断的对局。
 
 <a name="同一模型有无-rsiplaygames-框架的打游戏对比"></a>
 
 ## 框架对照评测
 
-**首轮评测筹备中。** 在 MiniGrid LavaGap 中，让同一模型从相同起点分别玩两局，比较它直接操作游戏和通过 RSIPlayGames 运行时的动作选择与通关表现。
+**首轮评测筹备中。** 在 Taxi 中，让同一模型从相同的车位、乘客站点和目的地出发，比较它直接操作游戏和通过 RSIPlayGames 运行时的动作选择与送达表现。
 
 | 运行方式 | 模型如何与游戏交互 |
 | --- | --- |
 | 直接调用模型（基线） | 每步向模型提供可见状态和候选动作，将所选动作提交给游戏，再返回执行结果。全程使用最小控制循环，不启用跨局经验提示。 |
-| 通过 RSIPlayGames 运行 | 模型从相同的候选动作中选择。运行时在提交前复核动作，再从游戏回执确认结果。局面匹配已审核的 LavaGap 规则时，模型会收到经验提示。 |
+| 通过 RSIPlayGames 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。例如乘客改址后，指向旧目的地的过期路线会被拒绝。 |
 
-每对对局使用独立会话，固定模型版本、采样设置、地图种子、初始朝向、基础提示词、可见游戏信息、候选动作以及步数和时间上限。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
+每对对局使用独立会话，固定模型版本、采样设置、地图种子、乘客起点与目的地、基础提示词、可见游戏信息、候选动作以及步数和时间上限。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
 
-评测完成后将公开逐局记录和框架版本，并汇总各组的通关局数与总局数、熔岩死亡次数、平均原生动作数和超时次数。直接调用模型的基线对局将单独采集。现有脚本用于评估框架内经验提示的作用。[经验提示成对评测](benchmarks/paired_play.py)
+评测完成后将公开框架版本和逐局记录，并汇总两组的送达局数与总局数、平均原生动作数和超时次数。
 
 ## 快速开始
 
-在 macOS 或 Linux 上使用 Python 3.12，先回放归档对局，再复现一次 LavaGap 规则修订。两步均可离线运行，无需模型密钥。
+在 macOS 或 Linux 上使用 Python 3.12。安装依赖后即可离线重放 Taxi 的接送过程，无需模型密钥。
 
 ```sh
 git clone https://github.com/Coolnextai/RSIPlayGames.git
 cd RSIPlayGames
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r examples/minigrid/requirements.txt
-.venv/bin/python benchmarks/replay.py
-.venv/bin/python benchmarks/learning.py --show-revision
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python benchmarks/replay.py --episode demo/live
 ```
 
-回放会把归档动作重新送进 Gymnasium 和 MiniGrid，逐步核对状态、奖励和终局。规则修订输出中的 `first_counterexample` 指向触发修订的反例。比较 `action_only` 和 `frozen_experience`，可以看到修订前后的误报与漏报。
+回放会将 11 个归档动作逐步送入 Gymnasium，核对每一步的状态、奖励和终局标记。
 
 ## 让模型玩一局
 
@@ -152,19 +153,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
 
 另开终端，在项目根目录运行 `.venv/bin/python monitor.py`，打开它打印的本机地址，即可查看模型每轮看到的现场、选择的动作和游戏回执。在各自终端按 Ctrl+C 结束运行。
 
-每局使用新的状态目录，复用目录会沿用已有进度。要换游戏，在上例的复制命令中替换源文件，目标文件仍为 `$world/episode.json`，并相应修改 `--adapter`。
-
-| 游戏 | 局配置 | 适配器 |
-| --- | --- | --- |
-| Taxi-v4 | `examples/taxi/episode.json` | `taxi` |
-| MiniGrid 钥匙迷宫 | `examples/minigrid/worlds/door-key-b.json` | `doorworld` |
-| LavaGap（启用冻结经验） | `examples/minigrid/worlds/lava-gap-experience.json` | `doorworld` |
-
-要检验经验是否有助于通关，运行以下成对评测。它会调用模型，在四张地图上各玩两局，分别启用和关闭经验提示。[评测设计与报告字段](docs/learning.md#成对游玩评测)
-
-```sh
-.venv/bin/python benchmarks/paired_play.py --seeds 1000 1001 1003 1004 --repeats 1 --steps 35 --seconds 180
-```
+每局使用新的状态目录，复用目录会沿用已有进度。
 
 ## 接入自己的游戏
 
@@ -184,15 +173,15 @@ cp state/fixture.json "$world/fixture.json"
 GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 ```
 
-省略 `GAMEAGENT_ROOT` 时，运行时默认使用仓库的 `state/`。沙盒会改写其中的 `fixture.json`，完成后再次启动会读到已达目标的状态。Taxi 和 doorworld 从各自状态目录的 `episode.json` 加载游戏。
+省略 `GAMEAGENT_ROOT` 时，运行时默认使用仓库的 `state/`。沙盒会改写其中的 `fixture.json`，完成后再次启动会读到已达目标的状态。Taxi 从状态目录的 `episode.json` 加载游戏。
 
-要把游戏用于训练，还要准备可重复的起点，指定结果指标，并留出独立的复测任务。当前仓库提供 LavaGap 的提取与评分实现，接入其他游戏时需按自己的状态和结果定义学习规则。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
+要把游戏用于训练，需准备可重复的起点，指定结果指标，并留出独立的复测任务。学习规则应以该游戏可观察的状态和结果为依据。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
 ## 路线图
 
 - [x] 单局运行时支持持续观察、提交前复核、游戏回执确认和崩溃后对账。
 - [x] 归档对局可逐步回放，CI 在每次推送时运行回放。
-- [x] LavaGap 跨局学习示例和有无经验提示的成对评测。
+- [x] 跨局学习示例和有无经验提示的成对评测。
 - [ ] 多代递归改进，用评测结果和反例自动修订下一轮提取经验的方法。
 - [ ] 接入第一款商业游戏，优先选择回合制游戏。
 - [ ] 支持 Windows 和远程适配器。
@@ -201,7 +190,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 以下是七个待接入的训练场景。每张卡片列出拟训练任务，并在有参考项目时附上第三方控制层链接。GTA VI 配图来自 Rockstar Games，其余封面来自 Steam。实机视频将在接入后补充。
 
-这些场景多为 Windows PC 游戏，v0.1 运行时支持 macOS 和 Linux。归档中的部分 MiniGrid 对局，单次模型决策中位数约为 1 秒，因此优先考虑《杀戮尖塔 2》这类回合制游戏。接入实时游戏时，可由适配器提供“开到检查点”“走到任务标记”等持续动作，由游戏执行，模型根据途中回执决定是否调整。[延迟测量与运行记录](docs/experiments.md)
+这些场景多为 Windows PC 游戏，v0.1 运行时支持 macOS 和 Linux。首个商业游戏适配器优先考虑《杀戮尖塔 2》这类回合制游戏。接入实时游戏时，可由适配器提供“开到检查点”“走到任务标记”等持续动作，由游戏执行，模型根据途中回执决定是否调整。[延迟测量与运行记录](docs/experiments.md)
 
 <table width="100%">
   <tr>
@@ -275,7 +264,7 @@ node --test tests/test_*.mjs
 
 ## 项目来源与许可
 
-仓库随附上游的 [Apache License 2.0](LICENSE)。游戏演示素材的相关依赖许可分别见 [Gymnasium](docs/licenses/gymnasium.txt) 和 [MiniGrid](docs/licenses/minigrid.txt)。各第三方控制层的源码与许可见对应项目。
+仓库随附上游的 [Apache License 2.0](LICENSE)。Taxi 演示使用 [Gymnasium](docs/licenses/gymnasium.txt)。其他依赖的许可见[许可目录](docs/licenses/)，各第三方控制层的许可见对应项目。
 
 ## 特别鸣谢
 

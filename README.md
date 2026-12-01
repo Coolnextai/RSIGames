@@ -4,7 +4,7 @@
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
-**Available in v0.1:** Taxi and MiniGrid gameplay, episode replay, LavaGap rule learning, and paired gameplay evaluation. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
+**Available in v0.1:** Taxi gameplay and episode replay, offline rule learning, and paired evaluation tools. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
@@ -20,21 +20,23 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 | --- | --- |
 | Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
-| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare wins, lava deaths and native steps. |
+| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates and native steps. |
 
-[LavaGap evaluation](docs/lavagap-evaluation.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsiplaygames-v0.1-architecture.png)
+[Learning and evaluation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 ## How the Learning Agent revises a rule
 
-In one LavaGap episode, the agent moved forward onto an empty tile, then forward again into lava. The first move is a counterexample to “warn whenever the agent moves forward.” The offline learning script checks the tile before each recorded move and narrows the rule to **warn when moving forward into lava**.
+The learning script starts with actions that preceded a failure, then looks for successful uses of the same action. Those counterexamples narrow the rule to the conditions that matter. The revised rule is frozen and tested on held-out starts before it can be used as a hint. [Learning and evaluation (中文)](docs/learning.md)
 
-![Replay of two forward moves from the same LavaGap episode, followed by the revised rule and its held-out evaluation.](docs/media/lavagap-replay-en.gif)
+## Taxi episode replay
 
-On 1,806 held-out actions, both rules detected all 47 immediate failures, while the revision reduced false alarms from 546 to 0. [Reproduce this example](docs/lavagap-evaluation.md)
+In this archived run, the model picks up the passenger on step 2 and drops them off at the destination on step 11. The game returns a reward of +20.
+
+![Taxi replay showing pickup, navigation and drop-off at the destination.](docs/media/taxi-demo.gif)
 
 ## Model comparison
 
-**Planned benchmark.** How often does each model win under the same conditions, and does a rule learned from earlier episodes help it win more often? MiniGrid LavaGap is the proposed first game. We can replay its maps and check each outcome directly in the game engine. We will select leading international and Chinese models available at the start of testing and publish their exact model IDs and test dates.
+**Planned benchmark.** The proposed first task is Taxi passenger delivery. We will compare delivery rates and native steps across models using the same starting conditions and budgets, and publish the exact model IDs and test dates.
 
 Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
 
@@ -105,38 +107,37 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 </table>
 
 - **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
-- **Test the effect of experience.** For LavaGap, the proposed first round uses four held-out maps and three pairs per map (24 episodes per model). In each pair, both runs receive the adapter’s usual hints. One also receives the frozen rule. Each run starts a fresh session.
-- **Publish the evidence.** For each model and condition, report wins out of episodes played, lava deaths and mean native steps. List timeouts and interrupted runs separately and link the per-episode records alongside the summary. [Paired gameplay runner](benchmarks/paired_play.py)
+- **Repeat each task.** Run every model on the same seeds, starting each episode in a fresh session. Report fixed-destination and destination-change runs separately.
+- **Publish the evidence.** Report successful deliveries out of episodes played and mean native steps for each model. List timeouts and interrupted runs separately and link the episode records.
 
 <a name="same-model-with-and-without-rsiplaygames"></a>
 
 ## Framework evaluation
 
-**Planned benchmark.** In MiniGrid LavaGap, the same model will play each map from the same starting position in two configurations. The comparison will track which actions it chooses and how often it reaches the goal.
+**Planned benchmark.** In Taxi, the same model will start with the same cab position, passenger stop, and destination in both configurations. The comparison will track its actions and how often it delivers the passenger.
 
 | Configuration | How the model interacts with the game |
 | --- | --- |
 | Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
-| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the choice before submission and confirms the outcome from the game receipt. The model receives a hint when the reviewed LavaGap rule matches the current state. |
+| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the passenger changes destination, the runtime can reject a stale route to the old destination. |
 
-Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, map seed, initial heading, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
+Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, seed, passenger stop and destination, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
 
-We will publish the framework commit and episode records, with wins out of episodes played, lava deaths, mean native steps, and timeouts for each configuration. Direct baseline runs will be collected separately. The existing runner measures the effect of experience hints within RSIPlayGames. [Paired gameplay runner](benchmarks/paired_play.py)
+We will publish the framework commit and episode records, with successful deliveries out of episodes played, mean native steps, and timeouts for each configuration.
 
 ## Replay offline
 
-Use Python 3.12 on macOS or Linux. After dependency installation, both commands run locally without a model account.
+Use Python 3.12 on macOS or Linux. Once dependencies are installed, the Taxi replay runs offline without a model account.
 
 ```sh
 git clone https://github.com/Coolnextai/RSIPlayGames.git
 cd RSIPlayGames
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r examples/minigrid/requirements.txt
-.venv/bin/python benchmarks/replay.py
-.venv/bin/python benchmarks/learning.py --show-revision
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python benchmarks/replay.py --episode demo/live
 ```
 
-Replay checks each archived action against the game engine’s state, reward and termination flags. The v0.1 archive contains **62 episodes and 1,050 native steps**. In the learning output, find `first_counterexample` for the step that challenges the original rule, then compare the `FP` column for `action_only` and `frozen_experience`.
+The replay sends the 11 archived actions to Gymnasium and checks the state, reward, and termination flags after each step.
 
 ## Play live
 
@@ -154,23 +155,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
 
 In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Watch an archived Taxi run](docs/media/taxi-demo.gif) · [Runtime entry point](run.py)
 
-Start each episode in a fresh state directory. To switch games, replace the source of the copy command below the directory setup and pass the corresponding adapter to the launcher. Keep the destination filename `episode.json`.
-
-| Game | Source configuration | Adapter |
-| --- | --- | --- |
-| Taxi-v4 | `examples/taxi/episode.json` | `taxi` |
-| MiniGrid DoorKey | `examples/minigrid/worlds/door-key-b.json` | `doorworld` |
-| MiniGrid LavaGap with the frozen rule | `examples/minigrid/worlds/lava-gap-experience.json` | `doorworld` |
-
-### Measure gameplay outcomes
-
-With the live setup above, run one pair per map. Both arms receive the adapter’s usual action-effect hints. Only one arm also receives the frozen rule.
-
-```sh
-.venv/bin/python benchmarks/paired_play.py --seeds 1000 1001 1003 1004 --repeats 1 --steps 35 --seconds 180
-```
-
-This configuration calls the model for eight episodes. Each pair uses the same map, model and budget, with a fresh session for each episode. The runner prints its output directory. After all pairs complete, inspect `report.json` for wins, lava deaths and native steps. [Paired evaluation code](benchmarks/paired_play.py)
+Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
 
 ## Build an adapter
 
@@ -190,13 +175,13 @@ cp state/fixture.json "$world/fixture.json"
 GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 ```
 
-For learning or evaluation, also define reproducible starts, an outcome metric and independent retest tasks. The shipped extractor is specific to LavaGap. Each new game needs rules tied to its own observations and outcomes.
+For learning or evaluation, define reproducible starts, an outcome metric and independent retest tasks. Each new game needs rules tied to its own observations and outcomes.
 
 ## Roadmap
 
 - [x] Single-episode runtime with observation, action validation, game receipts and crash reconciliation.
 - [x] Step-by-step replay of archived episodes in CI.
-- [x] Offline LavaGap rule extraction, frozen evaluation and a paired gameplay runner.
+- [x] Offline rule extraction, frozen evaluation and a paired gameplay runner.
 - [ ] Multi-generation RSI using evaluation feedback to automatically revise how rules are extracted or selected.
 - [ ] First commercial-game adapter, with a turn-based game as the initial target.
 - [ ] Windows support and remote adapters.
@@ -275,7 +260,7 @@ node --test tests/test_*.mjs
 
 ## License
 
-[Apache License 2.0](LICENSE). The demos use [Gymnasium](docs/licenses/gymnasium.txt) and [MiniGrid](docs/licenses/minigrid.txt). Third-party control projects have their own licenses.
+[Apache License 2.0](LICENSE). The Taxi demo uses [Gymnasium](docs/licenses/gymnasium.txt). See the [license directory](docs/licenses/) for dependency notices. Third-party control projects have their own licenses.
 
 <a id="特别鸣谢"></a>
 
