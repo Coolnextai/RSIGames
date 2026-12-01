@@ -1,6 +1,6 @@
 # RSIPlayGame
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [GitHub repository](https://github.com/Coolnextai/RSIPlayGame)
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
@@ -8,7 +8,7 @@
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Build an adapter](#build-an-adapter) · [Architecture](#architecture) · [Model comparison plan](#model-comparison) · [Framework evaluation](#framework-evaluation) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
+[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Build an adapter](#build-an-adapter) · [Architecture](#architecture) · [Scoring and model comparison](#evaluation) · [Framework evaluation](#framework-evaluation) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
 ## Replay offline
 
@@ -66,6 +66,8 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 | Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
 
 [Evaluation and scoring (中文)](docs/evaluation.md) · [Learning and rule validation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
+
+<a id="evaluation"></a>
 
 ## Model comparison
 
