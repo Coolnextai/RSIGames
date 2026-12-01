@@ -4,7 +4,7 @@
 
 **基于递归自我改进（RSI）的通用 AI 打游戏智能体框架。**
 
-v0.1 提供 Taxi 单局运行与对局回放，并包含跨局规则学习和成对评测工具。多代自动递归改进见[路线图](#路线图)。
+v0.1 提供 单局运行与对局回放，并包含跨局规则学习和成对评测工具。多代自动递归改进见[路线图](#路线图)。
 
 打游戏 Agent 记录每一步的观察、动作和游戏结果。学习 Agent 从这些记录中提取并检验规则，供后续对局决策时使用。
 
@@ -24,7 +24,7 @@ v0.1 提供 Taxi 单局运行与对局回放，并包含跨局规则学习和成
 
 ## 模型实测
 
-**首轮对比筹备中。** 拟从 Taxi 乘客接送任务开始，在相同起点和预算下比较各模型的送达率和动作步数。开测时将公开具体模型 ID 和测试日期。
+**首轮对比筹备中。** 各模型将在相同游戏任务、起点和预算下运行。对比指标包括任务完成率和原生动作数。开测时将公开具体模型 ID 和测试日期。
 
 以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
 
@@ -95,37 +95,39 @@ v0.1 提供 Taxi 单局运行与对局回放，并包含跨局规则学习和成
 </table>
 
 - **统一条件。** 所有模型使用同一框架提交、地图、基础提示词和候选动作，每局的动作上限与时间上限也相同。
-- **重复运行。** 每个模型使用相同的一组种子，每次从新会话开始。分别记录固定目的地和途中改址的对局。
-- **公开逐局结果。** 按模型报告成功送达局数与总局数、平均原生动作数，并单列超时和中断的对局。
+- **重复运行。** 每个模型使用相同的一组种子，每次从新会话开始。逐局记录初始状态和任务结果。
+- **公开逐局结果。** 按模型报告完成任务的局数与总局数、平均原生动作数，并单列超时和中断的对局。
 
 <a name="同一模型有无-rsiplaygames-框架的打游戏对比"></a>
 
 ## 框架对照评测
 
-**首轮评测筹备中。** 在 Taxi 中，让同一模型从相同的车位、乘客站点和目的地出发，比较它直接操作游戏和通过 RSIPlayGames 运行时的动作选择与送达表现。
+**首轮评测筹备中。** 让同一模型在相同的游戏状态下开始同一项任务，比较直接调用和通过 RSIPlayGames 运行时的动作选择与任务完成率。
 
 | 运行方式 | 模型如何与游戏交互 |
 | --- | --- |
 | 直接调用模型（基线） | 每步向模型提供可见状态和候选动作，将所选动作提交给游戏，再返回执行结果。全程使用最小控制循环，不启用跨局经验提示。 |
-| 通过 RSIPlayGames 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。例如乘客改址后，指向旧目的地的过期路线会被拒绝。 |
+| 通过 RSIPlayGames 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。如果游戏状态已经变化，运行时会拒绝过期动作。 |
 
-每对对局使用独立会话，固定模型版本、采样设置、地图种子、乘客起点与目的地、基础提示词、可见游戏信息、候选动作以及步数和时间上限。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
+![同一模型在相同起点的对局回放占位图：左侧为直接调用模型，右侧为通过 RSIPlayGames 运行。](docs/media/framework-comparison-zh.svg)
 
-评测完成后将公开框架版本和逐局记录，并汇总两组的送达局数与总局数、平均原生动作数和超时次数。
+每对对局使用独立会话，固定模型版本、采样设置、游戏种子、初始状态和任务目标、基础提示词、可见游戏信息、候选动作以及步数和时间上限。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
+
+评测完成后将公开框架版本和逐局记录，并汇总两组完成任务的局数与总局数、平均原生动作数和超时次数。
 
 ## 快速开始
 
-在 macOS 或 Linux 上使用 Python 3.12。安装依赖后即可离线重放 Taxi 的接送过程，无需模型密钥。
+在 macOS 或 Linux 上使用 Python 3.12。安装依赖后即可离线验证归档对局，无需模型密钥。
 
 ```sh
 git clone https://github.com/Coolnextai/RSIPlayGames.git
 cd RSIPlayGames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python benchmarks/replay.py --episode demo/live
+.venv/bin/python benchmarks/replay.py
 ```
 
-回放会将 11 个归档动作逐步送入 Gymnasium，核对每一步的状态、奖励和终局标记。
+回放脚本按归档顺序执行动作，逐步核对游戏状态、奖励和终局标记。
 
 ## 让模型玩一局
 
@@ -136,14 +138,14 @@ python3.12 -m venv .venv
 export DEEPSEEK_API_KEY='你的密钥'
 
 mkdir -p local
-world=$(mktemp -d "$PWD/local/taxi.XXXXXX")
-cp examples/taxi/episode.json "$world/episode.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
+world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
+cp state/fixture.json "$world/fixture.json"
+GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 ```
 
 另开终端，在项目根目录运行 `.venv/bin/python monitor.py`，打开它打印的本机地址，即可查看模型每轮看到的现场、选择的动作和游戏回执。在各自终端按 Ctrl+C 结束运行。
 
-每局使用新的状态目录，复用目录会沿用已有进度。
+此示例使用沙盒适配器，目标是从位置 0 走到位置 3。每局使用新的状态目录，复用目录会沿用已有进度。
 
 ## 接入自己的游戏
 
@@ -151,19 +153,8 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
 
 | 接口 | 游戏适配器负责什么 |
 | --- | --- |
-| `observe(root)` | 返回当前目标、玩家可见的信息和可选动作，附上游戏会话、状态版本和快照有效期。例如，乘客改址后要更新目的地与版本。 |
-| `act(root, intent)` | 执行前复核会话和版本，按意图 ID 去重，再从游戏读取实际结果。例如，只有引擎确认乘客在目标站下车，才能记录送达。 |
-
-完成[让模型玩一局](#让模型玩一局)中的 Node.js 与密钥配置后，在新状态目录启动沙盒。
-
-```sh
-mkdir -p local
-world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
-cp state/fixture.json "$world/fixture.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
-```
-
-省略 `GAMEAGENT_ROOT` 时，运行时默认使用仓库的 `state/`。沙盒会改写其中的 `fixture.json`，完成后再次启动会读到已达目标的状态。Taxi 从状态目录的 `episode.json` 加载游戏。
+| `observe(root)` | 返回当前目标、玩家可见的信息和可选动作，附上游戏会话、状态版本和快照有效期。 |
+| `act(root, intent)` | 执行前复核会话和版本，按意图 ID 去重，再从游戏读取实际结果。 |
 
 要把游戏用于训练，需准备可重复的起点，指定结果指标，并留出独立的复测任务。学习规则应以该游戏可观察的状态和结果为依据。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
@@ -254,7 +245,7 @@ node --test tests/test_*.mjs
 
 ## 项目来源与许可
 
-仓库随附上游的 [Apache License 2.0](LICENSE)。Taxi 演示使用 [Gymnasium](docs/licenses/gymnasium.txt)。其他依赖的许可见[许可目录](docs/licenses/)，各第三方控制层的许可见对应项目。
+仓库随附上游的 [Apache License 2.0](LICENSE)。依赖的许可见[许可目录](docs/licenses/)，各第三方控制层的许可见对应项目。
 
 ## 特别鸣谢
 

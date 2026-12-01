@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="192" viewBox="0 0 980 192" role="img" aria-labelledby="title">
+  <title id="title">Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIPlayGames.</title>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="480" height="190" rx="9" fill="#f4f6fa" stroke="#cbd3df"/>
+    <text x="24" y="39" fill="#25344a" font-size="22" font-weight="600">Direct model baseline</text>
+    <path d="M24 55h434" stroke="#cbd3df"/>
+    <g transform="translate(217 76)" fill="none" stroke="#77869e" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="1" y="1" width="46" height="34" rx="4"/>
+      <path d="m20 10 12 8-12 8z"/>
+    </g>
+    <text x="241" y="148" text-anchor="middle" fill="#50627a" font-size="19">Gameplay replay pending</text>
+  </g>
+  <g transform="translate(498 0)">
+    <rect x="1" y="1" width="480" height="190" rx="9" fill="#f4f6fa" stroke="#cbd3df"/>
+    <text x="24" y="39" fill="#25344a" font-size="22" font-weight="600">Through RSIPlayGames</text>
+    <path d="M24 55h434" stroke="#cbd3df"/>
+    <g transform="translate(217 76)" fill="none" stroke="#77869e" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="1" y="1" width="46" height="34" rx="4"/>
+      <path d="m20 10 12 8-12 8z"/>
+    </g>
+    <text x="241" y="148" text-anchor="middle" fill="#50627a" font-size="19">Gameplay replay pending</text>
+  </g>
+  </g>
+</svg>

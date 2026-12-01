@@ -1,6 +1,6 @@
 # 接入一个游戏
 
-启动器通过 `python3 run.py --adapter 名称` 加载项目内的 `adapters/<名称>.py`。模块提供两个同步函数，`root` 是该局的状态目录。最小例子见 [sandbox.py](../adapters/sandbox.py)，带地图、路线与游戏回执的例子见 [taxi.py](../adapters/taxi.py)。
+启动器通过 `python3 run.py --adapter 名称` 加载项目内的 `adapters/<名称>.py`。模块提供两个同步函数，`root` 是该局的状态目录。最小例子见 [sandbox.py](../adapters/sandbox.py)。
 
 ## 为新游戏定义训练任务
 
@@ -29,8 +29,6 @@
 | `last_result` | 最近的实际动作回执，需能按动作 ID 与游戏会话对应。 |
 
 有地图时，由适配器决定能读取的地图范围及地标。游戏可从玩家能打开的地图或玩家已到访的区域构建路线。`runtime/navigation.py` 的 `route_options(start, neighbors, landmarks)` 支持有限图上的等代价有向边及多个抵达位置。可以把朝向纳入节点，或由游戏自己的导航服务给出首步。例如，`{"出口": {"distance": 3, "first_action": "forward"}}`。不可达用 `null`，已抵达用距离 0 和空首步。运行时会把可走的路线首步显示为编号候选，并附剩余步数和当前原生动作。
-
-Taxi 适配器根据乘客位置、车位和目的地生成接送及导航候选。乘客途中改址时，新的观察会更新目的地和路线。提交前复核动作所属的版本，可防止旧路线在新状态下执行。
 
 ## 提交与回执
 

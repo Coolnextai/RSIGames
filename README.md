@@ -4,7 +4,7 @@
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
-**Available in v0.1:** Taxi gameplay and episode replay, offline rule learning, and paired evaluation tools. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
+**Available in v0.1:** Single-episode gameplay and replay, offline rule learning, and paired evaluation tools. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
@@ -26,7 +26,7 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 
 ## Model comparison
 
-**Planned benchmark.** The proposed first task is Taxi passenger delivery. We will compare delivery rates and native steps across models using the same starting conditions and budgets, and publish the exact model IDs and test dates.
+**Planned benchmark.** We will compare task completion rates and native steps across models using the same starting conditions and budgets, and publish the exact model IDs and test dates.
 
 Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
 
@@ -97,37 +97,39 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 </table>
 
 - **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
-- **Repeat each task.** Run every model on the same seeds, starting each episode in a fresh session. Report fixed-destination and destination-change runs separately.
-- **Publish the evidence.** Report successful deliveries out of episodes played and mean native steps for each model. List timeouts and interrupted runs separately and link the episode records.
+- **Repeat each task.** Run every model on the same seeds, starting each episode in a fresh session. Record the initial state and outcome for each run.
+- **Publish the evidence.** Report tasks completed out of episodes played and mean native steps for each model. List timeouts and interrupted runs separately and link the episode records.
 
 <a name="same-model-with-and-without-rsiplaygames"></a>
 
 ## Framework evaluation
 
-**Planned benchmark.** In Taxi, the same model will start with the same cab position, passenger stop, and destination in both configurations. The comparison will track its actions and how often it delivers the passenger.
+**Planned benchmark.** The same model will attempt the same task from the same initial game state in both configurations. We will compare its action choices and how often it completes the task.
 
 | Configuration | How the model interacts with the game |
 | --- | --- |
 | Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
-| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the passenger changes destination, the runtime can reject a stale route to the old destination. |
+| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
 
-Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, seed, passenger stop and destination, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
+![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIPlayGames.](docs/media/framework-comparison-en.svg)
 
-We will publish the framework commit and episode records, with successful deliveries out of episodes played, mean native steps, and timeouts for each configuration.
+Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, game seed, initial state, task objective, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
+
+We will publish the framework commit and episode records, with tasks completed out of episodes played, mean native steps, and timeouts for each configuration.
 
 ## Replay offline
 
-Use Python 3.12 on macOS or Linux. Once dependencies are installed, the Taxi replay runs offline without a model account.
+Use Python 3.12 on macOS or Linux. Once dependencies are installed, the archived episodes can be replayed offline without a model account.
 
 ```sh
 git clone https://github.com/Coolnextai/RSIPlayGames.git
 cd RSIPlayGames
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python benchmarks/replay.py --episode demo/live
+.venv/bin/python benchmarks/replay.py
 ```
 
-The replay sends the 11 archived actions to Gymnasium and checks the state, reward, and termination flags after each step.
+The replay runs the archived actions in order and checks the game state, reward, and termination flags after each step.
 
 ## Play live
 
@@ -138,14 +140,14 @@ Start with the Python environment above, then install Node.js 24+ and npm. This 
 export DEEPSEEK_API_KEY='your-api-key'
 
 mkdir -p local
-world=$(mktemp -d "$PWD/local/taxi.XXXXXX")
-cp examples/taxi/episode.json "$world/episode.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter taxi
+world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
+cp state/fixture.json "$world/fixture.json"
+GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 ```
 
 In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Runtime entry point](run.py)
 
-Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
+The sandbox task is to move from position 0 to position 3. Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
 
 ## Build an adapter
 
@@ -155,15 +157,6 @@ Create `adapters/<name>.py` and implement two functions. The sandbox shows the c
 | --- | --- |
 | `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
 | `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
-
-After the live setup, try the sandbox in its own directory. Omitting `GAMEAGENT_ROOT` uses the repository’s `state/` directory, and a subsequent run can pick up an already completed task.
-
-```sh
-mkdir -p local
-world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
-cp state/fixture.json "$world/fixture.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
-```
 
 For learning or evaluation, define reproducible starts, an outcome metric and independent retest tasks. Each new game needs rules tied to its own observations and outcomes.
 
@@ -250,7 +243,7 @@ node --test tests/test_*.mjs
 
 ## License
 
-[Apache License 2.0](LICENSE). The Taxi demo uses [Gymnasium](docs/licenses/gymnasium.txt). See the [license directory](docs/licenses/) for dependency notices. Third-party control projects have their own licenses.
+[Apache License 2.0](LICENSE). See the [license directory](docs/licenses/) for dependency notices. Third-party control projects have their own licenses.
 
 <a id="特别鸣谢"></a>
 
