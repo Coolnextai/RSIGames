@@ -8,7 +8,7 @@
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Model comparison](#model-comparison) · [With and without the framework](#same-model-with-and-without-rsiplaygames) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
+[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Model comparison](#model-comparison) · [Framework evaluation](#framework-evaluation) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
 <a id="框架分层"></a>
 
@@ -108,17 +108,20 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 - **Test the effect of experience.** For LavaGap, the proposed first round uses four held-out maps and three pairs per map (24 episodes per model). In each pair, both runs receive the adapter’s usual hints. One also receives the frozen rule. Each run starts a fresh session.
 - **Publish the evidence.** For each model and condition, report wins out of episodes played, lava deaths and mean native steps. List timeouts and interrupted runs separately and link the per-episode records alongside the summary. [Paired gameplay runner](benchmarks/paired_play.py)
 
-## Same model, with and without RSIPlayGames
+<a name="same-model-with-and-without-rsiplaygames"></a>
 
-**Planned benchmark. Replays and results are pending.** On the same MiniGrid LavaGap map, where does the same model first choose a different move when it plays through RSIPlayGames?
+## Framework evaluation
 
-| Left replay · Model plays directly | Right replay · Model plays through RSIPlayGames |
+**Planned benchmark.** In MiniGrid LavaGap, the same model will play each map from the same starting position in two configurations. The comparison will track which actions it chooses and how often it reaches the goal.
+
+| Configuration | How the model interacts with the game |
 | --- | --- |
-| A minimal loop gives the model the visible state and available actions, submits its choice to the game, and returns the outcome. The framework runtime and cross-episode hints are disabled. | The same model selects actions through the framework. The runtime rechecks each action before submission and reads the game receipt. When the reviewed LavaGap rule matches the situation, the model receives a hint. |
+| Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
+| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the choice before submission and confirms the outcome from the game receipt. The model receives a hint when the reviewed LavaGap rule matches the current state. |
 
-The replays will align by game step and mark the first different move and each episode’s outcome. Each pair will start in fresh sessions with the same model version, sampling settings, map seed, initial heading, base task prompt, visible game information, action choices, and budget.
+Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, map seed, initial heading, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
 
-Across repeated runs, we will report wins out of episodes played, lava deaths, mean native steps, and timeouts, alongside the episode records and framework version. The existing [paired evaluation runner](benchmarks/paired_play.py) toggles experience hints inside the framework. The direct-play baseline requires separate runs.
+We will publish the framework commit and episode records, with wins out of episodes played, lava deaths, mean native steps, and timeouts for each configuration. Direct baseline runs will be collected separately. The existing runner measures the effect of experience hints within RSIPlayGames. [Paired gameplay runner](benchmarks/paired_play.py)
 
 ## Replay offline
 
