@@ -51,7 +51,7 @@ Create `adapters/<name>.py` and implement two functions. The sandbox shows the c
 | `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
 | `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
 
-For learning or evaluation, define reproducible starts, an outcome metric and independent retest tasks. Each new game needs rules tied to its own observations and outcomes.
+For evaluation, define reproducible starts, a verifiable success criterion, and holdout tasks. Each new game needs rules tied to its own observations and outcomes.
 
 <a id="框架分层"></a>
 
@@ -65,83 +65,20 @@ For learning or evaluation, define reproducible starts, an outcome metric and in
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
 | Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
 
-[Learning and evaluation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
+[Evaluation and scoring (中文)](docs/evaluation.md) · [Learning and rule validation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 ## Model comparison
 
-**Planned benchmark.** We will compare task completion rates and native steps across models using the same starting conditions and budgets, and publish the exact model IDs and test dates.
+**The first benchmark is in preparation. Games and tasks are pending.** Each model receives the same starting conditions, visible information, available actions, and budgets. Planned model families include Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax, Step, Grok, and Llama.
 
-Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
+| Dimension | Weight | What it measures |
+| --- | ---: | --- |
+| Task completion | 50 | Completion rate on standard scenarios |
+| Reliability | 20 | Rate of verified outcomes, with timeouts, crashes, and receipt errors reported separately |
+| Action efficiency | 15 | Native actions in successful episodes relative to a fixed reference policy |
+| Generalization | 15 | Completion rate on unseen starts, maps, or reproducible variations |
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Claude</strong><br>Anthropic</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GPT</strong><br>OpenAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Gemini</strong><br>Google</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>DeepSeek</strong><br>DeepSeek</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Qwen</strong><br>Alibaba</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Kimi</strong><br>Moonshot AI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GLM</strong><br>Z.ai (Zhipu AI)</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>MiniMax</strong><br>MiniMax</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Step</strong><br>StepFun</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Grok</strong><br>xAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Llama</strong><br>Meta</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-</table>
-
-- **Match the conditions.** Use the same framework commit, maps, base prompt, action choices, step limit and time limit for every model.
-- **Repeat each task.** Run every model on the same seeds, starting each episode in a fresh session. Record the initial state and outcome for each run.
-- **Publish the evidence.** Report tasks completed out of episodes played and mean native steps for each model. List timeouts and interrupted runs separately and link the episode records.
+Results will include exact model IDs, dates, episode records, and representative replays. Paired runs on the same model and starts will measure the effect of cross-episode hints. [Scoring and episode format (中文)](docs/evaluation.md)
 
 <a name="same-model-with-and-without-rsiplaygames"></a>
 
@@ -156,9 +93,9 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 
 ![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIPlayGame.](docs/media/framework-comparison-en.svg)
 
-Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, game seed, initial state, task objective, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
+Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, starting state, objective, base prompt, visible information, actions, and budgets. Both configurations run with cross-episode hints disabled. Replays will align by game step so readers can see where the two runs diverge.
 
-We will publish the framework commit and episode records, with tasks completed out of episodes played, mean native steps, and timeouts for each configuration. The [v0.1 paired gameplay runner](docs/learning.md#成对游玩评测) measures the effect of cross-episode hints.
+Results will include the framework commit, episode records, dimension scores, paired changes, and failure reasons. A separate comparison measures cross-episode hints by toggling frozen experience on the same runtime. [Comparison design (中文)](docs/evaluation.md#对照方式)
 
 ## Roadmap
 

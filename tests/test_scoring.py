@@ -1,0 +1,75 @@
+import unittest
+
+from benchmarks.score import score_suite
+
+
+def case(case_id, split, *, game="example", task="dispatch"):
+    return dict(id=case_id, game=game, task=task, split=split,
+                reference_actions=4, action_budget=12, time_budget_ms=6000)
+
+
+def episode(case_id, outcome="success", actions=4):
+    if outcome == "runtime_timeout":
+        return dict(case_id=case_id, outcome=outcome, reason="No response from runtime")
+    return dict(case_id=case_id, outcome=outcome, evidence=f"receipts/{case_id}.json",
+                native_actions=actions, elapsed_ms=2000)
+
+
+def results(*episodes, label="candidate"):
+    return dict(suite_id="test-suite", configuration=label, episodes=list(episodes))
+
+
+class ScoringTest(unittest.TestCase):
+    suite = dict(suite_id="test-suite", cases=[case("s1", "standard"), case("s2", "standard"), case("h", "holdout")])
+
+    def test_dimensions_and_paired_comparison(self):
+        candidate = results(episode("s1", actions=8), episode("s2", "failure", 1), episode("h"))
+        baseline = results(episode("s1", "failure"), episode("s2"), episode("h", "runtime_timeout"), label="baseline")
+        report = score_suite(self.suite, candidate, baseline)
+        self.assertEqual(report["candidate"]["score"], 67.5)
+        self.assertEqual(report["candidate"]["dimensions"],
+                         dict(completion=50, reliability=100, efficiency=50, generalization=100))
+        self.assertEqual(report["baseline"]["outcomes"]["runtime_timeout"], 1)
+        paired = report["comparison"]
+        self.assertEqual((paired["matched_cases"], paired["gained_successes"], paired["lost_successes"]), (3, 2, 1))
+        self.assertEqual(paired["dimension_deltas"]["generalization"], 100)
+
+    def test_equal_weighting_by_task_and_game(self):
+        cases = [case(f"s{i}", "standard") for i in range(6)] + [case("h", "holdout")]
+        cases += [case(f"other-{split}", split, task="other") for split in ("standard", "holdout")]
+        cases += [case(f"second-{split}", split, game="second") for split in ("standard", "holdout")]
+        all_results = [episode(row["id"], "failure" if row["id"].startswith("other-") else "success") for row in cases]
+        report = score_suite(dict(suite_id="test-suite", cases=cases), results(*all_results))
+        self.assertEqual(report["candidate"]["dimensions"]["completion"], 75)
+        self.assertEqual(report["candidate"]["dimensions"]["generalization"], 75)
+
+    def test_missing_results_and_missing_splits_withhold_total(self):
+        candidate = results(episode("s1"), episode("s2"))
+        baseline = results(episode("s1"), episode("s2"), episode("h"), label="baseline")
+        report = score_suite(self.suite, candidate, baseline)
+        self.assertIsNone(report["candidate"]["score"])
+        self.assertEqual(report["candidate"]["missing_cases"], ["h"])
+        self.assertIsNone(report["comparison"]["dimension_deltas"])
+        standard_only = dict(suite_id="test-suite", cases=self.suite["cases"][:2])
+        self.assertIsNone(score_suite(standard_only, candidate)["candidate"]["score"])
+
+    def test_rejects_duplicate_results_and_success_outside_budget(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate result"):
+            score_suite(self.suite, results(episode("s1"), episode("s1")))
+        with self.assertRaisesRegex(ValueError, "action budget exceeded"):
+            score_suite(self.suite, results(episode("s1", actions=13)))
+        late_success = dict(episode("s1"), elapsed_ms=6001)
+        with self.assertRaisesRegex(ValueError, "success exceeds time budget"):
+            score_suite(self.suite, results(late_success))
+
+    def test_game_deadline_is_a_verified_failure(self):
+        deadline = dict(episode("s1", "time_budget"), elapsed_ms=6000)
+        candidate = results(deadline, episode("s2", "action_budget", 12), episode("h", "runtime_timeout"))
+        report = score_suite(self.suite, candidate)["candidate"]
+        self.assertEqual(report["dimensions"]["completion"], 0)
+        self.assertEqual(report["dimensions"]["efficiency"], 0)
+        self.assertEqual(report["dimensions"]["reliability"], 66.6667)
+
+
+if __name__ == "__main__":
+    unittest.main()

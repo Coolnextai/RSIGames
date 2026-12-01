@@ -49,7 +49,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 | `observe(root)` | 返回当前目标、玩家可见的信息和可选动作，附上游戏会话、状态版本和快照有效期。 |
 | `act(root, intent)` | 执行前复核会话和版本，按意图 ID 去重，再从游戏读取实际结果。 |
 
-要把游戏用于训练，需准备可重复的起点，指定结果指标，并留出独立的复测任务。学习规则应以该游戏可观察的状态和结果为依据。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
+为评测准备可重复的起点、可核验的成功判据和独立的留出任务。学习规则应以该游戏可观察的状态和结果为依据。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
 ## 框架分层
 
@@ -61,83 +61,20 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 | 学习 Agent · 跨局学习 | 离线脚本根据归档对局提取规则，用反例修订，在未见布局上复测。维护者审核发布后，启用经验的对局只在条件匹配时提示策略 Agent。 |
 | 成对评测 | 在相同模型、地图和预算下分别运行有经验提示和无经验提示的对局，比较通关率、死亡次数和动作步数。 |
 
-[训练与评测方法](docs/learning.md) · [运行时设计](DESIGN.md) · [运行记录](docs/experiments.md)
+[评测与评分标准](docs/evaluation.md) · [训练与规则验证](docs/learning.md) · [运行时设计](DESIGN.md) · [运行记录](docs/experiments.md)
 
 ## 模型实测
 
-**首轮对比筹备中。** 各模型将在相同游戏任务、起点和预算下运行。对比指标包括任务完成率和原生动作数。开测时将公开具体模型 ID 和测试日期。
+**首轮正式评测筹备中，游戏和任务待定。** 各模型使用相同的任务起点、可见信息、候选动作和预算。拟测模型系列包括 Claude、GPT、Gemini、DeepSeek、Qwen、Kimi、GLM、MiniMax、Step、Grok 和 Llama。
 
-以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
+| 评分维度 | 权重 | 衡量什么 |
+| --- | ---: | --- |
+| 任务完成 | 50 | 标准场景的任务完成率 |
+| 稳定性 | 20 | 可核验的终局比例，以及超时、崩溃和回执异常 |
+| 动作效率 | 15 | 成功局相对预设参考策略的原生动作成本 |
+| 泛化 | 15 | 未见起点、新地图或预设扰动中的任务完成率 |
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Claude</strong><br>Anthropic</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GPT</strong><br>OpenAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Gemini</strong><br>Google</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>DeepSeek</strong><br>深度求索</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Qwen</strong><br>阿里巴巴</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Kimi</strong><br>月之暗面</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GLM</strong><br>智谱</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>MiniMax</strong><br>稀宇科技</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Step</strong><br>阶跃星辰</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Grok</strong><br>xAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Llama</strong><br>Meta</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-</table>
-
-- **统一条件。** 所有模型使用同一框架提交、地图、基础提示词和候选动作，每局的动作上限与时间上限也相同。
-- **重复运行。** 每个模型使用相同的一组种子，每次从新会话开始。逐局记录初始状态和任务结果。
-- **公开逐局结果。** 按模型报告完成任务的局数与总局数、平均原生动作数，并单列超时和中断的对局。
+评测发布时附上具体模型 ID、运行日期、逐局结果和代表性回放。经验提示的收益以同一模型和起点的配对结果汇报。 [评分与逐局记录格式](docs/evaluation.md)
 
 <a name="同一模型有无-rsiplaygames-框架的打游戏对比"></a>
 
@@ -152,9 +89,9 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ![同一模型在相同起点的对局回放占位图：左侧为直接调用模型，右侧为通过 RSIPlayGame 运行。](docs/media/framework-comparison-zh.svg)
 
-每对对局使用独立会话，固定模型版本、采样设置、游戏种子、初始状态和任务目标、基础提示词、可见游戏信息、候选动作以及步数和时间上限。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
+每对对局使用独立会话，固定模型版本、采样设置、起点、任务目标、基础提示词、可见信息、候选动作和预算。两组均关闭跨局经验。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
 
-评测完成后将公开框架版本和逐局记录，并汇总两组完成任务的局数与总局数、平均原生动作数和超时次数。v0.1 已提供[跨局经验成对评测](docs/learning.md#成对游玩评测)，用于衡量经验提示的效果。
+结果将随框架版本和逐局记录发布，包含四维分数、配对变化和失败原因。跨局经验另做一组对照，在相同运行时下切换冻结经验。 [三种对照方式](docs/evaluation.md#对照方式)
 
 ## 路线图
 
