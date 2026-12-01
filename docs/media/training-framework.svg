@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="992" viewBox="0 0 1440 992" role="img" aria-labelledby="title desc"><title id="title">RSIPlayGames · 打游戏智能体训练框架</title><desc id="desc">游戏提供任务、观察、动作、结果与可复测起点。单局产生轨迹，跨局修订经验，用保留任务复测。虚线区域表示多代训练目标。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="992" viewBox="0 0 1440 992" role="img" aria-labelledby="title desc"><title id="title">RSIPlayGame · 打游戏智能体训练框架</title><desc id="desc">游戏提供任务、观察、动作、结果与可复测起点。单局产生轨迹，跨局修订经验，用保留任务复测。虚线区域表示多代训练目标。</desc>
 <rect x="0" y="0" width="1440" height="992" rx="0" fill="#F8FAF6" stroke="none" stroke-width="2" stroke-dasharray="none"/>
 <rect x="0" y="0" width="1440" height="184" rx="0" fill="#152F2A" stroke="none" stroke-width="2" stroke-dasharray="none"/>
-<text x="56" y="48" fill="#A3D9B9" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="18">RSIPlayGames   /   GAME-PLAYING AGENT TRAINING</text>
+<text x="56" y="48" fill="#A3D9B9" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="18">RSIPlayGame   /   GAME-PLAYING AGENT TRAINING</text>
 <text x="54" y="113" fill="#FFFFFF" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="49">用 RSI 训练打游戏智能体的通用框架</text>
 <text x="56" y="156" fill="#D0E6DA" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="400" font-size="23">从对局中提取规则，在新关卡复测，把验证过的经验带回下一局。</text>
 <text x="56" y="235" fill="#152F2A" font-family="PingFang SC, Helvetica Neue, sans-serif" font-weight="650" font-size="28">游戏接入</text>

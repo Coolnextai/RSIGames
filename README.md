@@ -1,4 +1,4 @@
-# RSIPlayGames
+# RSIPlayGame
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -8,21 +8,64 @@
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
 
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Architecture](#architecture) · [Model comparison](#model-comparison) · [Framework evaluation](#framework-evaluation) · [Build an adapter](#build-an-adapter) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
+[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Build an adapter](#build-an-adapter) · [Architecture](#architecture) · [Model comparison plan](#model-comparison) · [Framework evaluation](#framework-evaluation) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
+
+## Replay offline
+
+Use Python 3.12 on macOS or Linux. Once dependencies are installed, the archived episodes can be replayed offline without a model account.
+
+```sh
+git clone https://github.com/Coolnextai/RSIPlayGame.git
+cd RSIPlayGame
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python benchmarks/replay.py
+```
+
+The replay runs the archived actions in order and checks the game state, reward, and termination flags after each step.
+
+## Play live
+
+Start with the Python environment above, then install Node.js 24+ and npm. This path calls a model and requires an API key. The runtime defaults to DeepSeek’s `deepseek-flash`.
+
+```sh
+(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
+export DEEPSEEK_API_KEY='your-api-key'
+
+mkdir -p local
+world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
+cp state/fixture.json "$world/fixture.json"
+GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
+```
+
+In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Runtime entry point](run.py)
+
+The sandbox task is to move from position 0 to position 3. Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
+
+## Build an adapter
+
+Create `adapters/<name>.py` and implement two functions. The sandbox shows the complete path from a starting position of 0 to a goal of 3. [Sandbox source](adapters/sandbox.py) · [Adapter protocol (中文)](docs/adapters.md)
+
+| Function | Responsibility |
+| --- | --- |
+| `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
+| `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
+
+For learning or evaluation, define reproducible starts, an outcome metric and independent retest tasks. Each new game needs rules tied to its own observations and outcomes.
 
 <a id="框架分层"></a>
 
 ## Architecture
 
-![RSIPlayGames v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+![RSIPlayGame v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
 
 | Module | How it works in v0.1 |
 | --- | --- |
 | Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
-| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates and native steps. |
+| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
 
-[Learning and evaluation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Archived runs (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
+[Learning and evaluation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 ## Model comparison
 
@@ -109,56 +152,13 @@ Planned model families are shown below. Each slot will hold a video or GIF from 
 | Configuration | How the model interacts with the game |
 | --- | --- |
 | Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
-| RSIPlayGames | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
+| RSIPlayGame | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
 
-![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIPlayGames.](docs/media/framework-comparison-en.svg)
+![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIPlayGame.](docs/media/framework-comparison-en.svg)
 
 Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, game seed, initial state, task objective, base prompt, visible game information, action choices, and step and time limits. Replays will align by game step so readers can see where the two runs diverge.
 
-We will publish the framework commit and episode records, with tasks completed out of episodes played, mean native steps, and timeouts for each configuration.
-
-## Replay offline
-
-Use Python 3.12 on macOS or Linux. Once dependencies are installed, the archived episodes can be replayed offline without a model account.
-
-```sh
-git clone https://github.com/Coolnextai/RSIPlayGames.git
-cd RSIPlayGames
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python benchmarks/replay.py
-```
-
-The replay runs the archived actions in order and checks the game state, reward, and termination flags after each step.
-
-## Play live
-
-Start with the Python environment above, then install Node.js 24+ and npm. This path calls a model and requires an API key. The runtime defaults to DeepSeek’s `deepseek-flash`.
-
-```sh
-(cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
-export DEEPSEEK_API_KEY='your-api-key'
-
-mkdir -p local
-world=$(mktemp -d "$PWD/local/sandbox.XXXXXX")
-cp state/fixture.json "$world/fixture.json"
-GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
-```
-
-In a second terminal, run `.venv/bin/python monitor.py` from the project root. Open the local address it prints to inspect what the agent saw, which action it chose, and what the game confirmed. Press Ctrl+C in each terminal to stop. For another endpoint that supports streaming Chat Completions and tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL`, and `GAMEAGENT_MODEL`. [Runtime entry point](run.py)
-
-The sandbox task is to move from position 0 to position 3. Start each episode in a fresh state directory. Reusing the directory resumes the previous episode.
-
-## Build an adapter
-
-Create `adapters/<name>.py` and implement two functions. The sandbox shows the complete path from a starting position of 0 to a goal of 3. [Sandbox source](adapters/sandbox.py) · [Adapter protocol (中文)](docs/adapters.md)
-
-| Function | Responsibility |
-| --- | --- |
-| `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
-| `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
-
-For learning or evaluation, define reproducible starts, an outcome metric and independent retest tasks. Each new game needs rules tied to its own observations and outcomes.
+We will publish the framework commit and episode records, with tasks completed out of episodes played, mean native steps, and timeouts for each configuration. The [v0.1 paired gameplay runner](docs/learning.md#成对游玩评测) measures the effect of cross-episode hints.
 
 ## Roadmap
 
@@ -230,7 +230,7 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
 
 ## Contribute
 
-Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Propose an adapter](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=game-adapter.md) · [Report a reproducibility issue](https://github.com/Coolnextai/RSIPlayGames/issues/new?template=reproduction.md) · [Open a draft pull request](https://github.com/Coolnextai/RSIPlayGames/compare)
+Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Open a draft pull request](https://github.com/Coolnextai/RSIPlayGame/compare)
 
 Run the local checks from the project root after the Python setup. Tests use a simulated model and require no API key.
 
