@@ -1,14 +1,12 @@
 # RSIGames-Play
 
-**English** · [简体中文](README.zh-CN.md) · [GitHub repository](https://github.com/Coolnextai/RSIGames-Play)
+**English** · [简体中文](README.zh-CN.md)
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
 **Available in v0.1:** Single-episode gameplay and replay, offline rule learning, and paired evaluation tools. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
 
 A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
-
-[Replay offline (no API key)](#replay-offline) · [Play live (API key required)](#play-live) · [Build an adapter](#build-an-adapter) · [Architecture](#architecture) · [Scoring and model comparison](#evaluation) · [Framework evaluation](#framework-evaluation) · [Roadmap](#roadmap) · [Games seeking adapters](#games-seeking-adapters) · [Contribute](#contribute)
 
 ## Replay offline
 
