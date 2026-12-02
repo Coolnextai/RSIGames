@@ -6,13 +6,11 @@
 
 Our goal is to give game-playing agents the ability to learn independently and keep improving as they play. An agent should learn from each success and failure, recognize which lessons still apply in an unfamiliar situation, and try a new approach when an old strategy breaks down.
 
-Version 0.1 extracts rules from recorded play, revises them using counterexamples, and tests them on unseen layouts. You can also compare play with and without those rules as hints, keeping the model, starting state, and budget fixed. The next step is for the agent to revise how it extracts and selects rules, then test how well the revised method learns on fresh tasks. [Roadmap](#roadmap)
-
 <a id="框架分层"></a>
 
 ## Architecture
 
-![RSIGames-Play v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+![RSIGames-Play architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
 
 | Module | How it works in v0.1 |
 | --- | --- |

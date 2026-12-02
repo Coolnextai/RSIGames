@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
-<title id="title">RSIGames-Play v0.1 architecture</title>
+<title id="title">RSIGames-Play architecture</title>
 <desc id="desc">The Gameplay Agent acts and checks game receipts. Offline learning extracts and tests rules for maintainer review. Frozen rules can inform the next episode. Automated multi-generation revision is planned.</desc>
 <rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5" />
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5" />
 <text x="40" y="42" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames-Play  /  ARCHITECTURE</text>
-<text x="38" y="92" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">v0.1 · An RSI framework for game-playing agents</text>
+<text x="38" y="92" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">An RSI framework for game-playing agents</text>
 <rect x="1150" y="30" width="22" height="14" rx="3" fill="#FFFFFF" />
 <text x="1182" y="43" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#FFFFFF">Available</text>
 <rect x="1150" y="56" width="22" height="14" rx="3" fill="none" stroke="#FFFFFF" stroke-dasharray="4 3" />
