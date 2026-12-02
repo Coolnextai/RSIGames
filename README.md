@@ -16,9 +16,6 @@ Our goal is to give game-playing agents the ability to learn independently and k
 | --- | --- |
 | Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
 | Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
-| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
-
-[Evaluation and scoring (中文)](docs/evaluation.md) · [Learning and rule validation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 ## Replay offline
 
