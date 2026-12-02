@@ -1,6 +1,6 @@
-# RSIGams-Play
+# RSIGames-Play
 
-**English** · [简体中文](README.zh-CN.md) · [GitHub repository](https://github.com/Coolnextai/RSIPlayGame)
+**English** · [简体中文](README.zh-CN.md) · [GitHub repository](https://github.com/Coolnextai/RSIGames-Play)
 
 **An open-source framework for game-playing agents that learn from past episodes.**
 
@@ -15,8 +15,8 @@ A gameplay agent chooses actions and checks what the game actually did. An offli
 Use Python 3.12 on macOS or Linux. Once dependencies are installed, the archived episodes can be replayed offline without a model account.
 
 ```sh
-git clone https://github.com/Coolnextai/RSIPlayGame.git RSIGams-Play
-cd RSIGams-Play
+git clone https://github.com/Coolnextai/RSIGames-Play.git
+cd RSIGames-Play
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python benchmarks/replay.py
@@ -57,7 +57,7 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 
 ## Architecture
 
-![RSIGams-Play v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+![RSIGames-Play v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
 
 | Module | How it works in v0.1 |
 | --- | --- |
@@ -159,9 +159,9 @@ Results will include exact model IDs, dates, episode records, and representative
 | Configuration | How the model interacts with the game |
 | --- | --- |
 | Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
-| RSIGams-Play | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
+| RSIGames-Play | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
 
-![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIGams-Play.](docs/media/framework-comparison-en.svg)
+![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIGames-Play.](docs/media/framework-comparison-en.svg)
 
 Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, starting state, objective, base prompt, visible information, actions, and budgets. Both configurations run with cross-episode hints disabled. Replays will align by game step so readers can see where the two runs diverge.
 
@@ -237,7 +237,7 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
 
 ## Contribute
 
-Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Open a draft pull request](https://github.com/Coolnextai/RSIPlayGame/compare)
+Start with one verifiable task. For Overcooked! 2, for example, read the current order, submit a delivery, and record whether the game accepted it before the timer ran out. Include the control interface and license, launch command, one action and its receipt, and the condition for success on a fresh task. [Open a draft pull request](https://github.com/Coolnextai/RSIGames-Play/compare)
 
 Run the local checks from the project root after the Python setup. Tests use a simulated model and require no API key.
 

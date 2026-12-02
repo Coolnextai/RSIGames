@@ -1,4 +1,4 @@
-name: Verify RSIGams-Play
+name: Verify RSIGames-Play
 on: [push, pull_request]
 permissions:
   contents: read
