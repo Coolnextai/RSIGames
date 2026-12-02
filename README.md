@@ -22,7 +22,19 @@ Our goal is to give game-playing agents the ability to learn independently and k
 
 ## Replay offline
 
-Use Python 3.12 on macOS or Linux. Once dependencies are installed, the archived episodes can be replayed offline without a model account.
+Install Git and Python 3.12, then run the commands for your operating system to replay the archived episodes offline. No model account is required.
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/Coolnextai/RSIGames-Play.git
+cd RSIGames-Play
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe benchmarks/replay.py
+```
+
+**macOS / Linux**
 
 ```sh
 git clone https://github.com/Coolnextai/RSIGames-Play.git
@@ -36,7 +48,7 @@ Replay checks the game state, reward, and termination flags after each action. A
 
 ## Play live
 
-Start with the Python environment above, then install Node.js 24+ and npm. This path calls a model and requires an API key. The runtime defaults to DeepSeek’s `deepseek-flash`.
+For live play on macOS or Linux, start with the Python environment above, then install Node.js 24+ and npm. This path calls a model and requires an API key. The runtime defaults to DeepSeek’s `deepseek-flash`.
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
@@ -170,66 +182,7 @@ Results will include the framework commit, episode records, dimension scores, pa
 - [x] Offline rule extraction, frozen evaluation and a paired gameplay runner.
 - [ ] Multi-generation RSI using evaluation feedback to automatically revise how rules are extracted or selected.
 - [ ] First commercial-game adapter, with a turn-based game as the initial target.
-- [ ] Windows support and remote adapters.
-
-## Games seeking adapters
-
-These seven games are proposed integrations. Each card lists a task and links to a third-party control project where available. The GTA VI artwork comes from Rockstar Games and the other covers from Steam. Gameplay footage will follow as adapters become available.
-
-Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-based game such as Slay the Spire 2 is a practical first target. For real-time games, an adapter can expose longer actions such as driving to a checkpoint and let the agent reassess progress along the way. [Latency measurements and run records (中文)](docs/experiments.md)
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><strong>GTA V</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA V cover art" width="100%">
-      <p><strong>Proposed task</strong> · Drive to a checkpoint and compare arrival rates on new routes.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a> (zlib)<br>Read the player’s position and send movement and driving inputs through .NET scripts in PC single-player mode.</p>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <p><strong>GTA VI</strong></p>
-      <img src="https://www.rockstargames.com/VI/_next/static/media/meta.0t8ty~nlmxq2s.jpg?6wC5t2qhtJZtllO-YhLcO" alt="Grand Theft Auto VI official artwork" width="100%">
-      <p><strong>Proposed task</strong> · Drive to a waypoint and measure arrival rate and travel time across routes.<br>Gameplay video pending</p>
-      <p>Control interface to be evaluated · <a href="https://www.rockstargames.com/VI">Official game page</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><strong>Cyberpunk 2077</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 cover art" width="100%">
-      <p><strong>Proposed task</strong> · Walk to a mission marker and measure detour distance and travel time.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP / CETBridge</a> (MIT)<br>Use Cyber Engine Tweaks to read player position, health and inventory, or move the player to specific coordinates.</p>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <p><strong>Red Dead Redemption 2</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 cover art" width="100%">
-      <p><strong>Proposed task</strong> · Ride to a waypoint and compare arrival rates from different starting positions.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle</a> (MIT)<br>Choose actions from game frames and use keyboard and mouse inputs to move, mount and dismount.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><strong>Dave the Diver</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="Dave the Diver cover art" width="100%">
-      <p><strong>Proposed task</strong> · Return to the surface before oxygen runs out and record the safe-return rate.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a> (MIT)<br>This local co-op mod in development maps a second controller to swimming, dashing and firing a harpoon.</p>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <p><strong>Slay the Spire 2</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 cover art" width="100%">
-      <p><strong>Proposed task</strong> · Choose a card sequence and compare combat win rates across encounters.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a> (MIT)<br>Read the current run and use MCP to play cards, select rewards and choose a route.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><strong>Overcooked! 2</strong></p>
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 cover art" width="100%">
-      <p><strong>Proposed task</strong> · Coordinate two cooks to serve orders on time and compare completion rates in new kitchens.<br>Gameplay video pending</p>
-      <p>Third-party control reference · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef plugin</a> (MIT)<br>Read the kitchen state and control the second chef with a virtual gamepad.</p>
-    </td>
-  </tr>
-</table>
+- [ ] Native Windows support for live play and support for remote adapters.
 
 ## Contribute
 

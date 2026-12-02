@@ -1,5 +1,4 @@
 """Adapter boundary shared by automatic observations and model tool calls."""
-import fcntl
 import importlib.util
 import json
 import math
@@ -84,6 +83,9 @@ def observe(adapter, root, bindings=None):
 
 
 def exchange(adapter, root, request=None):
+    # Only live action exchange needs the POSIX lock. Offline replay also runs on Windows.
+    import fcntl
+
     # Record the intent before dispatch. On interruption, only matching evidence can release it.
     pending = root / (".pending-" + adapter.__name__ + ".json")
     assessment = root / (".assessment-" + adapter.__name__ + ".json")
