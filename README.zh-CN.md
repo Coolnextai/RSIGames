@@ -173,14 +173,64 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 结果将随框架版本和逐局记录发布，包含四维分数、配对变化和失败原因。跨局经验另做一组对照，在相同运行时下切换冻结经验。 [三种对照方式](docs/evaluation.md#对照方式)
 
-## 路线图
+## 游戏案例
 
-- [x] 单局运行时支持持续观察、提交前复核、游戏回执确认和崩溃后对账。
-- [x] 归档对局可逐步回放，CI 在每次推送时运行回放。
-- [x] 跨局学习示例和有无经验提示的成对评测。
-- [ ] 多代递归改进，用评测结果和反例自动修订下一轮提取经验的方法。
-- [ ] 接入第一款商业游戏，优先选择回合制游戏。
-- [ ] 支持 Windows 原生在线游玩和远程适配器。
+以下是七个待接入的训练场景。每张卡片列出拟训练任务，并在有参考项目时附上第三方控制层链接。GTA VI 配图来自 Rockstar Games，其余封面来自 Steam。实机视频将在接入后补充。
+
+这些场景多为 Windows PC 游戏，v0.1 运行时支持 macOS 和 Linux。首个商业游戏适配器优先考虑《杀戮尖塔 2》这类回合制游戏。接入实时游戏时，可由适配器提供“开到检查点”“走到任务标记”等持续动作，由游戏执行，模型根据途中回执决定是否调整。[延迟测量与运行记录](docs/experiments.md)
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>GTA V</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="Grand Theft Auto V 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 驾车抵达检查点，在新路线比较抵达率。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a>（zlib）<br>在 PC 单机版中读取角色位置，通过 .NET 脚本发送移动和驾驶输入。</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>GTA VI</strong></p>
+      <img src="https://www.rockstargames.com/VI/_next/static/media/meta.0t8ty~nlmxq2s.jpg?6wC5t2qhtJZtllO-YhLcO" alt="Grand Theft Auto VI 官方宣传图" width="100%">
+      <p><strong>拟训练任务</strong> · 驾车到达指定地点，比较不同路线的抵达率与耗时。<br>实机视频待补充</p>
+      <p>控制接口待评估 · <a href="https://www.rockstargames.com/VI">游戏官网</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>赛博朋克 2077</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 徒步到达任务标记，记录绕路距离与耗时。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a>（MIT）<br>通过 Cyber Engine Tweaks 查询角色位置、生命值和背包，也可将角色传送到指定坐标。</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>荒野大镖客 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 骑马抵达目的地，比较不同起点的完成率。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a>（MIT）<br>根据游戏画面选择动作，用键鼠控制转向、前进和上下马。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>潜水员戴夫</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="DAVE THE DIVER 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 在氧气耗尽前返回水面，记录成功返航率。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a>（MIT）<br>开发中的本地双人模组，将第二位潜水员的手柄输入映射为游泳、冲刺和发射鱼叉。</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <p><strong>杀戮尖塔 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 在不同牌局选择出牌顺序，比较战斗胜率。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a>（MIT）<br>通过 MCP 读取当前牌局，执行出牌、选择奖励和地图选路。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <p><strong>胡闹厨房 2</strong></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 游戏封面" width="100%">
+      <p><strong>拟训练任务</strong> · 双人协作按时交单，在新厨房比较订单完成率。<br>实机视频待补充</p>
+      <p>第三方控制层参考 · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef 插件源码</a>（MIT）<br>读取厨房状态，通过虚拟手柄控制第二位厨师。</p>
+    </td>
+  </tr>
+</table>
 
 ## 贡献游戏适配器
 
