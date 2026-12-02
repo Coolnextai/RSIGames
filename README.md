@@ -2,11 +2,22 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**An open-source framework for game-playing agents that learn from past episodes.**
+**An open-source framework for testing what a game-playing agent can learn from its previous episodes.**
 
-**Available in v0.1:** Single-episode gameplay and replay, offline rule learning, and paired evaluation tools. Multi-generation recursive self-improvement (RSI) is on the [roadmap](#roadmap).
+RSIGames-Play links each model choice to the outcome recorded by the game. Derive a rule from failed episodes, challenge it with successful actions, then run the same model from the same start and budget with the rule switched on and off. Version 0.1 includes replay, rule validation, and paired gameplay tools. Multi-generation recursive self-improvement is on the [roadmap](#roadmap).
 
-A gameplay agent chooses actions and checks what the game actually did. An offline learning workflow uses those records to extract rules, revise them against counterexamples, and test whether they hold on new maps.
+### When does a lesson from one map hold on another?
+
+In MiniGrid LavaGap, stepping forward into lava ends the episode. Yet across 12 archived episodes from one starting seed, the agent also stepped forward 154 times without an immediate loss. Those counterexamples narrow the warning to forward steps with lava directly ahead.
+
+Both rules were frozen and scored on the same 1,806 actions across 14 unseen layouts (53 seeds). Both caught all 47 immediate losses. The difference was how often they warned on other actions.
+
+| Warn when the agent… | Immediate losses detected | False alarms |
+| --- | ---: | ---: |
+| Steps forward | 47 / 47 | 546 |
+| Steps forward with lava directly ahead | 47 / 47 | 0 |
+
+The adapter’s built-in hazard check also recorded zero false alarms and zero missed losses on these actions. This experiment measures single-step risk. To test whether the hint helps a model finish an episode, run paired games with the hint enabled and disabled. [Rule validation script](benchmarks/learning.py) · [Paired gameplay runner](benchmarks/paired_play.py)
 
 ## Replay offline
 
@@ -20,7 +31,13 @@ python3.12 -m venv .venv
 .venv/bin/python benchmarks/replay.py
 ```
 
-The replay runs the archived actions in order and checks the game state, reward, and termination flags after each step.
+Replay checks the game state, reward, and termination flags after each action. A successful run on the current archive ends with `Verified 62 episodes, 1050 native steps.`
+
+To reproduce the LavaGap result above, run the following command in the same environment. It prints the counterexample, the revised rule, and the counts of correct and incorrect warnings on unseen layouts.
+
+```sh
+.venv/bin/python benchmarks/learning.py --show-revision
+```
 
 ## Play live
 
