@@ -2,9 +2,11 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**An open-source framework for testing what a game-playing agent can learn from its previous episodes.**
+**An open-source framework for research on recursive self-improvement (RSI) in game-playing agents.**
 
-RSIGames-Play links each model choice to the outcome recorded by the game. Derive a rule from failed episodes, challenge it with successful actions, then run the same model from the same start and budget with the rule switched on and off. Version 0.1 includes replay, rule validation, and paired gameplay tools. Multi-generation recursive self-improvement is on the [roadmap](#roadmap).
+Our goal is for an agent to start a new game with an empty library of game-specific experience, learn to play through trial and error, and use its successes and failures to improve how it learns from future episodes.
+
+Version 0.1 extracts rules from recorded play, revises them using counterexamples, and tests them on unseen layouts. You can also compare play with and without those rules as hints, keeping the model, starting state, and budget fixed. The next step is for the agent to revise how it extracts and selects rules, then test how well the revised method learns on fresh tasks. [Roadmap](#roadmap)
 
 ### When does a lesson from one map hold on another?
 
