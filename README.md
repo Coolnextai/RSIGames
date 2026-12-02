@@ -8,18 +8,19 @@ Our goal is to give game-playing agents the ability to learn independently and k
 
 Version 0.1 extracts rules from recorded play, revises them using counterexamples, and tests them on unseen layouts. You can also compare play with and without those rules as hints, keeping the model, starting state, and budget fixed. The next step is for the agent to revise how it extracts and selects rules, then test how well the revised method learns on fresh tasks. [Roadmap](#roadmap)
 
-### When does a lesson from one map hold on another?
+<a id="框架分层"></a>
 
-In MiniGrid LavaGap, stepping forward into lava ends the episode. Yet across 12 archived episodes from one starting seed, the agent also stepped forward 154 times without an immediate loss. Those counterexamples narrow the warning to forward steps with lava directly ahead.
+## Architecture
 
-Both rules were frozen and scored on the same 1,806 actions across 14 unseen layouts (53 seeds). Both caught all 47 immediate losses. The difference was how often they warned on other actions.
+![RSIGames-Play v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
 
-| Warn when the agent… | Immediate losses detected | False alarms |
-| --- | ---: | ---: |
-| Steps forward | 47 / 47 | 546 |
-| Steps forward with lava directly ahead | 47 / 47 | 0 |
+| Module | How it works in v0.1 |
+| --- | --- |
+| Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
+| Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
+| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
 
-The adapter’s built-in hazard check also recorded zero false alarms and zero missed losses on these actions. This experiment measures single-step risk. To test whether the hint helps a model finish an episode, run paired games with the hint enabled and disabled. [Rule validation script](benchmarks/learning.py) · [Paired gameplay runner](benchmarks/paired_play.py)
+[Evaluation and scoring (中文)](docs/evaluation.md) · [Learning and rule validation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 ## Replay offline
 
@@ -34,12 +35,6 @@ python3.12 -m venv .venv
 ```
 
 Replay checks the game state, reward, and termination flags after each action. A successful run on the current archive ends with `Verified 62 episodes, 1050 native steps.`
-
-To reproduce the LavaGap result above, run the following command in the same environment. It prints the counterexample, the revised rule, and the counts of correct and incorrect warnings on unseen layouts.
-
-```sh
-.venv/bin/python benchmarks/learning.py --show-revision
-```
 
 ## Play live
 
@@ -69,20 +64,6 @@ Create `adapters/<name>.py` and implement two functions. The sandbox shows the c
 | `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
 
 For evaluation, define reproducible starts, a verifiable success criterion, and holdout tasks. Each new game needs rules tied to its own observations and outcomes.
-
-<a id="框架分层"></a>
-
-## Architecture
-
-![RSIGames-Play v0.1 architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
-
-| Module | How it works in v0.1 |
-| --- | --- |
-| Gameplay Agent · single episode | The adapter supplies game state and available actions. The strategy agent calls the LLM to choose an action while observation continues. Before submission, the runtime checks the session, state version and expiry. A game receipt confirms the outcome. |
-| Learning Agent · across episodes | Offline scripts extract rules, revise them against counterexamples and retest them on unseen layouts. After maintainer review, the frozen rule can guide later decisions when its conditions match. |
-| Paired evaluation | Run the same model on the same map with the same budget, with and without a frozen rule. Compare success rates, deaths, and native steps. |
-
-[Evaluation and scoring (中文)](docs/evaluation.md) · [Learning and rule validation (中文)](docs/learning.md) · [Runtime design (中文)](DESIGN.md) · [Run records (中文)](docs/experiments.md) · [Architecture diagram (中文)](docs/media/rsi-framework-blue.svg)
 
 <a id="evaluation"></a>
 
