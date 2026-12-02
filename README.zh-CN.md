@@ -1,4 +1,4 @@
-# RSIPlayGame
+# RSIGams-Play
 
 [English](README.md) · **简体中文** · [GitHub 仓库](https://github.com/Coolnextai/RSIPlayGame)
 
@@ -13,8 +13,8 @@ v0.1 支持单局运行、离线回放、跨局规则学习和成对评测。打
 在 macOS 或 Linux 上使用 Python 3.12。安装依赖后即可离线验证归档对局，无需模型密钥。
 
 ```sh
-git clone https://github.com/Coolnextai/RSIPlayGame.git
-cd RSIPlayGame
+git clone https://github.com/Coolnextai/RSIPlayGame.git RSIGams-Play
+cd RSIGams-Play
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python benchmarks/replay.py
@@ -53,7 +53,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ## 框架分层
 
-![RSIPlayGame v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsi-framework-blue.svg)
+![RSIGams-Play v0.1 架构。打游戏 Agent 负责单局运行。学习 Agent 通过离线脚本提取并验证经验，由维护者审核发布。实线表示冻结经验返回策略 Agent，虚线表示规划中的多代递归改进。](docs/media/rsi-framework-blue.svg)
 
 | 模块 | v0.1 的工作方式 |
 | --- | --- |
@@ -150,14 +150,14 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ## 框架对照评测
 
-**首轮评测筹备中。** 让同一模型在相同的游戏状态下开始同一项任务，比较直接调用和通过 RSIPlayGame 运行时的动作选择与任务完成率。
+**首轮评测筹备中。** 让同一模型在相同的游戏状态下开始同一项任务，比较直接调用和通过 RSIGams-Play 运行时的动作选择与任务完成率。
 
 | 运行方式 | 模型如何与游戏交互 |
 | --- | --- |
 | 直接调用模型（基线） | 每步向模型提供可见状态和候选动作，将所选动作提交给游戏，再返回执行结果。全程使用最小控制循环，不启用跨局经验提示。 |
-| 通过 RSIPlayGame 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。如果游戏状态已经变化，运行时会拒绝过期动作。 |
+| 通过 RSIGams-Play 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。如果游戏状态已经变化，运行时会拒绝过期动作。 |
 
-![同一模型在相同起点的对局回放占位图：左侧为直接调用模型，右侧为通过 RSIPlayGame 运行。](docs/media/framework-comparison-zh.svg)
+![同一模型在相同起点的对局回放占位图：左侧为直接调用模型，右侧为通过 RSIGams-Play 运行。](docs/media/framework-comparison-zh.svg)
 
 每对对局使用独立会话，固定模型版本、采样设置、起点、任务目标、基础提示词、可见信息、候选动作和预算。两组均关闭跨局经验。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
 
