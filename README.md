@@ -10,7 +10,7 @@ Our goal is to give game-playing agents the ability to learn independently and k
 
 ## Architecture
 
-![RSIGames-Play architecture. The Gameplay Agent records actions and receipts. The Learning Agent revises and tests rules offline. Reviewed rules can guide later decisions. The dashed loop for revising the extraction method is planned.](docs/media/architecture-en.svg)
+![A game-playing agent framework for recursive self-improvement (RSI). The gameplay agent selects actions. The learning agent derives rules from replays for maintainer review and reuse. The dashed loop shows the RSI design goal: use evaluations to revise the learning method, test it against the old method on new tasks, and carry verified improvements into the next round.](docs/media/architecture-en.svg)
 
 | Module | How it works in v0.1 |
 | --- | --- |

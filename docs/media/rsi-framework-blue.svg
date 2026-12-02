@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
-<title id="title">RSIGames-Play · 基于 RSI 的通用 AI 打游戏智能体框架</title>
-<desc id="desc">打游戏 Agent 负责单局运行，策略 Agent 调用 LLM 从候选中选择动作。学习 Agent 由离线脚本运行，经维护者审核发布的冻结规则可在下一局条件匹配时提示决策。虚线为规划中的多代递归改进。</desc>
-<rect x="0" y="0" width="1400" height="880" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="928" viewBox="0 0 1400 928" role="img" aria-labelledby="title desc">
+<title id="title">RSIGames-Play · 面向递归自我改进（RSI）的打游戏智能体框架</title>
+<desc id="desc">打游戏 Agent 根据现场选择动作。学习 Agent 从回放中提取规则，维护者审核后供下一局使用。虚线展示递归改进的设计目标：根据评测修订学习方法，在新任务上与旧方法对照，验证有效后用于下一轮。</desc>
+<rect x="0" y="0" width="1400" height="928" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
 <rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
 <text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames-Play  /  ARCHITECTURE</text>
-<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">基于 RSI 的通用 AI 打游戏智能体框架</text>
+<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">面向递归自我改进（RSI）的打游戏智能体框架</text>
 <rect x="1150" y="30" width="22" height="14" rx="3" fill="#FFFFFF"/>
 <text x="1182" y="43" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">已实现</text>
-<rect x="1150" y="56" width="22" height="14" rx="3" fill="none" stroke="#FFFFFF" stroke-dasharray="4 3"/>
-<text x="1182" y="69" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">规划中</text>
+<path d="M1150 64h22" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1182" y="69" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">递归反馈</text>
 <rect x="1150" y="82" width="22" height="14" rx="3" fill="#FFC71F"/>
 <text x="1182" y="95" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#FFFFFF">接入时编写（游戏适配器）</text>
 <text x="40" y="152" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="400" fill="#3F4366" text-anchor="start">打游戏 Agent 记录每一步的结果，学习 Agent 从多局记录中提炼经验，供下一局决策使用。</text>
@@ -84,8 +84,8 @@
 <rect x="248" y="518" width="782" height="50" rx="10" fill="#EEF0FB" stroke="#D5D7EF" stroke-width="1.5"/>
 <text x="268" y="549" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" fill="#14117A" text-anchor="start">追踪与回放</text>
 <text x="378" y="549" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="400" fill="#474B6B" text-anchor="start">保存观察、决策与游戏回执，支持逐步回放</text>
-<rect x="40" y="622" width="1320" height="232" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
-<rect x="49" y="633" width="180" height="210" rx="10" fill="#EBF5F2"/>
+<rect x="40" y="622" width="1320" height="280" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
+<rect x="49" y="633" width="180" height="258" rx="10" fill="#EBF5F2"/>
 <text x="63" y="673" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="25" font-weight="700" fill="#145B56">学习 Agent</text>
 <text x="63" y="700" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="600" fill="#145B56">Learning Agent</text>
 <line x1="63" y1="721" x2="212" y2="721" stroke="#145B56" stroke-opacity="0.23"/>
@@ -132,9 +132,27 @@
 <polygon points="1082,496 1086.5,505 1077.5,505" fill="#216B62"/>
 <text x="1096" y="540" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="start">已验证的规则</text>
 <text x="1096" y="561" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#216B62" text-anchor="start">下一局条件匹配时提示策略 Agent</text>
-<polyline points="1236,772 1236,824 570,824 570,774" fill="none" stroke="#898EAF" stroke-dasharray="7 5" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="570,774 574.5,783 565.5,783" fill="#898EAF"/>
-<rect x="674" y="794" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#898EAF" stroke-dasharray="4 3"/>
-<text x="706" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#5F6587">规划中</text>
-<text x="748" y="810" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#5F6587" text-anchor="start">用评测结果和反例，改进下一轮提取与筛选规则的方法</text>
+<g id="recursive-feedback">
+<g fill="none" stroke="#777D9C" stroke-width="2" stroke-dasharray="5 4">
+<path d="M1236 772v35 M570 809v-34"/>
+<path d="M1131 842h-18 M909 842h-18 M687 842h-18"/>
+</g>
+<path d="M1232 801l4 8 4-8 M566 781l4-8 4 8 M1120 838l-8 4 8 4 M898 838l-8 4 8 4 M676 838l-8 4 8 4" fill="#777D9C"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<rect x="1136" y="812" width="200" height="64" rx="8" fill="#F5F5FA" stroke="#D9DBE6"/>
+<text x="1148" y="838" font-size="17" font-weight="600" fill="#373C58">从评测中发现不足</text>
+<text x="1148" y="860" font-size="15" fill="#525875">哪些经验反复失效？</text>
+<rect x="914" y="812" width="200" height="64" rx="8" fill="#F5F5FA" stroke="#D9DBE6"/>
+<text x="926" y="838" font-size="17" font-weight="600" fill="#373C58">修订学习方法</text>
+<text x="926" y="860" font-size="15" fill="#525875">调整规则提取与筛选方式</text>
+<rect x="692" y="812" width="200" height="64" rx="8" fill="#F5F5FA" stroke="#D9DBE6"/>
+<text x="704" y="838" font-size="17" font-weight="600" fill="#373C58">在新任务上对照</text>
+<text x="704" y="860" font-size="15" fill="#525875">比较新旧方法的表现</text>
+<rect x="470" y="812" width="200" height="64" rx="8" fill="#F5F5FA" stroke="#D9DBE6"/>
+<text x="482" y="838" font-size="17" font-weight="600" fill="#373C58">用于下一轮学习</text>
+<text x="482" y="860" font-size="15" fill="#525875">采用验证有效的方法</text>
+<text x="266" y="837" font-size="19" font-weight="700" fill="#373C58">递归自我改进</text>
+<text x="266" y="861" font-size="15" fill="#525875">改进学习方法本身</text>
+</g>
+</g>
 </svg>
