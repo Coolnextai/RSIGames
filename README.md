@@ -71,7 +71,75 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 
 ## Model comparison
 
-**The first benchmark is in preparation. Games and tasks are pending.** Each model receives the same starting conditions, visible information, available actions, and budgets. Planned model families include Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax, Step, Grok, and Llama.
+**The first benchmark is in preparation. Games and tasks are pending.** Each model receives the same starting conditions, visible information, available actions, and budgets.
+
+Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Claude</strong><br>Anthropic</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GPT</strong><br>OpenAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Gemini</strong><br>Google</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>DeepSeek</strong><br>DeepSeek</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Qwen</strong><br>Alibaba</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Kimi</strong><br>Moonshot AI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GLM</strong><br>Z.ai (Zhipu AI)</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>MiniMax</strong><br>MiniMax</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Step</strong><br>StepFun</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Grok</strong><br>xAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Llama</strong><br>Meta</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>Gameplay footage pending</p>
+    </td>
+  </tr>
+</table>
 
 | Dimension | Weight | What it measures |
 | --- | ---: | --- |

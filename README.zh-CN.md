@@ -67,7 +67,75 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ## 模型实测
 
-**首轮正式评测筹备中，游戏和任务待定。** 各模型使用相同的任务起点、可见信息、候选动作和预算。拟测模型系列包括 Claude、GPT、Gemini、DeepSeek、Qwen、Kimi、GLM、MiniMax、Step、Grok 和 Llama。
+**首轮正式评测筹备中，游戏和任务待定。** 各模型使用相同的任务起点、可见信息、候选动作和预算。
+
+以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
+
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Claude</strong><br>Anthropic</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GPT</strong><br>OpenAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Gemini</strong><br>Google</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>DeepSeek</strong><br>深度求索</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Qwen</strong><br>阿里巴巴</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Kimi</strong><br>月之暗面</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>GLM</strong><br>智谱</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>MiniMax</strong><br>稀宇科技</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Step</strong><br>阶跃星辰</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Grok</strong><br>xAI</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <p><strong>Llama</strong><br>Meta</p>
+      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
+      <p>对局录像待补充</p>
+    </td>
+  </tr>
+</table>
 
 | 评分维度 | 权重 | 衡量什么 |
 | --- | ---: | --- |
