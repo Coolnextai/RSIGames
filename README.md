@@ -116,72 +116,109 @@ Fifteen models each played 20 public tasks once. The highest single-attempt resu
 
 ## Game references
 
+The GIFs show successful runs. The last column links to a candidate control interface and reports what happened in the success and failure recordings. Times are clip lengths.
+
 <table>
+  <thead><tr>
+    <th scope="col">Game</th>
+    <th scope="col">Gameplay</th>
+    <th scope="col">Control reference and recorded outcomes</th>
+  </tr></thead>
+  <tbody>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
-      <strong>Slay the Spire 2</strong>
+      <strong>Slay the Spire 2</strong><br>
+      <sub>Planning</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="100%" alt="Defeating the floor 33 boss">
     </td>
+    <td width="36%">
+      <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
+      Success · Floor 33 boss defeated. Card reward shown (26 s).<br>
+      Failure · Defeated on floor 48 (28 s).
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
-      <strong>Overcooked! 2</strong>
+      <strong>Overcooked! 2</strong><br>
+      <sub>State, adaptation, cooperation</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="Two chefs completing level 2-5">
     </td>
+    <td width="36%">
+      <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
+      Success · Two chefs scored 483 on level 2-5 (16 s).<br>
+      Failure · Kitchen fire on 2-5. Score −65 (16 s).
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
-      <strong>Dave the Diver</strong>
+      <strong>Dave the Diver</strong><br>
+      <sub>Resource management</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="100%" alt="Catching a large fish underwater">
     </td>
+    <td width="36%">
+      <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
+      Success · Caught a large fish (12 s).<br>
+      Failure · Ran out of oxygen during the dive (24 s).
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
-      <strong>GTA V</strong>
+      <strong>GTA V</strong><br>
+      <sub>Real-time control</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="100%" alt="Completing Crystal Maze">
     </td>
+    <td width="36%">
+      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">ScriptHookV<wbr>DotNet</a><br>
+      Success · Crystal Maze mission passed (43 s).<br>
+      Failure · Character died on the same mission (39 s).
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
-      <strong>Red Dead Redemption 2</strong>
+      <strong>Red Dead Redemption 2</strong><br>
+      <sub>Navigation</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="100%" alt="Jumping onto a moving train">
     </td>
+    <td width="36%">
+      <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
+      Success · Jumped from the ridge onto the moving train (30 s).<br>
+      Failure · Missed the train from the same ridge (28 s).
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
-      <strong>Cyberpunk 2077</strong>
+      <strong>Cyberpunk 2077</strong><br>
+      <sub>Navigation</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="100%" alt="Walking to Lizzie’s Bar">
     </td>
+    <td width="36%">
+      <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
+      Success · Reached Lizzie’s Bar on foot after leaving the car (43 s).<br>
+      Failure · Crashed and died en route by car (30 s).
+    </td>
   </tr>
+  </tbody>
 </table>
 
-| Game | Capability | Control interface | Status |
-| --- | --- | --- | --- |
-| Super Mario Bros. | Five short-task skills | SMB1 event logs | v2 results available |
-| Slay the Spire 2 | Planning | [autoSpire](https://github.com/LightEnding/autoSpire) | First target |
-| Overcooked! 2 | State, adaptation, cooperation | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin) | Planned |
-| Dave the Diver | Resource management | [Daves the Divers](https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src) | Planned |
-| GTA V | Real-time control | [ScriptHookVDotNet](https://github.com/scripthookvdotnet/scripthookvdotnet) | Planned |
-| Red Dead Redemption 2 | Navigation | [Cradle · RDR2](https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2) | Planned |
-| Cyberpunk 2077 | Navigation | [WkMCP · CETBridge](https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge) | Planned |
+Slay the Spire 2 is the first adapter planned among these six commercial games. For the 20 Super Mario Bros. tasks and frame-level records, see the [smb1-v2 benchmark](benchmarks/smb1/README.md).
 
 Ranked tasks need a programmable reset, machine-readable success, a pinned version and independent reproduction. Commercial demonstrations have their own track. [Full game reference](docs/games.md)
 

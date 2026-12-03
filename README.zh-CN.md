@@ -116,72 +116,109 @@ py -3.12 -m venv .venv
 
 ## 游戏参考
 
+动图展示成功片段。右栏列出接入时可参考的控制层，以及原始录屏中的成功与失败结果。括号内为片段时长。
+
 <table>
+  <thead><tr>
+    <th scope="col">游戏</th>
+    <th scope="col">实机片段</th>
+    <th scope="col">控制层参考与录屏结果</th>
+  </tr></thead>
+  <tbody>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
-      <strong>杀戮尖塔 2</strong>
+      <strong>杀戮尖塔 2</strong><br>
+      <sub>多步规划</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="100%" alt="击败第 33 层首领">
     </td>
+    <td width="36%">
+      <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
+      成功 · 第 33 层击败首领，进入选牌（26 秒）。<br>
+      失败 · 第 48 层首领战败（28 秒）。
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
-      <strong>胡闹厨房 2</strong>
+      <strong>胡闹厨房 2</strong><br>
+      <sub>状态理解、变化适应、协作分工</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="双人协作完成 2-5 关">
     </td>
+    <td width="36%">
+      <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
+      成功 · 2-5 关双人协作，483 分（16 秒）。<br>
+      失败 · 同关厨房起火，−65 分（16 秒）。
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
-      <strong>潜水员戴夫</strong>
+      <strong>潜水员戴夫</strong><br>
+      <sub>资源管理</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="100%" alt="水下捕获大鱼">
     </td>
+    <td width="36%">
+      <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
+      成功 · 水下捕获大鱼（12 秒）。<br>
+      失败 · 氧气耗尽，潜水结束（24 秒）。
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
-      <strong>GTA V</strong>
+      <strong>GTA V</strong><br>
+      <sub>实时操控</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="100%" alt="完成「冰毒迷宫」任务">
     </td>
+    <td width="36%">
+      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">ScriptHookV<wbr>DotNet</a><br>
+      成功 · 「冰毒迷宫」任务通过（43 秒）。<br>
+      失败 · 同任务中角色阵亡（39 秒）。
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
-      <strong>荒野大镖客 2</strong>
+      <strong>荒野大镖客 2</strong><br>
+      <sub>空间导航</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="100%" alt="跃上行驶中的火车">
     </td>
+    <td width="36%">
+      <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
+      成功 · 从山脊跃上行驶的火车（30 秒）。<br>
+      失败 · 从同一山脊起跳，跌落铁轨（28 秒）。
+    </td>
   </tr>
   <tr>
-    <td align="center" width="30%">
+    <td align="center" width="19%">
       <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
-      <strong>赛博朋克 2077</strong>
+      <strong>赛博朋克 2077</strong><br>
+      <sub>空间导航</sub>
     </td>
-    <td align="center" width="70%">
+    <td align="center" width="45%">
       <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="100%" alt="步行抵达丽姿酒吧">
     </td>
+    <td width="36%">
+      <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
+      成功 · 提前下车，步行抵达丽姿酒吧（43 秒）。<br>
+      失败 · 驾车前往时撞车，角色死亡（30 秒）。
+    </td>
   </tr>
+  </tbody>
 </table>
 
-| 游戏 | 能力 | 控制层参考 | 状态 |
-| --- | --- | --- | --- |
-| 超级马力欧兄弟 | 五项短任务能力 | SMB1 事件记录 | v2 评测已收录 |
-| 杀戮尖塔 2 | 多步规划 | [autoSpire](https://github.com/LightEnding/autoSpire) | 优先接入 |
-| 胡闹厨房 2 | 状态理解、变化适应、协作分工 | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin) | 待接入 |
-| 潜水员戴夫 | 资源管理 | [Daves the Divers](https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src) | 待接入 |
-| GTA V | 实时操控 | [ScriptHookVDotNet](https://github.com/scripthookvdotnet/scripthookvdotnet) | 待接入 |
-| 荒野大镖客 2 | 空间导航 | [Cradle · RDR2](https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2) | 待接入 |
-| 赛博朋克 2077 | 空间导航 | [WkMCP · CETBridge](https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge) | 待接入 |
+六款商业游戏中，优先接入《杀戮尖塔 2》。超级马力欧兄弟的 20 题成绩与逐帧数据见 [smb1-v2 评测](benchmarks/smb1/README.md)。
 
 评测任务需能程序化复位、自动判定成功、固定版本，并由第三方复现。商业游戏在展示赛道单列。[完整游戏参考](docs/games.md)
 
