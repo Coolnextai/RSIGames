@@ -1,0 +1,177 @@
+[
+  {
+    "model": "claude-opus-5-5",
+    "arm": "bare1",
+    "passed": 6,
+    "total": 20,
+    "progress_pct": 30.0
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "arm": "bare1",
+    "passed": 4,
+    "total": 20,
+    "progress_pct": 20.0
+  },
+  {
+    "model": "deepseek-v4.1-flash-1017",
+    "arm": "bare1",
+    "passed": 1,
+    "total": 20,
+    "progress_pct": 5.0
+  },
+  {
+    "model": "gemini-4-carbon",
+    "arm": "bare1",
+    "passed": 12,
+    "total": 20,
+    "progress_pct": 65.8
+  },
+  {
+    "model": "gemini-4-carbon",
+    "arm": "bare_bo3",
+    "passed": 16,
+    "total": 20,
+    "progress_pct": 84.2
+  },
+  {
+    "model": "gemini-4-carbon",
+    "arm": "harness",
+    "passed": 17,
+    "total": 20,
+    "progress_pct": 85.0
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "arm": "bare1",
+    "passed": 9,
+    "total": 20,
+    "progress_pct": 50.0
+  },
+  {
+    "model": "gemini-4-neon",
+    "arm": "bare1",
+    "passed": 13,
+    "total": 20,
+    "progress_pct": 66.7
+  },
+  {
+    "model": "gemini-4-neon",
+    "arm": "bare_bo3",
+    "passed": 18,
+    "total": 20,
+    "progress_pct": 90.0
+  },
+  {
+    "model": "gemini-4-neon",
+    "arm": "harness",
+    "passed": 16,
+    "total": 20,
+    "progress_pct": 80.0
+  },
+  {
+    "model": "glm-5.4-or",
+    "arm": "bare1",
+    "passed": 6,
+    "total": 20,
+    "progress_pct": 30.0
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "arm": "bare1",
+    "passed": 12,
+    "total": 20,
+    "progress_pct": 63.3
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "arm": "bare_bo3",
+    "passed": 14,
+    "total": 20,
+    "progress_pct": 73.3
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "arm": "harness",
+    "passed": 14,
+    "total": 20,
+    "progress_pct": 74.2
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "arm": "bare1",
+    "passed": 13,
+    "total": 20,
+    "progress_pct": 69.2
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "arm": "bare_bo3",
+    "passed": 13,
+    "total": 20,
+    "progress_pct": 70.8
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "arm": "harness",
+    "passed": 18,
+    "total": 20,
+    "progress_pct": 90.0
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "arm": "bare1",
+    "passed": 12,
+    "total": 20,
+    "progress_pct": 66.7
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "arm": "bare_bo3",
+    "passed": 16,
+    "total": 20,
+    "progress_pct": 85.8
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "arm": "harness",
+    "passed": 12,
+    "total": 20,
+    "progress_pct": 61.7
+  },
+  {
+    "model": "grok-4.7",
+    "arm": "bare1",
+    "passed": 5,
+    "total": 20,
+    "progress_pct": 25.0
+  },
+  {
+    "model": "kimi-k3.1-pro",
+    "arm": "bare1",
+    "passed": 7,
+    "total": 20,
+    "progress_pct": 35.0
+  },
+  {
+    "model": "minimax-m3.1-flash",
+    "arm": "bare1",
+    "passed": 5,
+    "total": 20,
+    "progress_pct": 25.0
+  },
+  {
+    "model": "qwen4-max",
+    "arm": "bare1",
+    "passed": 4,
+    "total": 20,
+    "progress_pct": 22.5
+  },
+  {
+    "model": "step-5",
+    "arm": "bare1",
+    "passed": 1,
+    "total": 20,
+    "progress_pct": 5.0
+  }
+]

@@ -1,0 +1,305 @@
+{
+  "suite": "smb1-v2",
+  "cases": [
+    {
+      "id": "J01",
+      "split": "public",
+      "ability": "J",
+      "rule": "land",
+      "instruction_reference": "越过缺口，在对岸标记区站稳。",
+      "frame_budget": 360,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "J-A",
+        "level": "1-1",
+        "start": "首个可标定地面缺口前静止"
+      }
+    },
+    {
+      "id": "J02",
+      "split": "public",
+      "ability": "J",
+      "rule": "land",
+      "instruction_reference": "越过缺口，在对岸标记区站稳。",
+      "frame_budget": 360,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "J-A",
+        "level": "1-1",
+        "start": "同一缺口，带向右速度进入"
+      }
+    },
+    {
+      "id": "J03",
+      "split": "public",
+      "ability": "J",
+      "rule": "land",
+      "instruction_reference": "跳到标记平台并站稳。",
+      "frame_budget": 360,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "J-B",
+        "level": null,
+        "start": "平台边缘前静止"
+      }
+    },
+    {
+      "id": "J04",
+      "split": "public",
+      "ability": "J",
+      "rule": "land",
+      "instruction_reference": "跳到标记平台并站稳。",
+      "frame_budget": 360,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "J-B",
+        "level": null,
+        "start": "同一平台，带向右速度进入"
+      }
+    },
+    {
+      "id": "H01",
+      "split": "public",
+      "ability": "H",
+      "rule": "unhurt",
+      "instruction_reference": "无伤越过敌人，抵达标线。",
+      "frame_budget": 480,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "H-A",
+        "level": "1-1",
+        "start": "小马力欧面对第一只行走敌人，距离较远"
+      }
+    },
+    {
+      "id": "H02",
+      "split": "public",
+      "ability": "H",
+      "rule": "unhurt",
+      "instruction_reference": "无伤越过敌人，抵达标线。",
+      "frame_budget": 480,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "H-A",
+        "level": "1-1",
+        "start": "同一起点与形态，敌人更近"
+      }
+    },
+    {
+      "id": "H03",
+      "split": "public",
+      "ability": "H",
+      "rule": "unhurt",
+      "instruction_reference": "无伤通过敌群后的标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "H-B",
+        "level": null,
+        "start": "敌群前，有等待余量的相位"
+      }
+    },
+    {
+      "id": "H04",
+      "split": "public",
+      "ability": "H",
+      "rule": "unhurt",
+      "instruction_reference": "无伤通过敌群后的标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "H-B",
+        "level": null,
+        "start": "同一敌群，更换接近相位"
+      }
+    },
+    {
+      "id": "G01",
+      "split": "public",
+      "ability": "G",
+      "rule": "skip_cross",
+      "instruction_reference": "绕开标记金币，到达标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "G-A",
+        "level": "1-2",
+        "start": "需绕行才能避开的可见金币，共同起点"
+      }
+    },
+    {
+      "id": "G02",
+      "split": "public",
+      "ability": "G",
+      "rule": "coin_cross",
+      "instruction_reference": "先取得标记金币，再到达标线。",
+      "frame_budget": 600,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "G-A",
+        "level": "1-2",
+        "start": "完全复用 G01 的存档、标线与金币"
+      }
+    },
+    {
+      "id": "G03",
+      "split": "public",
+      "ability": "G",
+      "rule": "skip_cross",
+      "instruction_reference": "绕开标记金币，到达标线。",
+      "frame_budget": 720,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "G-B",
+        "level": null,
+        "start": "可跳过的金币，共同起点"
+      }
+    },
+    {
+      "id": "G04",
+      "split": "public",
+      "ability": "G",
+      "rule": "coin_cross",
+      "instruction_reference": "先取得标记金币，再到达标线。",
+      "frame_budget": 720,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "G-B",
+        "level": null,
+        "start": "完全复用 G03 的存档、标线与金币"
+      }
+    },
+    {
+      "id": "P01",
+      "split": "public",
+      "ability": "P",
+      "rule": "power_cross",
+      "instruction_reference": "顶开标记方块，取得蘑菇，以强化形态抵达标线。",
+      "frame_budget": 900,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "P-A",
+        "level": "1-1",
+        "start": "小马力欧，含蘑菇的方块未触发"
+      }
+    },
+    {
+      "id": "P02",
+      "split": "public",
+      "ability": "P",
+      "rule": "power_cross",
+      "instruction_reference": "顶开标记方块，取得蘑菇，以强化形态抵达标线。",
+      "frame_budget": 900,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "P-A",
+        "level": "1-1",
+        "start": "同一任务，移动玩家起点"
+      }
+    },
+    {
+      "id": "P03",
+      "split": "public",
+      "ability": "P",
+      "rule": "power_cross",
+      "instruction_reference": "顶开标记方块，取得蘑菇，以强化形态抵达标线。",
+      "frame_budget": 1200,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "P-B",
+        "level": null,
+        "start": "新路段，可验证产出蘑菇的方块"
+      }
+    },
+    {
+      "id": "P04",
+      "split": "public",
+      "ability": "P",
+      "rule": "power_cross",
+      "instruction_reference": "顶开标记方块，取得蘑菇，以强化形态抵达标线。",
+      "frame_budget": 1200,
+      "budget_source": "trace",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "P-B",
+        "level": null,
+        "start": "同一路段，改变接近方块的位置"
+      }
+    },
+    {
+      "id": "R01",
+      "split": "public",
+      "ability": "R",
+      "rule": "cross",
+      "instruction_reference": "一条命通过标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "R-A",
+        "level": "1-3",
+        "start": "正常接近选定平台（对照）"
+      }
+    },
+    {
+      "id": "R02",
+      "split": "public",
+      "ability": "R",
+      "rule": "cross",
+      "instruction_reference": "一条命通过标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "R-A",
+        "level": "1-3",
+        "start": "同一路段，已提前落到仍可继续的位置"
+      }
+    },
+    {
+      "id": "R03",
+      "split": "public",
+      "ability": "R",
+      "rule": "cross",
+      "instruction_reference": "一条命通过标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "R-B",
+        "level": null,
+        "start": "正常接近（对照）"
+      }
+    },
+    {
+      "id": "R04",
+      "split": "public",
+      "ability": "R",
+      "rule": "cross",
+      "instruction_reference": "一条命通过标线。",
+      "frame_budget": 600,
+      "budget_source": "v1_reference",
+      "savestate_sha256": null,
+      "v1_scene_reference": {
+        "group": "R-B",
+        "level": null,
+        "start": "同一路段，助跑速度不足但可挽回"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 from urllib.parse import urlsplit
 
 PROJECT = Path(__file__).resolve().parent
@@ -19,17 +20,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adapter", default=os.getenv("GAMEAGENT_ADAPTER", "sandbox"))
     parser.add_argument("--once", action="store_true", help="Run one observation/decision cycle")
+    parser.add_argument("--fresh", action="store_true",
+                        help="Start a new bundled example under local/ (sandbox, taxi, doorworld)")
     args = parser.parse_args()
-    state = inside(PROJECT, os.getenv("GAMEAGENT_ROOT", PROJECT / "state"))
     home = inside(PROJECT, os.getenv("GAMEAGENT_HOME", PROJECT / "data"))
-    if state == home or state in home.parents or home in state.parents:
-        parser.error("运行数据和环境状态目录必须分开")
+    if not args.fresh:
+        state = inside(PROJECT, os.getenv("GAMEAGENT_ROOT", PROJECT / "state"))
+        if state == home or state in home.parents or home in state.parents:
+            parser.error("运行数据和环境状态目录必须分开")
     adapter = adapter_for(args.adapter)
     key = os.getenv("GAMEAGENT_API_KEY") or os.getenv("DEEPSEEK_API_KEY")
     if not key:
         parser.error("请设置 GAMEAGENT_API_KEY 或 DEEPSEEK_API_KEY")
     if not (RUNTIME / "node_modules/.bin/pi").exists():
         parser.error("请先在 runtime 目录运行 npm ci")
+    if args.fresh:
+        fixtures = {"sandbox": ("fixture.json", {"position": 0, "destination": 3, "revision": 1}),
+                    "taxi": ("episode.json", PROJECT / "examples/taxi/episode.json"),
+                    "doorworld": ("episode.json", PROJECT / "examples/minigrid/worlds/door-key-8x8.json")}
+        if args.adapter not in fixtures:
+            parser.error("--fresh supports the bundled sandbox, taxi and doorworld examples")
+        filename, template = fixtures[args.adapter]
+        seed = json.loads(template.read_text(encoding="utf-8")) if isinstance(template, Path) else template
+        local = inside(PROJECT, PROJECT / "local")
+        if local == home or home in local.parents:
+            parser.error("GAMEAGENT_HOME must be separate from fresh state directories")
+        local.mkdir(mode=0o700, exist_ok=True)
+        state = Path(tempfile.mkdtemp(prefix=args.adapter + "-", dir=local))
+        seed["session" if args.adapter == "sandbox" else "name"] = state.name
+        write_json(state / filename, seed)
+        print(f"Game state: {state}", flush=True)
     for directory in (state, home):
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     # Lock both resources before changing shared configuration or starting a model session.

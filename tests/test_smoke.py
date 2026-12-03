@@ -40,7 +40,7 @@ class Model(BaseHTTPRequestHandler):
 
 
 class Smoke(unittest.TestCase):
-    def run_worker(self, tool=None, alternative=False, continuous=False):
+    def run_worker(self, tool=None, alternative=False, continuous=False, fresh=False):
         with tempfile.TemporaryDirectory() as temp:
             project = Path(temp) / "project"
             project.mkdir()
@@ -55,6 +55,8 @@ class Smoke(unittest.TestCase):
             fixture = {"session": "smoke", "revision": 1, "position": 0, "destination": 2}
             (state / "fixture.json").write_text(json.dumps(fixture))
             args = [sys.executable, "run.py"]
+            if fresh:
+                args.append("--fresh")
             if not continuous:
                 args.append("--once")
             if alternative:
@@ -109,6 +111,10 @@ class Smoke(unittest.TestCase):
             finally:
                 server.shutdown()
                 server.server_close()
+            if fresh:
+                self.assertEqual(json.loads((state / "fixture.json").read_text()), fixture)
+                state, = (project / "local").glob("sandbox-*")
+                self.assertEqual(json.loads((state / "fixture.json").read_text())["session"], state.name)
             status_path = project / "data/status.json"
             self.assertEqual(proc.returncode, 0, (proc.stderr, status_path.read_text() if status_path.exists() else ""))
             status = json.loads(status_path.read_text())
@@ -155,6 +161,9 @@ class Smoke(unittest.TestCase):
 
     def test_explicit_observation(self):
         self.run_worker("game_observe")
+
+    def test_fresh_action(self):
+        self.run_worker("game_schedule", fresh=True)
 
     def test_action(self):
         self.run_worker("game_schedule")
