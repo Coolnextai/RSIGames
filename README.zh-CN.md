@@ -198,21 +198,41 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
 | gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
-同样允许三次尝试时，Astra 用 Harness 多通过 5 题，其中 4 题来自多步规划。Sol 则在独立重试时多通过 4 题。下面两组录像均取各自任务的第 2 次尝试。
+同样允许三次尝试时，Astra 用 Harness 多通过 5 题，其中 4 题来自多步规划。Sol 则在独立重试时多通过 4 题。
 
-两侧从同一时刻开始播放，先结束的一侧停在最后一帧。
+### Top 5 同题录像
 
-**gpt-6.2-astra · P03**
+每个模型各选一道两种方式结果不同的题。左侧为裸跑 Best-of-3，右侧为 Harness。两侧同步播放同一题的同一次尝试，先结束的一侧停在最后一帧。
+
+**gpt-6.2-astra · P03 多步规划 · 第 2 次尝试**
 
 ![P03 第 2 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
 
 完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
 
-**gpt-6.2-sol · P02**
+**gemini-4-neon · R04 失误恢复 · 第 3 次尝试**
+
+![R04 第 3 次尝试，左侧裸跑通过，右侧 Harness 失败](docs/media/smb1-v2/gemini-4-neon-R04-comparison-a3.gif)
+
+完整 MP4　[左 · 裸跑（通过）](docs/media/smb1-v2/gemini-4-neon-R04-bare-bo3-a3.mp4?raw=true) · [右 · Harness（失败）](docs/media/smb1-v2/gemini-4-neon-R04-harness-a3.mp4?raw=true)
+
+**gpt-6.2-sol · P02 多步规划 · 第 2 次尝试**
 
 ![P02 第 2 次尝试，左侧裸跑通过，右侧 Harness 耗尽帧预算](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
 
 完整 MP4　[左 · 裸跑（通过）](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [右 · Harness（耗尽帧预算）](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
+
+**gemini-4-carbon · G02 指令遵循 · 第 3 次尝试**
+
+![G02 第 3 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
+
+完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gemini-4-carbon-G02-bare-bo3-a3.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gemini-4-carbon-G02-harness-a3.mp4?raw=true)
+
+**gpt-6.1-terra · H02 避险 · 第 1 次尝试**
+
+![H02 第 1 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
+
+完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gpt-6.1-terra-H02-bare-bo3-a1.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gpt-6.1-terra-H02-harness-a1.mp4?raw=true)
 
 [项目通用评测协议与对照设计](docs/evaluation.md)
 

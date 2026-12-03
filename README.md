@@ -200,21 +200,41 @@ The top five single-attempt models ran the same 20 tasks under three conditions.
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
 | gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
-With the same attempt limit, Astra solved five more tasks with the harness, including all four planning tasks. Sol solved four more tasks with independent retries. Each pair below shows the second attempt on the same task.
+With the same attempt limit, Astra solved five more tasks with the harness, including all four planning tasks. Sol solved four more tasks with independent retries.
 
-Both sides start together. The shorter replay holds its final frame.
+### Top 5 paired replays
 
-**gpt-6.2-astra · P03**
+Each model is shown on a task with different outcomes across the two conditions. Bare Best-of-3 is on the left and Harness on the right. Each pair starts together on the same numbered attempt. The shorter replay holds its final frame.
 
-![P03, attempt 2. Bare retry on the left (failed), harness on the right (passed).](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
+**gpt-6.2-astra · P03 Planning · attempt 2**
 
-Full MP4 · [Left · Bare retry (failed)](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
+![P03, attempt 2. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
 
-**gpt-6.2-sol · P02**
+Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
 
-![P02, attempt 2. Bare retry on the left (passed), harness on the right (frame budget exhausted).](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
+**gemini-4-neon · R04 Recovery · attempt 3**
 
-Full MP4 · [Left · Bare retry (passed)](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [Right · Harness (frame budget exhausted)](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
+![R04, attempt 3. Bare on the left (passed), Harness on the right (failed).](docs/media/smb1-v2/gemini-4-neon-R04-comparison-a3.gif)
+
+Full MP4 · [Left · Bare (passed)](docs/media/smb1-v2/gemini-4-neon-R04-bare-bo3-a3.mp4?raw=true) · [Right · Harness (failed)](docs/media/smb1-v2/gemini-4-neon-R04-harness-a3.mp4?raw=true)
+
+**gpt-6.2-sol · P02 Planning · attempt 2**
+
+![P02, attempt 2. Bare on the left (passed), Harness on the right (frame budget exhausted).](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
+
+Full MP4 · [Left · Bare (passed)](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [Right · Harness (frame budget exhausted)](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
+
+**gemini-4-carbon · G02 Instruction following · attempt 3**
+
+![G02, attempt 3. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
+
+Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gemini-4-carbon-G02-bare-bo3-a3.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gemini-4-carbon-G02-harness-a3.mp4?raw=true)
+
+**gpt-6.1-terra · H02 Hazard avoidance · attempt 1**
+
+![H02, attempt 1. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
+
+Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gpt-6.1-terra-H02-bare-bo3-a1.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gpt-6.1-terra-H02-harness-a1.mp4?raw=true)
 
 [General scoring and comparison protocol (中文)](docs/evaluation.md)
 
