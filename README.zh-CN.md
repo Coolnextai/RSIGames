@@ -97,26 +97,25 @@ py -3.12 -m venv .venv
 
 </details>
 
-### Harness 持平或提升的同预算对照
+### Harness 通过题数提升的模型
 
-单次成绩前五名参加了重试对照。按每题最多三次的通过题数筛选，Harness 超过裸跑 Best-of-3 的有 2 个，持平的有 1 个。gpt-6.2-astra 多通过 5 题，其中 4 道是多步规划题。[全部 5 个模型的对照结果](benchmarks/smb1/README.md#结果)
+单次成绩前五名参加了同预算对照，每题最多尝试三次。两个模型使用 Harness 后比裸跑 Best-of-3 通过更多题目：gpt-6.2-astra 从 13 题增至 18 题，gemini-4-carbon 从 16 题增至 17 题。[全部 5 个模型的对照结果](benchmarks/smb1/README.md#结果)
 
-![同预算下，Astra 多通过 5 题，Carbon 多通过 1 题，Terra 持平](docs/media/smb1-v2/harness-matches-or-beats-bare.svg)
+![同预算下，Astra 多通过 5 题，Carbon 多通过 1 题](docs/media/smb1-v2/harness-beats-bare.svg)
 
 <details>
-<summary>查看这 3 个模型的同预算成绩</summary>
+<summary>查看这 2 个模型的同预算成绩</summary>
 
 | 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
-| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
 </details>
 
-**H02 避险** · gpt-6.1-terra 在同一起点无伤越过敌人。左侧裸跑失败，右侧 Harness 通过。
+**G02 指令遵循** · gemini-4-carbon 需要先拿到标记金币，再抵达标线。第 3 次尝试中，左侧裸跑失败，右侧 Harness 通过。
 
-![H02 · gpt-6.1-terra](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
+![G02 · gemini-4-carbon](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
 
 [题目、判分、原始数据与录像](benchmarks/smb1/README.md)
 

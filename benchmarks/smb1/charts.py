@@ -82,9 +82,9 @@ def charts(rows):
     single_attempt_chart(ranked)
     paired = [r["model"] for r in ranked if (r["model"], "harness") in values]
     comparison_chart(paired, values, "top5", "Top five under the same retry budget")
-    selected = [m for m in paired if values[m, "harness"] >= values[m, "bare_bo3"]]
-    comparison_chart(selected, values, "harness-matches-or-beats-bare",
-                     "Harness matches or beats bare best of 3")
+    selected = [m for m in paired if values[m, "harness"] > values[m, "bare_bo3"]]
+    comparison_chart(selected, values, "harness-beats-bare",
+                     "Harness beats bare best of 3")
 
 
 if __name__ == "__main__":

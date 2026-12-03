@@ -97,26 +97,25 @@ Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-n
 
 </details>
 
-### Where the harness matched or improved on bare retries
+### Models that passed more tasks with the harness
 
-The top five single-attempt models ran the retry comparison. With up to three attempts per task, two passed more tasks with the harness than with bare best-of-three, and one tied. Four of gpt-6.2-astra’s five additional passes were planning tasks. [Results for all five models](benchmarks/smb1/README.md#结果)
+The top five single-attempt models ran the retry comparison. With up to three attempts per task, two passed more tasks with the harness than with bare best-of-three. gpt-6.2-astra went from 13 to 18 and gemini-4-carbon from 16 to 17. [Results for all five models](benchmarks/smb1/README.md#结果)
 
-![At the same retry limit, Astra gained five tasks, Carbon gained one, and Terra tied](docs/media/smb1-v2/harness-matches-or-beats-bare.svg)
+![At the same retry limit, Astra gained five tasks and Carbon gained one](docs/media/smb1-v2/harness-beats-bare.svg)
 
 <details>
-<summary>Scores for the three selected models</summary>
+<summary>Scores for the two selected models</summary>
 
 | Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
-| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
 </details>
 
-**H02 hazard avoidance** · gpt-6.1-terra must pass the enemy unhurt from the same start. The bare run fails on the left. The harness succeeds on the right.
+**G02 instruction following** · gemini-4-carbon must collect the marked coin before crossing the line. On attempt three, the bare run fails on the left and the harness succeeds on the right.
 
-![H02 · gpt-6.1-terra](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
+![G02 · gemini-4-carbon](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
 
 [Tasks, scoring, raw records and replays](benchmarks/smb1/README.md)
 
