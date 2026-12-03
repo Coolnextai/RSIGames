@@ -4,10 +4,22 @@ from collections import defaultdict
 
 def derive_rules(steps, *, game, version, training_ids, feature):
     """Compare an action-only explanation with a rule conditioned on the visible tile."""
+    training_ids = tuple(training_ids)
+    allowed_episodes = set(training_ids)
+    if len(allowed_episodes) != len(training_ids):
+        raise ValueError("Duplicate training episode IDs")
+    seen_receipts = set()
     evidence = defaultdict(list)
     safe_counts = defaultdict(int)
     first_counterexample = {}
     for tile, action, loss, receipt in steps:
+        episode, step = receipt["episode"], receipt["step"]
+        if episode not in allowed_episodes:
+            raise ValueError(f"Receipt from non-training episode: {episode}")
+        key = (episode, step)
+        if key in seen_receipts:
+            raise ValueError(f"Duplicate training receipt: {key}")
+        seen_receipts.add(key)
         if loss:
             evidence[tile, action].append(receipt)
         else:
