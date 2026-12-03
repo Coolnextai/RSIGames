@@ -115,71 +115,71 @@ One successful task per model, in chart order. Select a preview to open the full
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.2-astra</strong><br>G01 · Instruction following<br>
-      <a href="docs/media/smb1-v2/gpt-6.2-astra-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-astra-G01-preview.gif" alt="gpt-6.2-astra · G01 · Instruction following (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gpt-6.2-astra-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-astra-G01-preview.gif" alt="gpt-6.2-astra · G01 · Reach the line without collecting the marked coin. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-neon</strong><br>P03 · Planning<br>
-      <a href="docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-neon-P03-preview.gif" alt="gemini-4-neon · P03 · Planning (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-neon-P03-preview.gif" alt="gemini-4-neon · P03 · Hit the marked block, get the mushroom and reach the line while powered up. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.2-sol</strong><br>R01 · Recovery<br>
-      <a href="docs/media/smb1-v2/gpt-6.2-sol-R01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-sol-R01-preview.gif" alt="gpt-6.2-sol · R01 · Recovery (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gpt-6.2-sol-R01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-sol-R01-preview.gif" alt="gpt-6.2-sol · R01 · Cross the line without losing a life. Passed." width="224"></a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-carbon</strong><br>G01 · Instruction following<br>
-      <a href="docs/media/smb1-v2/gemini-4-carbon-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-carbon-G01-preview.gif" alt="gemini-4-carbon · G01 · Instruction following (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gemini-4-carbon-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-carbon-G01-preview.gif" alt="gemini-4-carbon · G01 · Reach the line without collecting the marked coin. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.1-terra</strong><br>P01 · Planning<br>
-      <a href="docs/media/smb1-v2/gpt-6.1-terra-P01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.1-terra-P01-preview.gif" alt="gpt-6.1-terra · P01 · Planning (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gpt-6.1-terra-P01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.1-terra-P01-preview.gif" alt="gpt-6.1-terra · P01 · Hit the marked block, get the mushroom and reach the line while powered up. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-hydrogen</strong><br>P02 · Planning<br>
-      <a href="docs/media/smb1-v2/gemini-4-hydrogen-P02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-hydrogen-P02-preview.gif" alt="gemini-4-hydrogen · P02 · Planning (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/gemini-4-hydrogen-P02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-hydrogen-P02-preview.gif" alt="gemini-4-hydrogen · P02 · Hit the marked block, get the mushroom and reach the line while powered up. Passed." width="224"></a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>kimi-k3.1-pro</strong><br>H04 · Hazard avoidance<br>
-      <a href="docs/media/smb1-v2/kimi-k3.1-pro-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/kimi-k3.1-pro-H04-preview.gif" alt="kimi-k3.1-pro · H04 · Hazard avoidance (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/kimi-k3.1-pro-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/kimi-k3.1-pro-H04-preview.gif" alt="kimi-k3.1-pro · H04 · Pass the enemies and reach the line without taking damage. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>claude-opus-5-5</strong><br>H03 · Hazard avoidance<br>
-      <a href="docs/media/smb1-v2/claude-opus-5-5-H03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-opus-5-5-H03-preview.gif" alt="claude-opus-5-5 · H03 · Hazard avoidance (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/claude-opus-5-5-H03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-opus-5-5-H03-preview.gif" alt="claude-opus-5-5 · H03 · Pass the enemies and reach the line without taking damage. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>glm-5.4-or</strong><br>H04 · Hazard avoidance<br>
-      <a href="docs/media/smb1-v2/glm-5.4-or-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/glm-5.4-or-H04-preview.gif" alt="glm-5.4-or · H04 · Hazard avoidance (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/glm-5.4-or-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/glm-5.4-or-H04-preview.gif" alt="glm-5.4-or · H04 · Pass the enemies and reach the line without taking damage. Passed." width="224"></a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>grok-4.7</strong><br>G01 · Instruction following<br>
-      <a href="docs/media/smb1-v2/grok-4.7-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/grok-4.7-G01-preview.gif" alt="grok-4.7 · G01 · Instruction following (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/grok-4.7-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/grok-4.7-G01-preview.gif" alt="grok-4.7 · G01 · Reach the line without collecting the marked coin. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>minimax-m3.1-flash</strong><br>H04 · Hazard avoidance<br>
-      <a href="docs/media/smb1-v2/minimax-m3.1-flash-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/minimax-m3.1-flash-H04-preview.gif" alt="minimax-m3.1-flash · H04 · Hazard avoidance (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/minimax-m3.1-flash-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/minimax-m3.1-flash-H04-preview.gif" alt="minimax-m3.1-flash · H04 · Pass the enemies and reach the line without taking damage. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>qwen4-max</strong><br>J02 · Jumping<br>
-      <a href="docs/media/smb1-v2/qwen4-max-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/qwen4-max-J02-preview.gif" alt="qwen4-max · J02 · Jumping (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/qwen4-max-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/qwen4-max-J02-preview.gif" alt="qwen4-max · J02 · Jump the gap and stand still in the marked landing zone. Passed." width="224"></a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>claude-sonnet-5-5</strong><br>J02 · Jumping<br>
-      <a href="docs/media/smb1-v2/claude-sonnet-5-5-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-sonnet-5-5-J02-preview.gif" alt="claude-sonnet-5-5 · J02 · Jumping (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/claude-sonnet-5-5-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-sonnet-5-5-J02-preview.gif" alt="claude-sonnet-5-5 · J02 · Jump the gap and stand still in the marked landing zone. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>deepseek-v4.1-flash-1017</strong><br>J04 · Jumping<br>
-      <a href="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-preview.gif" alt="deepseek-v4.1-flash-1017 · J04 · Jumping (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-preview.gif" alt="deepseek-v4.1-flash-1017 · J04 · Jump onto the marked platform and stand still. Passed." width="224"></a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>step-5</strong><br>H01 · Hazard avoidance<br>
-      <a href="docs/media/smb1-v2/step-5-H01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/step-5-H01-preview.gif" alt="step-5 · H01 · Hazard avoidance (MP4)" width="224"></a>
+      <a href="docs/media/smb1-v2/step-5-H01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/step-5-H01-preview.gif" alt="step-5 · H01 · Get past the enemy and reach the line without taking damage. Passed." width="224"></a>
     </td>
   </tr>
 </table>
