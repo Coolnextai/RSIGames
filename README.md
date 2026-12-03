@@ -76,101 +76,61 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 
 ## Model comparison
 
-**The first benchmark is in preparation. Games and tasks are pending.** Each model receives the same starting conditions, visible information, available actions, and budgets.
+On 2026-12-02, 15 models each made one unassisted attempt on 20 short Super Mario Bros. tasks from `smb1-v2`. The tasks cover jumping, hazard avoidance, instruction following, planning and recovery. Full-level clears are excluded. Each model sees the last four marked frames, a Chinese instruction and its previous input, then chooses buttons to hold for 4, 8, 12, 16, 20 or 24 frames.
 
-Planned model families are shown below. Each slot will hold a video or GIF from the tested version.
+**gpt-6.2-astra and gemini-4-neon tied at 13/20.** Astra solved none of the four planning tasks and Neon solved two. The clip shows Neon solving P03 in one attempt by hitting the marked block, collecting the mushroom and crossing the line powered up.
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Claude</strong><br>Anthropic</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GPT</strong><br>OpenAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Gemini</strong><br>Google</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>DeepSeek</strong><br>DeepSeek</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Qwen</strong><br>Alibaba</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Kimi</strong><br>Moonshot AI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GLM</strong><br>Z.ai (Zhipu AI)</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>MiniMax</strong><br>MiniMax</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Step</strong><br>StepFun</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Grok</strong><br>xAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Llama</strong><br>Meta</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>Gameplay footage pending</p>
-    </td>
-  </tr>
-</table>
+[![Gemini Neon hits the block, collects the mushroom and crosses the line on P03](docs/media/smb1-v2/gemini-4-neon-P03-preview.gif)](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
 
-| Dimension | Weight | What it measures |
-| --- | ---: | --- |
-| Task completion | 50 | Completion rate on standard scenarios |
-| Reliability | 20 | Rate of verified outcomes, with timeouts, crashes, and receipt errors reported separately |
-| Action efficiency | 15 | Native actions in successful episodes relative to a fixed reference policy |
-| Generalization | 15 | Completion rate on unseen starts, maps, or reproducible variations |
+[Watch the full P03 replay (MP4)](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
 
-Results will include exact model IDs, dates, episode records, and representative replays. Paired runs on the same model and starts will measure the effect of cross-episode hints. [Scoring and episode format (中文)](docs/evaluation.md)
+<details>
+<summary>All 15 single-attempt results</summary>
+
+| Model | Tasks passed | Mean progress |
+| --- | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 69.2% |
+| gemini-4-neon | 13/20 | 66.7% |
+| gpt-6.2-sol | 12/20 | 66.7% |
+| gemini-4-carbon | 12/20 | 65.8% |
+| gpt-6.1-terra | 12/20 | 63.3% |
+| gemini-4-hydrogen | 9/20 | 50.0% |
+| kimi-k3.1-pro | 7/20 | 35.0% |
+| claude-opus-5-5 | 6/20 | 30.0% |
+| glm-5.4-or | 6/20 | 30.0% |
+| grok-4.7 | 5/20 | 25.0% |
+| minimax-m3.1-flash | 5/20 | 25.0% |
+| qwen4-max | 4/20 | 22.5% |
+| claude-sonnet-5-5 | 4/20 | 20.0% |
+| deepseek-v4.1-flash-1017 | 1/20 | 5.0% |
+| step-5 | 1/20 | 5.0% |
+
+Tasks passed counts fully completed objectives. Mean progress averages all 20 task scores and includes partial credit.
+
+</details>
 
 <a name="same-model-with-and-without-rsiplaygames"></a>
 
 ## Framework evaluation
 
-**Planned benchmark.** The same model will attempt the same task from the same initial game state in both configurations. We will compare its action choices and how often it completes the task.
+The top five single-attempt models ran the same 20 tasks under three conditions. Bare Best-of-3 retries independently after a failed first attempt. The visual harness adds subgoals, stall checks and reflection on failure frames. Both retry conditions allow up to three attempts per task, using the same pixel observations, buttons and hold durations. Scores count tasks passed.
 
-| Configuration | How the model interacts with the game |
-| --- | --- |
-| Direct model baseline | A minimal loop gives the model the visible state and available actions, submits its choice, and returns the game’s response. The model receives no cross-episode hints. |
-| RSIGames-Play | The model chooses from the same actions. The runtime rechecks the game state before submission and confirms the outcome from the game receipt. If the game state changes, the runtime can reject a stale action. |
+| Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
+| gemini-4-neon | 13/20 | 18/20 | 16/20 | -2 |
+| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | -4 |
+| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
-![Paired replay placeholder for the same model and starting state. Left: direct model baseline. Right: RSIGames-Play.](docs/media/framework-comparison-en.svg)
+With the same attempt limit, Astra solved five more tasks with the harness, including all four planning tasks. Sol solved four more tasks with independent retries. Each pair below shows the second attempt on the same task.
 
-Each episode starts in a fresh session. Each pair uses the same model version, sampling settings, starting state, objective, base prompt, visible information, actions, and budgets. Both configurations run with cross-episode hints disabled. Replays will align by game step so readers can see where the two runs diverge.
+| Paired replays (MP4) | Bare retry · attempt 2 | Harness · attempt 2 |
+| --- | --- | --- |
+| gpt-6.2-astra · P03 | [Failed](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) | [Passed](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true) |
+| gpt-6.2-sol · P02 | [Passed](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) | [Frame budget exhausted](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true) |
 
-Results will include the framework commit, episode records, dimension scores, paired changes, and failure reasons. A separate comparison measures cross-episode hints by toggling frozen experience on the same runtime. [Comparison design (中文)](docs/evaluation.md#对照方式)
+[General scoring and comparison protocol (中文)](docs/evaluation.md)
 
 ## Games seeking adapters
 

@@ -74,101 +74,61 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ## 模型实测
 
-**首轮正式评测筹备中，游戏和任务待定。** 各模型使用相同的任务起点、可见信息、候选动作和预算。
+2026-12-02，15 个模型在《超级马里奥兄弟》 `smb1-v2` 的 20 道短任务上各裸跑一次。题目覆盖跳跃、避险、指令遵循、多步规划和失误恢复，不含整关通关题。模型读取最近 4 帧带标线的画面、中文指令和上一步按键，再选择按键及持续帧数（4、8、12、16、20 或 24 帧）。
 
-以下是拟测模型系列。每个展位将放入对应实测版本的对局视频或 GIF。
+**gpt-6.2-astra 和 gemini-4-neon 并列通过 13/20 题。** 在四道规划题上，Astra 通过 0 题，Neon 通过 2 题。下方是 Neon 完成 P03 的一次裸跑，任务要求顶开标记砖块、吃到蘑菇，再以强化形态过线。
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Claude</strong><br>Anthropic</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GPT</strong><br>OpenAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Gemini</strong><br>Google</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>DeepSeek</strong><br>深度求索</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Qwen</strong><br>阿里巴巴</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Kimi</strong><br>月之暗面</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>GLM</strong><br>智谱</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>MiniMax</strong><br>稀宇科技</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Step</strong><br>阶跃星辰</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Grok</strong><br>xAI</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <p><strong>Llama</strong><br>Meta</p>
-      <img src="docs/media/model-replay-placeholder.svg" alt="" width="100%">
-      <p>对局录像待补充</p>
-    </td>
-  </tr>
-</table>
+[![Gemini Neon 在 P03 顶砖、吃菇并过线](docs/media/smb1-v2/gemini-4-neon-P03-preview.gif)](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
 
-| 评分维度 | 权重 | 衡量什么 |
-| --- | ---: | --- |
-| 任务完成 | 50 | 标准场景的任务完成率 |
-| 稳定性 | 20 | 可核验的终局比例，以及超时、崩溃和回执异常 |
-| 动作效率 | 15 | 成功局相对预设参考策略的原生动作成本 |
-| 泛化 | 15 | 未见起点、新地图或预设扰动中的任务完成率 |
+[观看 P03 完整录像（MP4）](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
 
-评测发布时附上具体模型 ID、运行日期、逐局结果和代表性回放。经验提示的收益以同一模型和起点的配对结果汇报。 [评分与逐局记录格式](docs/evaluation.md)
+<details>
+<summary>查看全部 15 个模型的单次裸跑成绩</summary>
+
+| 模型 | 通过题数 | 平均过程分 |
+| --- | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 69.2% |
+| gemini-4-neon | 13/20 | 66.7% |
+| gpt-6.2-sol | 12/20 | 66.7% |
+| gemini-4-carbon | 12/20 | 65.8% |
+| gpt-6.1-terra | 12/20 | 63.3% |
+| gemini-4-hydrogen | 9/20 | 50.0% |
+| kimi-k3.1-pro | 7/20 | 35.0% |
+| claude-opus-5-5 | 6/20 | 30.0% |
+| glm-5.4-or | 6/20 | 30.0% |
+| grok-4.7 | 5/20 | 25.0% |
+| minimax-m3.1-flash | 5/20 | 25.0% |
+| qwen4-max | 4/20 | 22.5% |
+| claude-sonnet-5-5 | 4/20 | 20.0% |
+| deepseek-v4.1-flash-1017 | 1/20 | 5.0% |
+| step-5 | 1/20 | 5.0% |
+
+通过题数按完整达成目标计数。平均过程分取 20 题的平均值，计入部分完成的步骤。
+
+</details>
 
 <a name="同一模型有无-rsiplaygames-框架的打游戏对比"></a>
 
 ## 框架对照评测
 
-**首轮评测筹备中。** 让同一模型在相同的游戏状态下开始同一项任务，比较直接调用和通过 RSIGames-Play 运行时的动作选择与任务完成率。
+对单次裸跑前五名，在相同的 20 题上比较三种方式。裸跑 Best-of-3 在首试失败后独立重试。Harness 加入视觉子目标、卡顿自检和基于失败画面的反思。两组每题最多尝试三次，均仅从画面观察游戏，使用相同的按键和持续帧数。表中数字为通过题数。
 
-| 运行方式 | 模型如何与游戏交互 |
-| --- | --- |
-| 直接调用模型（基线） | 每步向模型提供可见状态和候选动作，将所选动作提交给游戏，再返回执行结果。全程使用最小控制循环，不启用跨局经验提示。 |
-| 通过 RSIGames-Play 运行 | 模型从相同的候选动作中选择，运行时在提交前复核游戏状态，再从回执确认结果。如果游戏状态已经变化，运行时会拒绝过期动作。 |
+| 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
+| gemini-4-neon | 13/20 | 18/20 | 16/20 | -2 |
+| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | -4 |
+| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
-![同一模型在相同起点的对局回放占位图：左侧为直接调用模型，右侧为通过 RSIGames-Play 运行。](docs/media/framework-comparison-zh.svg)
+同样允许三次尝试时，Astra 用 Harness 多通过 5 题，其中 4 题来自多步规划。Sol 则在独立重试时多通过 4 题。下面两组录像均取各自任务的第 2 次尝试。
 
-每对对局使用独立会话，固定模型版本、采样设置、起点、任务目标、基础提示词、可见信息、候选动作和预算。两组均关闭跨局经验。回放将按游戏步数对齐，方便查看两局从哪一步开始走出不同路线。
+| 同题录像（MP4） | 裸跑重试 · 第 2 次 | Harness · 第 2 次 |
+| --- | --- | --- |
+| gpt-6.2-astra · P03 | [失败](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) | [通过](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true) |
+| gpt-6.2-sol · P02 | [通过](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) | [耗尽帧预算](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true) |
 
-结果将随框架版本和逐局记录发布，包含四维分数、配对变化和失败原因。跨局经验另做一组对照，在相同运行时下切换冻结经验。 [三种对照方式](docs/evaluation.md#对照方式)
+[项目通用评测协议与对照设计](docs/evaluation.md)
 
 ## 游戏案例
 
