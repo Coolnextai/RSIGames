@@ -116,11 +116,38 @@ py -3.12 -m venv .venv
 
 ## 游戏参考
 
-点击实机画面观看对应片段。
-
-| [![杀戮尖塔 2](docs/media/game-cases/slay-the-spire-2-floor-33.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/slay-the-spire-2-floor-33.mp4) | [![胡闹厨房 2](docs/media/game-cases/overcooked-2-level-2-5.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/overcooked-2-level-2-5.mp4) | [![潜水员戴夫](docs/media/game-cases/dave-the-diver-fishing.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/dave-the-diver-fishing.mp4) |
-| --- | --- | --- |
-| [![GTA V](docs/media/game-cases/gta-v-crystal-maze.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/gta-v-crystal-maze.mp4) | [![荒野大镖客 2](docs/media/game-cases/rdr2-train-jump.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/rdr2-train-jump.mp4) | [![赛博朋克 2077](docs/media/game-cases/cyberpunk-2077-lizzies-bar.jpg)](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4) |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>杀戮尖塔 2</strong><br>
+      <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="420" alt="击败第 33 层首领">
+    </td>
+    <td align="center" width="50%">
+      <strong>胡闹厨房 2</strong><br>
+      <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="420" alt="双人协作完成 2-5 关">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>潜水员戴夫</strong><br>
+      <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="420" alt="水下捕获大鱼">
+    </td>
+    <td align="center" width="50%">
+      <strong>GTA V</strong><br>
+      <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="420" alt="完成「冰毒迷宫」任务">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>荒野大镖客 2</strong><br>
+      <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="420" alt="跃上行驶中的火车">
+    </td>
+    <td align="center" width="50%">
+      <strong>赛博朋克 2077</strong><br>
+      <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="420" alt="步行抵达丽姿酒吧">
+    </td>
+  </tr>
+</table>
 
 | 游戏 | 能力 | 控制层参考 | 状态 |
 | --- | --- | --- | --- |
