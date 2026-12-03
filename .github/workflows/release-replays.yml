@@ -1,0 +1,26 @@
+name: Publish World 1-1 replays
+on:
+  push:
+    tags: [media-v2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check original recordings against the run index
+        run: |
+          python - <<'PY'
+          import csv, hashlib
+          from pathlib import Path
+          rows = csv.DictReader(Path('benchmarks/smb1-world-1-1/runs.csv').open())
+          clips = {Path(r['published_video_repo_path']): r['original_mp4_sha256'] for r in rows if r['published_video_repo_path']}
+          assert len(clips) == 8 and set(clips) == set(Path('docs/media/smb1-world-1-1/replays').glob('*.mp4'))
+          for path, digest in clips.items():
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, path
+          PY
+      - name: Publish verified recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create media-v2 docs/media/smb1-world-1-1/replays/*.mp4 --verify-tag --latest=false --title "Mario World 1-1 · evaluation replays" --notes "Eight original recordings from the December 3 three-tier evaluation. SHA-256 digests are in benchmarks/smb1-world-1-1/runs.csv."
