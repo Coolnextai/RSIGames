@@ -183,7 +183,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
 
 ## 游戏参考
 
-动图展示成功片段。右栏给出控制接口和成功录像链接，失败案例以文字记录结果。
+动图展示成功片段。右栏给出控制接口和成功录像链接。
 
 <table width="100%">
   <thead><tr>
@@ -202,8 +202,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">成功</a> · 第 33 层击败首领，进入选牌（26 秒）。<br>
-      失败 · 第 48 层首领战败（28 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">成功</a> · 第 33 层击败首领，进入选牌（26 秒）。
     </td>
   </tr>
   <tr>
@@ -216,8 +215,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 双人协作，483 分（16 秒）。<br>
-      失败 · 同关厨房起火，−65 分（16 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 双人协作，483 分（16 秒）。
     </td>
   </tr>
   <tr>
@@ -230,8 +228,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">成功</a> · 水下捕获大鱼（12 秒）。<br>
-      失败 · 氧气耗尽，潜水结束（24 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">成功</a> · 水下捕获大鱼（12 秒）。
     </td>
   </tr>
   <tr>
@@ -244,8 +241,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">成功</a> · 「冰毒迷宫」任务通过（43 秒）。<br>
-      失败 · 同任务中角色阵亡（39 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">成功</a> · 「冰毒迷宫」任务通过（43 秒）。
     </td>
   </tr>
   <tr>
@@ -258,8 +254,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">成功</a> · 从山脊跃上行驶的火车（30 秒）。<br>
-      失败 · 从同一山脊起跳，跌落铁轨（28 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">成功</a> · 从山脊跃上行驶的火车（30 秒）。
     </td>
   </tr>
   <tr>
@@ -272,8 +267,7 @@ DeepSeek 在训练第 5 轮使用 Astra 的 v4 规则首次夺旗（98.50 分）
     </td>
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">成功</a> · 提前下车，步行抵达丽姿酒吧（43 秒）。<br>
-      失败 · 驾车前往时撞车，角色死亡（30 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">成功</a> · 提前下车，步行抵达丽姿酒吧（43 秒）。
     </td>
   </tr>
   </tbody>

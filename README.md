@@ -183,7 +183,7 @@ A vision model can interpret frames and choose actions within Play. Training tha
 
 ## Game references
 
-The GIFs preview successful runs. The last column links to each control interface and successful run. Failure outcomes are listed as text.
+The GIFs preview successful runs. The last column links to each control interface and successful run.
 
 <table width="100%">
   <thead><tr>
@@ -202,8 +202,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">Success</a> · Floor 33 boss defeated. Card reward shown (26 s).<br>
-      Failure · Defeated on floor 48 (28 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">Success</a> · Floor 33 boss defeated. Card reward shown (26 s).
     </td>
   </tr>
   <tr>
@@ -216,8 +215,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">Success</a> · Two chefs scored 483 (16 s).<br>
-      Failure · Kitchen fire. Score −65 (16 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">Success</a> · Two chefs scored 483 (16 s).
     </td>
   </tr>
   <tr>
@@ -230,8 +228,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">Success</a> · Caught a large fish (12 s).<br>
-      Failure · Ran out of oxygen during the dive (24 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">Success</a> · Caught a large fish (12 s).
     </td>
   </tr>
   <tr>
@@ -244,8 +241,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">Success</a> · Crystal Maze mission passed (43 s).<br>
-      Failure · Character died on the same mission (39 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">Success</a> · Crystal Maze mission passed (43 s).
     </td>
   </tr>
   <tr>
@@ -258,8 +254,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">Success</a> · Jumped from the ridge onto the moving train (30 s).<br>
-      Failure · Missed the train from the same ridge (28 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">Success</a> · Jumped from the ridge onto the moving train (30 s).
     </td>
   </tr>
   <tr>
@@ -272,8 +267,7 @@ The GIFs preview successful runs. The last column links to each control interfac
     </td>
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">Success</a> · Reached Lizzie’s Bar on foot after leaving the car (43 s).<br>
-      Failure · Crashed and died en route by car (30 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">Success</a> · Reached Lizzie’s Bar on foot after leaving the car (43 s).
     </td>
   </tr>
   </tbody>
