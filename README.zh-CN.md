@@ -257,7 +257,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
     <td width="50%" align="center" valign="top">
       <p><strong>GTA V</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="Grand Theft Auto V 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" alt="完成「冰毒迷宫」任务" width="100%"></a><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">完成「冰毒迷宫」任务（43 秒）</a><br>Completed the Crystal Maze mission</p>
+      <p><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" alt="完成「冰毒迷宫」任务" width="100%"></a><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">完成「冰毒迷宫」任务（43 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a>（zlib）</p>
     </td>
     <td width="50%" align="center" valign="top">
@@ -271,13 +271,13 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
     <td width="50%" align="center" valign="top">
       <p><strong>赛博朋克 2077</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" alt="下车后步行抵达丽姿酒吧门口" width="100%"></a><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">下车后步行抵达丽姿酒吧门口（43 秒）</a><br>Reached the entrance to Lizzie’s Bar on foot</p>
+      <p><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" alt="下车后步行抵达丽姿酒吧门口" width="100%"></a><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">下车后步行抵达丽姿酒吧门口（43 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a>（MIT）</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>荒野大镖客 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump-preview.gif" alt="从山脊跃上行驶中的火车" width="100%"></a><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">从山脊跃上行驶中的火车（30 秒）</a><br>Jumped from the ridge onto the moving train</p>
+      <p><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump-preview.gif" alt="从山脊跃上行驶中的火车" width="100%"></a><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">从山脊跃上行驶中的火车（30 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a>（MIT）</p>
     </td>
   </tr>
@@ -285,13 +285,13 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
     <td width="50%" align="center" valign="top">
       <p><strong>潜水员戴夫</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="DAVE THE DIVER 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="在水下捕获一条大鱼" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">在水下捕获一条大鱼（12 秒）</a><br>Caught a large fish underwater</p>
+      <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="在水下捕获一条大鱼" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">在水下捕获一条大鱼（12 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a>（MIT）</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>杀戮尖塔 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" alt="击败第 33 层首领，获得选牌奖励" width="100%"></a><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">击败第 33 层首领，获得选牌奖励（26 秒）</a><br>Defeated the floor 33 boss and earned a card reward</p>
+      <p><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" alt="击败第 33 层首领，获得选牌奖励" width="100%"></a><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">击败第 33 层首领，获得选牌奖励（26 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a>（MIT）</p>
     </td>
   </tr>
@@ -299,7 +299,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
     <td width="50%" align="center" valign="top">
       <p><strong>胡闹厨房 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 游戏封面" width="100%">
-      <p><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" alt="第 2-5 关双人协作，得分 483" width="100%"></a><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">第 2-5 关双人协作，得分 483（16 秒）</a><br>Scored 483 points in level 2-5 with two cooks</p>
+      <p><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" alt="第 2-5 关双人协作，得分 483" width="100%"></a><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">第 2-5 关双人协作，得分 483（16 秒）</a></p>
       <p>第三方控制层参考 · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef 插件源码</a>（MIT）</p>
     </td>
   </tr>
