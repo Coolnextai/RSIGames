@@ -248,7 +248,7 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 ## 游戏案例
 
-以下是七个待接入的训练场景。每张卡片列出拟训练任务，并在有参考项目时附上第三方控制层链接。六款游戏附有实机成功片段。点击画面或录像标题可打开 MP4。GTA VI 配图来自 Rockstar Games。
+以下是七个待接入的训练场景。每张卡片列出拟训练任务，并在有参考项目时附上第三方控制层链接。六款游戏附有成功片段的 GIF 预览。点击动图或录像标题可观看完整 MP4。GTA VI 封面来自 Rockstar Games，其余封面来自 Steam。
 
 这些场景多为 Windows PC 游戏，v0.1 运行时支持 macOS 和 Linux。首个商业游戏适配器优先考虑《杀戮尖塔 2》这类回合制游戏。接入实时游戏时，可由适配器提供“开到检查点”“走到任务标记”等持续动作，由游戏执行，模型根据途中回执决定是否调整。[延迟测量与运行记录](docs/experiments.md)
 
@@ -256,8 +256,8 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>GTA V</strong></p>
-      <a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze.jpg" alt="完成「冰毒迷宫」任务" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">完成「冰毒迷宫」任务（43 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="Grand Theft Auto V 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" alt="完成「冰毒迷宫」任务" width="100%"></a><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">完成「冰毒迷宫」任务（43 秒）</a></p>
       <p><strong>拟训练任务</strong> · 驾车抵达检查点，在新路线比较抵达率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a>（zlib）<br>在 PC 单机版中读取角色位置，通过 .NET 脚本发送移动和驾驶输入。</p>
     </td>
@@ -271,15 +271,15 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>赛博朋克 2077</strong></p>
-      <a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar.jpg" alt="下车步行前往丽姿酒吧" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">下车步行前往丽姿酒吧（43 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" alt="下车后步行抵达丽姿酒吧门口" width="100%"></a><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">下车步行前往丽姿酒吧（43 秒）</a></p>
       <p><strong>拟训练任务</strong> · 徒步到达任务标记，记录绕路距离与耗时。</p>
       <p>第三方控制层参考 · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a>（MIT）<br>通过 Cyber Engine Tweaks 查询角色位置、生命值和背包，也可将角色传送到指定坐标。</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>荒野大镖客 2</strong></p>
-      <a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump.jpg" alt="从山脊跳上行驶的火车" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">从山脊跳上行驶的火车（30 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump-preview.gif" alt="从山脊跃上行驶中的火车" width="100%"></a><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">从山脊跳上行驶的火车（30 秒）</a></p>
       <p><strong>拟训练任务</strong> · 骑马抵达目的地，比较不同起点的完成率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a>（MIT）<br>根据游戏画面选择动作，用键鼠控制转向、前进和上下马。</p>
     </td>
@@ -287,15 +287,16 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>潜水员戴夫</strong></p>
-      <a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing.jpg" alt="水下捕获大鱼" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">水下捕获大鱼（12 秒）</a><br><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true">捕猎鲨鱼并取肉（14 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="DAVE THE DIVER 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="在水下捕获一条大鱼" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">水下捕获大鱼（12 秒）</a></p>
+      <p><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-shark-preview.gif" alt="猎获鲨鱼并取得鲨鱼肉" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true">捕猎鲨鱼并取肉（14 秒）</a></p>
       <p><strong>拟训练任务</strong> · 在氧气耗尽前返回水面，记录成功返航率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a>（MIT）<br>开发中的本地双人模组，将第二位潜水员的手柄输入映射为游泳、冲刺和发射鱼叉。</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>杀戮尖塔 2</strong></p>
-      <a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33.jpg" alt="击败第 33 层 Boss，进入选牌奖励界面" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">击败第 33 层 Boss，进入选牌奖励界面（26 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" alt="击败第 33 层首领，获得选牌奖励" width="100%"></a><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">击败第 33 层 Boss，进入选牌奖励界面（26 秒）</a></p>
       <p><strong>拟训练任务</strong> · 在不同牌局选择出牌顺序，比较战斗胜率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a>（MIT）<br>通过 MCP 读取当前牌局，执行出牌、选择奖励和地图选路。</p>
     </td>
@@ -303,8 +304,8 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>胡闹厨房 2</strong></p>
-      <a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5.jpg" alt="第 2-5 关双人协作，得分 483" width="100%"></a>
-      <p><strong>成功录像</strong><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">第 2-5 关双人协作，得分 483（16 秒）</a></p>
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 游戏封面" width="100%">
+      <p><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" alt="第 2-5 关双人协作，得分 483" width="100%"></a><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">第 2-5 关双人协作，得分 483（16 秒）</a></p>
       <p><strong>拟训练任务</strong> · 双人协作按时交单，在新厨房比较订单完成率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef 插件源码</a>（MIT）<br>读取厨房状态，通过虚拟手柄控制第二位厨师。</p>
     </td>
