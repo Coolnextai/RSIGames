@@ -68,9 +68,27 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 
 ## Mario benchmark smb1-v2
 
+### PlayBench tasks and protocol
+
+On 2026-12-02, `smb1-v2` tested five skills in Super Mario Bros. across 20 public short tasks, four per skill. Each task starts from a specified position. Controller inputs and game events are recorded frame by frame.
+
+| Skill and task IDs | What counts as a pass |
+| --- | --- |
+| Jumping · J01–J04 | Land in the target zone and stay grounded for four consecutive frames. |
+| Hazard avoidance · H01–H04 | Pass the enemies and cross the line unharmed. |
+| Instruction following · G01–G04 | Avoid the marked coin on G01/G03. Collect it before crossing on G02/G04. |
+| Planning · P01–P04 | Hit the marked block, collect its mushroom, then cross the line powered up. |
+| Recovery · R01–R04 | Cross the line in one life from either a normal approach or a recoverable mistake. |
+
+**What can the model do?** It sees the last four annotated frames, the Chinese instruction and its previous input. It selects a button combination to hold for 4, 8, 12, 16, 20 or 24 frames. Bare retries and the harness share the same observations, controls and three-attempt limit. The harness adds visual subgoals, stall checks and reflection on failure frames.
+
+**How is a run scored?** A pass requires the full objective. Mean progress gives each of the 20 tasks equal weight and credits intermediate steps. On G02, collecting the coin earns 0.5 and crossing the line afterwards earns 1.
+
+From the repository root, run `python3 benchmarks/smb1/score.py` to rescore all 531 archived attempts offline without a ROM or model key. [Benchmark protocol](benchmarks/smb1/README.md) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
+
 ### Single-attempt results
 
-Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-neon both passed 13 of 20 tasks, with mean progress of 69.2% and 66.7%, respectively. Progress includes partial credit.
+Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-neon both passed 13 of 20 tasks, with mean progress of 69.2% and 66.7%, respectively.
 
 ![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt.svg)
 
@@ -113,7 +131,7 @@ The top five single-attempt models ran the retry comparison. With up to three at
 
 </details>
 
-**G02 instruction following** · gemini-4-carbon must collect the marked coin before crossing the line. On attempt three, the bare run fails on the left and the harness succeeds on the right.
+**G02 instruction following** · gemini-4-carbon must collect the marked coin before crossing the line. On attempt three, the bare run ends in death at frame 94 (left). The harness collects the coin at frame 220 and crosses at frame 340 (right).
 
 ![G02 · gemini-4-carbon](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
 
