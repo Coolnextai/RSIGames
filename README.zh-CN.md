@@ -8,7 +8,7 @@
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速开始](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [马力欧评测 smb1-v2](#马力欧评测-smb1-v2) · [游戏参考](#游戏参考)
+[English](README.md) · **简体中文**
 
 </div>
 
