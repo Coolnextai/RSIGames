@@ -47,13 +47,14 @@ def audit(rows):
             groups[key[:-1]].append((row["seed"], score, row["cleared"] == "true"))
     if not seen:
         raise ValueError("Empty run index")
+    for group, runs in groups.items():
+        seeds = ["s1", "s2", "s3"] if group[4] == "1-1" else ["s1", "s2"]
+        if sorted(r[0] for r in runs) != seeds:
+            raise ValueError(f"Unexpected seed coverage: {group}")
     print(f"{len(seen)} scores checked: {exact} reconstructed from position, "
           f"{len(seen) - exact} clear scores consistent with finish tick and allowed status bonuses.")
     for group, runs in sorted(groups.items(), key=lambda item: (
             item[0][0], item[0][4], -mean(r[1] for r in item[1]), item[0][1])):
-        seeds = ["s1", "s2", "s3"] if group[4] == "1-1" else ["s1", "s2"]
-        if sorted(r[0] for r in runs) != seeds:
-            raise ValueError(f"Unexpected seed coverage: {group}")
         print(*group, rounded(mean(r[1] for r in runs)), f"{sum(r[2] for r in runs)}/{len(runs)}",
               sep="\t")
 
