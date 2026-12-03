@@ -1,11 +1,12 @@
 # 游戏参考
 
-以下商业游戏片段展示已有的实机场景，各行的控制层是待评估的接入参考。进入评测需同时满足四项条件：可以通过程序重置起点，成功事件可从游戏状态读取，环境版本可固定，第三方能独立复现。商业展示与主榜分别发布。
+SMB1 当前评测覆盖实时整关与冻结规则后的跨关测试。以下商业游戏片段展示已有的实机场景，各行的控制层是待评估的接入参考。进入评测需同时满足四项条件：可以通过程序重置起点，成功事件可从游戏状态读取，环境版本可固定，第三方能独立复现。商业展示与主榜分别发布。
 
 | 游戏 | 能力 | 实机片段 | 控制层（许可） | 可复现候选 | 状态 |
 | --- | --- | --- | --- | --- | --- |
+| 超级马力欧兄弟 | 实时推进、避险与冻结规则复测 | [整关录像与结果](../README.zh-CN.md#代表录像与逐局成绩) | 同关三个起跑时机 | [历史短任务题集](../benchmarks/smb1/README.md) | 已发布逐局成绩 |
 | <img src="media/game-cases/covers/slay-the-spire-2.jpg" width="96" alt=""><br>杀戮尖塔 2 | 多步规划 | [击败第 33 层首领，获得选牌奖励（26 秒）](#杀戮尖塔-2) | [autoSpire](https://github.com/LightEnding/autoSpire)（MIT） | 《杀戮尖塔》+ CommunicationMod | 优先接入 |
-| <img src="media/game-cases/covers/overcooked-2.jpg" width="96" alt=""><br>胡闹厨房 2 | 状态理解、变化适应、协作分工 | [2-5 关双人协作，得分 483（16 秒）](#胡闹厨房-2) | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin)（MIT） | Overcooked-AI，中途换单或固定脚本搭档 | 待接入 |
+| <img src="media/game-cases/covers/overcooked-2.jpg" width="96" alt=""><br>胡闹厨房 2 | 状态理解、变化适应、协作分工 | [双人协作，得分 483（16 秒）](#胡闹厨房-2) | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin)（MIT） | Overcooked-AI，中途换单或固定脚本搭档 | 待接入 |
 | <img src="media/game-cases/covers/dave-the-diver.jpg" width="96" alt=""><br>潜水员戴夫 | 资源管理 | [水下捕获大鱼（12 秒）](#潜水员戴夫) | [Daves the Divers](https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src)（MIT） | 待选 | 待接入 |
 | <img src="media/game-cases/covers/gta-v.jpg" width="96" alt=""><br>GTA V | 实时操控 | [完成「冰毒迷宫」任务（43 秒）](#gta-v) | [ScriptHookVDotNet](https://github.com/scripthookvdotnet/scripthookvdotnet)（zlib） | 开源赛车环境、SMB1 实时赛道 | 待接入 |
 | <img src="media/game-cases/covers/rdr2.jpg" width="96" alt=""><br>荒野大镖客 2 | 空间导航 | [从山脊跃上行驶中的火车（30 秒）](#荒野大镖客-2) | [Cradle · RDR2](https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2)（MIT） | Minecraft（MineRL / Mineflayer） | 待接入 |
@@ -27,11 +28,11 @@
 
 ### 胡闹厨房 2
 
-![2-5 关双人协作，得分 483（16 秒）](media/game-cases/overcooked-2-level-2-5-preview.gif)
+![双人协作，得分 483（16 秒）](media/game-cases/overcooked-2-level-2-5-preview.gif)
 
 [成功录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4) · [失败录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4)
 
-2-5 关双人协作，得分 483（16 秒）。固定搭档策略和时限，记录订单、工作台状态与每次交付结果。 [控制层源码 · CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin)
+双人协作，得分 483（16 秒）。固定搭档策略和时限，记录订单、工作台状态与每次交付结果。 [控制层源码 · CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin)
 
 ### 潜水员戴夫
 

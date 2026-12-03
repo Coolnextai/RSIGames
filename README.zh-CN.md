@@ -10,7 +10,7 @@
 
 ![蓝金色角色与环绕她的游戏场景](docs/media/rsigames-play-hero.png)
 
-RSIGames-Play 让智能体从对局中学习。它把模型选择的动作与游戏返回的实际结果配对，从失败记录中提取条件规则，再用成功记录检查反例。规则冻结后，可以在相同任务和预算下开关提示，检查它是否帮助模型完成任务。[学习层设计](docs/learning.md)
+RSIGames-Play 让智能体从上一局的回执里提炼规则，再将规则放进打游戏的 Harness。独立马力欧实验的报告记录了一次修订：Astra 调整规则，消除了前段平台上的停顿。由 DeepSeek 操作时，早期版本在三个起跑时机都停在 X=1825，之后的冻结版本三局都到达旗杆。[规则版本、同关复测与录像](#冻结规则后的复测)
 
 **同一套框架，可以接入不同游戏。** 每款游戏通过适配器的 `observe` 提供可见状态和可选动作，通过 `act` 执行动作并返回实际结果。运行时、对局记录和回放核验流程可以复用。新游戏的任务起点和成功判据由适配器开发者定义。
 
@@ -35,7 +35,7 @@ RSIGames-Play 让智能体从对局中学习。它把模型选择的动作与游
 ### 现在有什么
 
 - **可运行的框架**包括游戏运行时、监控面板和离线学习脚本。可以从沙盒、出租车或基于 MiniGrid 的开门环境入手。[快速开始](#快速开始)
-- **学习示例**用 MiniGrid 对局演示如何从失败动作提取规则、用反例收窄条件，再核对冻结规则的命中和误报。[运行示例](docs/learning.md)
+- **马力欧整关评测**比较 15 个模型在裸跑和基础 Harness 下的推进距离与得分，并报告 Astra、Neon 修订规则、DeepSeek 操作时的冻结复测结果。[查看整关榜](#马力欧实时整关评测)
 - **游戏参考**收录六款商业游戏的实机动图、成功与失败录像，以及候选控制接口。首个计划接入的是《杀戮尖塔 2》。[查看游戏参考](#游戏参考)
 
 ## 快速开始
@@ -88,6 +88,83 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 正式评测还需可重复的起点、可核验的成功判据和独立留出任务。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
+## 马力欧实时整关评测
+
+这组成绩来自独立的 `gameagent / learning-layer-v2` 马力欧实验。SMB1 运行器通过 `gym-super-mario-bros` 和 `nes-py` 读取游戏状态，基础 Harness 负责局内动作，学习层在局间修订规则。仓库已公开逐局索引、计分核验脚本与代表录像。原运行器、Harness、规则修订源码和逐帧操作日志待公开。报告记录了配对回放和冻结复测，尚无材料核验框架图中的反例收窄与维护者审核。
+
+每个模型从 X=40 出发，用一条命跑向 X=3161 的旗杆，游戏以 45 帧/秒连续运行。裸跑和基础 Harness 各用相同的三个起跑时机。45 局裸跑全在第一只栗子怪处结束，最远 X 均为 315，对应 6.17 分。记录未提供决策延迟和首个有效按键的物理帧号，因此无法归因于模型响应速度。基础 Harness 下，15 个模型的均分为 10.10 至 18.66，均未通关。
+
+图中空心点是单局成绩，菱形是三局均分。三个模型的均分分别为 15.71、15.70 和 15.67。每个模型仅有三局，表格按均分排序，细小分差不足以判断能力高低。
+
+![15 个模型的基础 Harness 均分，虚线表示裸跑均分 6.17](docs/media/smb1-world-1-1/basic-harness-zh.svg)
+
+<details>
+<summary>15 个模型的均分、推进距离与三局得分</summary>
+
+| 模型 | 基础 Harness 均分 | 平均最远 X | 三局得分（s1 / s2 / s3） |
+| --- | ---: | ---: | --- |
+| gemini-4-hydrogen | 18.66 | 872 | 19.3 / 18.5 / 18.3 |
+| gemini-4-neon | 16.95 | 796 | 19.3 / 15.8 / 15.8 |
+| gemini-4-carbon | 15.71 | 741 | 15.7 / 15.7 / 15.7 |
+| gpt-6.2-astra | 15.70 | 740 | 15.3 / 16.1 / 15.7 |
+| gpt-6.2-sol | 15.67 | 739 | 15.3 / 15.7 / 16.0 |
+| gpt-6.1-terra | 14.50 | 687 | 12.5 / 15.3 / 15.7 |
+| step-5 | 14.36 | 680 | 12.4 / 15.3 / 15.3 |
+| kimi-k3.1-pro | 13.97 | 663 | 15.7 / 12.4 / 13.7 |
+| deepseek-v4.1-flash-1017 | 13.19 | 628 | 8.9 / 15.4 / 15.3 |
+| qwen4-max | 12.33 | 590 | 12.5 / 15.3 / 9.2 |
+| grok-4.7 | 12.31 | 589 | 12.4 / 9.2 / 15.3 |
+| claude-sonnet-5-5 | 11.69 | 561 | 13.7 / 12.5 / 8.9 |
+| claude-opus-5-5 | 10.68 | 516 | 8.9 / 10.7 / 12.4 |
+| glm-5.4-or | 10.25 | 497 | 9.5 / 8.9 / 12.4 |
+| minimax-m3.1-flash | 10.10 | 490 | 8.9 / 8.9 / 12.4 |
+
+裸跑时，模型读取当前状态并选择一个固定帧数的动作。基础 Harness 会在首次遇险时把控制权交还模型，并在等待决策时允许原地防守。每局结束即清空动作记录。
+
+三个种子的起跑预热分别为 11、29、47 帧。所有模型的裸跑单局得分按一位小数均为 6.2。满分 100，未通关按最远有效推进比例乘以 70 计分，最高 69.9。通关得 80 分，另加状态分（最多 5 分）和速度分（最多 15 分）。评测汇总记载这 90 局均有操作日志及 30 fps 录像，录像均通过 ffprobe 检查。
+
+</details>
+
+### 冻结规则后的复测
+
+**同一局内模型 `deepseek-v4.1-flash-1017` 用基础 Harness 均分 13.19，0/3 通关。加载 Astra 学习 10 轮后的规则（v5）均分 98.50，3/3 通关。** 五轮版本中，Neon 均分 67.09，Astra 均分 40.04，均为 0/3。三组冻结规则都用 s1–s3 做同关复测，这三个起跑时机也用于基础 Harness 和裸跑。学习组额外获得 5 或 10 局训练，85.31 分的差额包含这部分预算。
+
+![DeepSeek 基础 Harness 基线 13.19。冻结后三局同关复测：五轮 Neon 67.09 分、0/3 通关，五轮 Astra 40.04 分、0/3 通关，十轮 Astra 98.50 分、3/3 通关。](docs/media/smb1-world-1-1/learning-layer-zh.svg)
+
+| 学习层模型 | 学习轮数 · 版本 | 同关三局得分（s1 / s2 / s3） | 同关通关 | 跨关均分（2 局） |
+| --- | ---: | --- | ---: | ---: |
+| DeepSeek 基础 Harness（无学习规则） | 0 | 8.86 / 15.36 / 15.34 | 0/3 | 待测 |
+| gemini-4-neon | 5 · v4 | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
+| gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
+| gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
+
+跨关留出测试使用预热 13、37 帧的两个起点，三个版本均未通关。DeepSeek 在相同起点上使用基础 Harness 的对照尚缺，因此规则在新关卡上的收益方向仍未知。
+
+### 代表录像与逐局成绩
+
+Astra 的十轮版在种子 s1 夺旗，以下是录像最后五秒。
+
+![马力欧，Astra 十轮版本在同关复测中夺旗的片段](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+
+| 对照 | 同一起跑种子 s1 的录像（单局得分） |
+| --- | --- |
+| 前两档由 Astra 操作，第三档由 DeepSeek 执行 Astra 规则 | [裸跑 6.17](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4) · [基础 Harness 15.34](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4) · [学习 10 轮 98.50](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4) |
+| 学习 5 轮后复测 | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
+| 基础 Harness 均分第一 | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
+
+Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子均停在 X=1825。继续学习到第 10 轮后，冻结版本才在三个起跑时机全部通关。第 5 轮的单局成功高估了当时规则的稳定性。[第 5 轮学习录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [第 5 轮冻结后的 s1 录像](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [10 轮版跨关测试](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+
+<details>
+<summary>逐轮训练得分与冻结复测</summary>
+
+![Astra 训练第 5 轮得 98.50，同关复测均分 40.04，第 10 轮版本复测均分 98.50。](docs/media/smb1-world-1-1/training-zh.svg)
+
+</details>
+
+逐局索引收录 120 条记录：45 局裸跑、45 局基础 Harness，以及学习层的 15 局学习和 15 局冻结后评测。CSV 含每局得分、最远 X 和原始 MP4 的 SHA-256，其中 8 局附录像。[下载逐局成绩 CSV](benchmarks/smb1-world-1-1/runs.csv)
+
+[复算脚本与字段来源](benchmarks/smb1-world-1-1/README.md) · [历史短任务题集 smb1-v2](benchmarks/smb1/README.md)
+
 ## 游戏参考
 
 动图展示成功片段。右栏列出可参考的控制层、成功与失败的完整录像及片段时长。
@@ -119,11 +196,11 @@ export DEEPSEEK_API_KEY='你的密钥'
       <strong>胡闹厨房 2</strong>
     </td>
     <td align="center" width="40%">
-      <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="双人协作完成 2-5 关">
+      <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="双人协作完成订单">
     </td>
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 2-5 关双人协作，483 分（16 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 双人协作，483 分（16 秒）。<br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4">失败</a> · 同关厨房起火，−65 分（16 秒）。
     </td>
   </tr>
@@ -190,8 +267,8 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 ## 路线图
 
-1. **让第三方复现一次任务。** 发布运行器与适配器版本、初始状态、模型输入、动作记录和成功判据。用记录的动作重放任务，检查能否得到相同的终局和评分。
-2. **在相同预算下比较三种配置。** 固定局内模型和任务，从同一初始状态分别运行裸跑、基础 Harness 和启用冻结规则的 Harness。把训练和重试都计入总预算，报告各组的任务完成率、动作成本和出现退步的任务。
+1. **让第三方复现马力欧整关评测。** 发布原 SMB1 运行器、基础 Harness、冻结规则与修订源码、起点存档标定和压缩的逐帧操作日志。第三方应能用同一种子和手柄输入回放一局，核对最远位置、通关状态与得分。
+2. **在相同总预算下复测。** 先补 DeepSeek 基础 Harness 在跨关测试中的两局对照。随后固定局内模型，三档按相同总局数（含训练与重试）配对，每个场景每档评测五局。更换起点存档，在三个测试场景中各设至少两个起点，记录无规则基线、延迟、首个有效按键和退步。再更换局内模型，复测同一版 Astra 规则。
 3. **验证学习方法能否逐轮改进。** 让上一轮的失败与反例参与下一轮规则的提炼和筛选。在每轮新留出的任务上，与固定提取方法做同预算对照，记录规则版本、收益和退步。[学习层设计](docs/learning.md)
 4. **在商业游戏中验证规则迁移。** 优先接入《杀戮尖塔 2》，实现可复位、可自动判分的任务，再测试哪些规则能迁移。随后为实时游戏加入可中止的持续动作，由适配器报告途中进展和实际停止位置。[游戏接入计划](docs/games.md)
 
@@ -205,6 +282,7 @@ export DEEPSEEK_API_KEY='你的密钥'
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
 .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python benchmarks/smb1-world-1-1/score.py
 .venv/bin/python -m unittest discover -s benchmarks/smb1 -v  # 历史短任务题集
 node --test tests/test_*.mjs
 .venv/bin/python benchmarks/replay.py
