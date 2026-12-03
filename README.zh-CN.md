@@ -118,32 +118,56 @@ py -3.12 -m venv .venv
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <strong>杀戮尖塔 2</strong><br>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
+      <strong>杀戮尖塔 2</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="420" alt="击败第 33 层首领">
     </td>
-    <td align="center" width="50%">
-      <strong>胡闹厨房 2</strong><br>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
+      <strong>胡闹厨房 2</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="420" alt="双人协作完成 2-5 关">
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <strong>潜水员戴夫</strong><br>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
+      <strong>潜水员戴夫</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="420" alt="水下捕获大鱼">
     </td>
-    <td align="center" width="50%">
-      <strong>GTA V</strong><br>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
+      <strong>GTA V</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="420" alt="完成「冰毒迷宫」任务">
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <strong>荒野大镖客 2</strong><br>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
+      <strong>荒野大镖客 2</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="420" alt="跃上行驶中的火车">
     </td>
-    <td align="center" width="50%">
-      <strong>赛博朋克 2077</strong><br>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
+      <strong>赛博朋克 2077</strong>
+    </td>
+    <td align="center">
       <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="420" alt="步行抵达丽姿酒吧">
     </td>
   </tr>
