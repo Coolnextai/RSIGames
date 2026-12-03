@@ -291,7 +291,6 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
       <p><strong>Dave the Diver</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="Dave the Diver cover art" width="100%">
       <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="Caught a large fish underwater" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">Catch a large fish underwater (12s)</a></p>
-      <p><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-shark-preview.gif" alt="Hunted a shark and collected its meat" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true">Hunt a shark and collect the meat (14s)</a></p>
       <p><strong>Proposed task</strong> · Return to the surface before oxygen runs out and record the safe-return rate.</p>
       <p>Third-party control reference · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a> (MIT)<br>This local co-op mod in development maps a second controller to swimming, dashing and firing a harpoon.</p>
     </td>

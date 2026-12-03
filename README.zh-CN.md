@@ -289,7 +289,6 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
       <p><strong>潜水员戴夫</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="DAVE THE DIVER 游戏封面" width="100%">
       <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="在水下捕获一条大鱼" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">水下捕获大鱼（12 秒）</a></p>
-      <p><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-shark-preview.gif" alt="猎获鲨鱼并取得鲨鱼肉" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-shark.mp4?raw=true">捕猎鲨鱼并取肉（14 秒）</a></p>
       <p><strong>拟训练任务</strong> · 在氧气耗尽前返回水面，记录成功返航率。</p>
       <p>第三方控制层参考 · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a>（MIT）<br>开发中的本地双人模组，将第二位潜水员的手柄输入映射为游泳、冲刺和发射鱼叉。</p>
     </td>
