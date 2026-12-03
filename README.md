@@ -32,12 +32,12 @@ A vision model can interpret frames and choose actions within Play. Training tha
 | What carries over to a new model? | The new model’s perceptions and decisions need evaluation. | Rules and tasks can be reused. Their benefit is measured again on the new model. |
 | What interface is needed? | The model takes frames and produces actions the game accepts. | The model service supports streaming Chat Completions and tool calls. Visual tasks also require image input. |
 
-The Mario experiment shows why the harness needs its own evaluation. With up to three attempts per task, gpt-6.2-astra passed 13 tasks with independent retries and 18 with a hand-designed visual harness. Under the same conditions, gpt-6.2-sol went from 16 to 12. Rules produced by the learning layer will be evaluated separately. [See all five comparisons](#harness-and-independent-retries)
+The Mario experiment shows why the harness needs its own evaluation. With up to three attempts per task, gpt-6.2-astra passed 13 tasks with independent retries and 18 with a hand-designed visual harness. Under the same conditions, gpt-6.2-sol went from 16 to 12. [See all five comparisons](#harness-and-independent-retries)
 
 ### What’s available now?
 
 - **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
-- **Mario benchmark.** Explore 20 public tasks, single-attempt results for 15 models and a same-budget comparison for the top five. All 531 attempts have recordings and can be rescored offline. [Benchmark and scoring](benchmarks/smb1/README.md)
+- **Mario benchmarks.** The real-time World 1-1 leaderboard measures how far 15 models get in one life and includes learning-layer blind tests for two models. The 20 short tasks test skills such as jumping, hazard avoidance and planning, with 531 attempts available for offline rescoring. [Full-level leaderboard](#mario-1-1-real-time-full-level-benchmark) · [Short tasks and scoring](benchmarks/smb1/README.md)
 - **Game references.** Six commercial games have inline previews, success and failure recordings, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
 
 ## Quick start
@@ -89,6 +89,46 @@ Create `adapters/<name>.py` and implement two functions. The sandbox shows the c
 | `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
 
 Formal evaluation also needs reproducible starts, verifiable success criteria and independent held-out tasks. [Define tasks for a new game](docs/adapters.md#为新游戏定义训练任务)
+
+## Mario 1-1 real-time full-level benchmark
+
+Each model starts at X=40 with one life to reach the flagpole at X=3161. The game runs continuously at 45 frames per second. Each model plays the same three starting seeds both unaided and with the basic single-episode harness, for 90 runs. Unaided, all 15 models averaged 6.17 points and a furthest position of X=315. Every model advanced farther with the basic harness. **gemini-4-hydrogen** led at **18.66 points and an average furthest X of 872**. No run in either setting cleared the level.
+
+![Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line](docs/media/smb1-world-1-1/basic-harness-en.svg)
+
+<details>
+<summary>All 15 ranks, distances and scores by seed</summary>
+
+| Rank | Model | Basic harness mean | Gain over unaided | Mean furthest X | Seed scores (s1 / s2 / s3) |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 1 | gemini-4-hydrogen | 18.66 | +12.49 | 872 | 19.3 / 18.5 / 18.3 |
+| 2 | gemini-4-neon | 16.95 | +10.78 | 796 | 19.3 / 15.8 / 15.8 |
+| 3 | gemini-4-carbon | 15.71 | +9.54 | 741 | 15.7 / 15.7 / 15.7 |
+| 4 | gpt-6.2-astra | 15.70 | +9.53 | 740 | 15.3 / 16.1 / 15.7 |
+| 5 | gpt-6.2-sol | 15.67 | +9.50 | 739 | 15.3 / 15.7 / 16.0 |
+| 6 | gpt-6.1-terra | 14.50 | +8.33 | 687 | 12.5 / 15.3 / 15.7 |
+| 7 | step-5 | 14.36 | +8.19 | 680 | 12.4 / 15.3 / 15.3 |
+| 8 | kimi-k3.1-pro | 13.97 | +7.80 | 663 | 15.7 / 12.4 / 13.7 |
+| 9 | deepseek-v4.1-flash-1017 | 13.19 | +7.02 | 628 | 8.9 / 15.4 / 15.3 |
+| 10 | qwen4-max | 12.33 | +6.16 | 590 | 12.5 / 15.3 / 9.2 |
+| 11 | grok-4.7 | 12.31 | +6.14 | 589 | 12.4 / 9.2 / 15.3 |
+| 12 | claude-sonnet-5-5 | 11.69 | +5.52 | 561 | 13.7 / 12.5 / 8.9 |
+| 13 | claude-opus-5-5 | 10.68 | +4.51 | 516 | 8.9 / 10.7 / 12.4 |
+| 14 | glm-5.4-or | 10.25 | +4.08 | 497 | 9.5 / 8.9 / 12.4 |
+| 15 | minimax-m3.1-flash | 10.10 | +3.93 | 490 | 8.9 / 8.9 / 12.4 |
+
+The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score rounds to 6.2. Scores are out of 100. An unfinished run earns 70 times its furthest valid progress fraction, capped at 69.9. A clear earns 80 points plus up to 5 for damage status and 15 for speed. The evaluation summary reports an operation log and a 30 fps recording for each of the 90 runs, with all recordings passing ffprobe checks.
+
+</details>
+
+### Learning-layer blind tests
+
+Two models have reported blind-test scores with the learning layer enabled. They ran different numbers of rounds. Gains below use each model’s unaided mean of 6.17 as the baseline.
+
+| Model | Rounds | Learning-layer mean | Clear rate | Gain over unaided |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 10 | 98.50 | 100% | +92.33 |
+| gemini-4-neon | 5 | 67.09 | 0% | +60.92 |
 
 ## Mario benchmark smb1-v2
 
@@ -150,7 +190,7 @@ Run `python3 benchmarks/smb1/score.py` to rescore 531 attempts offline from fram
 
 The top five single-attempt models took part in the same-budget comparison. With the harness, two passed more tasks than with independent retries, one tied and two passed fewer. Four of Astra’s five additional passes were planning tasks. Sol passed four fewer tasks.
 
-This experiment used a hand-designed visual harness separate from the Play runtime. Changes to the harness from cross-episode learning will be evaluated separately. [Roadmap](#roadmap)
+This experiment used a hand-designed visual harness separate from the Play runtime. For learning-layer blind tests on World 1-1, see the [full-level leaderboard](#mario-1-1-real-time-full-level-benchmark).
 
 ![Tasks passed by all five models on a single attempt, independent retries and the harness](docs/media/smb1-v2/top5-en.svg)
 
@@ -277,7 +317,7 @@ These six commercial games are showcases. Slay the Spire 2 is the first planned 
 
 - **Framework** · Compare the same model on fresh layouts before and after the learning layer revises the harness, tracking both gains and regressions.
 - **Learning** · Use evaluation results to revise how rules are proposed and selected, and test whether they transfer across games.
-- **Evaluation** · Publish the SMB1 runner and save-state calibration first, then add fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3. Full levels and a real-time track follow.
+- **Evaluation** · Publish the SMB1 runner and save-state calibration first, then add fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3.
 - **Games** · Start with Slay the Spire 2, then add sustained actions and progress receipts for real-time games.
 
 ## Contributing

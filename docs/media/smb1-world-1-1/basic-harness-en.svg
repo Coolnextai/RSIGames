@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" role="img" aria-labelledby="title desc">
+<title id="title">World 1-1 · Mean score with the basic harness</title><desc id="desc">Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line</desc>
+<rect width="840" height="540" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#22243a">
+<text x="16" y="32" font-size="20" font-weight="bold">World 1-1 · Mean score with the basic harness</text>
+<path d="M222.0 79v422" stroke="#dedfeb"/>
+<text x="222.0" y="522" text-anchor="middle" font-size="13">0</text>
+<path d="M359.5 79v422" stroke="#dedfeb"/>
+<text x="359.5" y="522" text-anchor="middle" font-size="13">5</text>
+<path d="M497.0 79v422" stroke="#dedfeb"/>
+<text x="497.0" y="522" text-anchor="middle" font-size="13">10</text>
+<path d="M634.5 79v422" stroke="#dedfeb"/>
+<text x="634.5" y="522" text-anchor="middle" font-size="13">15</text>
+<path d="M772.0 79v422" stroke="#dedfeb"/>
+<text x="772.0" y="522" text-anchor="middle" font-size="13">20</text>
+<text x="209" y="99" text-anchor="end" font-size="15">gemini-4-hydrogen</text>
+<rect x="222" y="87" width="513.15" height="14" fill="#3530a4"/>
+<text x="742.15" y="99" font-size="14">18.66</text>
+<text x="209" y="127" text-anchor="end" font-size="15">gemini-4-neon</text>
+<rect x="222" y="115" width="466.12" height="14" fill="#3530a4"/>
+<text x="695.12" y="127" font-size="14">16.95</text>
+<text x="209" y="155" text-anchor="end" font-size="15">gemini-4-carbon</text>
+<rect x="222" y="143" width="432.03" height="14" fill="#3530a4"/>
+<text x="661.03" y="155" font-size="14">15.71</text>
+<text x="209" y="183" text-anchor="end" font-size="15">gpt-6.2-astra</text>
+<rect x="222" y="171" width="431.75" height="14" fill="#3530a4"/>
+<text x="660.75" y="183" font-size="14">15.70</text>
+<text x="209" y="211" text-anchor="end" font-size="15">gpt-6.2-sol</text>
+<rect x="222" y="199" width="430.92" height="14" fill="#3530a4"/>
+<text x="659.92" y="211" font-size="14">15.67</text>
+<text x="209" y="239" text-anchor="end" font-size="15">gpt-6.1-terra</text>
+<rect x="222" y="227" width="398.75" height="14" fill="#3530a4"/>
+<text x="627.75" y="239" font-size="14">14.50</text>
+<text x="209" y="267" text-anchor="end" font-size="15">step-5</text>
+<rect x="222" y="255" width="394.90" height="14" fill="#3530a4"/>
+<text x="623.90" y="267" font-size="14">14.36</text>
+<text x="209" y="295" text-anchor="end" font-size="15">kimi-k3.1-pro</text>
+<rect x="222" y="283" width="384.17" height="14" fill="#3530a4"/>
+<text x="613.17" y="295" font-size="14">13.97</text>
+<text x="209" y="323" text-anchor="end" font-size="15">deepseek-v4.1-flash-1017</text>
+<rect x="222" y="311" width="362.72" height="14" fill="#3530a4"/>
+<text x="591.72" y="323" font-size="14">13.19</text>
+<text x="209" y="351" text-anchor="end" font-size="15">qwen4-max</text>
+<rect x="222" y="339" width="339.08" height="14" fill="#3530a4"/>
+<text x="568.08" y="351" font-size="14">12.33</text>
+<text x="209" y="379" text-anchor="end" font-size="15">grok-4.7</text>
+<rect x="222" y="367" width="338.53" height="14" fill="#3530a4"/>
+<text x="567.53" y="379" font-size="14">12.31</text>
+<text x="209" y="407" text-anchor="end" font-size="15">claude-sonnet-5-5</text>
+<rect x="222" y="395" width="321.47" height="14" fill="#3530a4"/>
+<text x="550.47" y="407" font-size="14">11.69</text>
+<text x="209" y="435" text-anchor="end" font-size="15">claude-opus-5-5</text>
+<rect x="222" y="423" width="293.70" height="14" fill="#3530a4"/>
+<text x="522.70" y="435" font-size="14">10.68</text>
+<text x="209" y="463" text-anchor="end" font-size="15">glm-5.4-or</text>
+<rect x="222" y="451" width="281.88" height="14" fill="#3530a4"/>
+<text x="510.88" y="463" font-size="14">10.25</text>
+<text x="209" y="491" text-anchor="end" font-size="15">minimax-m3.1-flash</text>
+<rect x="222" y="479" width="277.75" height="14" fill="#3530a4"/>
+<text x="506.75" y="491" font-size="14">10.10</text>
+<path d="M391.675 77v424" stroke="white" stroke-width="3"/>
+<path d="M391.675 77v424" stroke="#945d08" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="391.675" y="69" text-anchor="middle" font-size="14" fill="#734907">Unaided mean 6.17</text>
+</g></svg>
