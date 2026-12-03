@@ -10,12 +10,35 @@
 
 ![A character in blue and gold surrounded by game scenes](docs/media/rsigames-play-hero.png)
 
-The learning layer draws lessons from each win and loss, tests them in unfamiliar situations and uses the results to revise the gameplay harness. When an old strategy stops working, it explores new ways to play.
+RSIGames-Play lets an agent carry a lesson from one game into the next. The learning layer looks for actions that failed under specific conditions, checks successful runs for counterexamples and tests the rule on unfamiliar layouts. Once reviewed, the rule can guide the model through its gameplay harness. In MiniGrid LavaGap, for example, the model sees a warning that moving forward previously caused an immediate loss only when the tile ahead is lava. [Inspect the rule and its source episodes](examples/minigrid/experience/lavagap-v1.json)
+
+**One framework can serve different games.** Each game supplies an adapter. Its `observe` function exposes the visible state and available actions. Its `act` function executes an action and reports what happened. Games share the runtime, episode logging and replay checks. The adapter developer defines the starting conditions and success criteria for each new task.
 
 ![RSIGames-Play architecture](docs/media/rsi-framework-blue.svg)
 
-- **Within an episode**, the model selects an available action. The runtime checks the session and state revision before dispatch and reads the game’s receipt.
-- **Across episodes**, the learning agent extracts rules from replays, revises them against counterexamples and tests them on unseen layouts. Reviewed rules can guide future decisions when their conditions match.
+- **The gameplay layer** checks the session and state revision before acting, then reads the outcome from the game and records it.
+- **The learning layer** stores rules with their conditions and supporting evidence. Adapters that support experience hints can enable a particular version. Paired runs can switch those hints off to measure their effect on the same model.
+- **The next step** is to use evaluation results to change how the learning layer proposes and selects rules, then test the change on fresh held-out tasks. This is the project’s recursive self-improvement (RSI) goal. [Learning design (中文)](docs/learning.md)
+
+### How does Play work with a vision model?
+
+A vision model can interpret frames and choose actions within Play. Training that policy and revising its gameplay harness change different parts of the system.
+
+| Question | Training a visual policy | Cross-episode learning in Play |
+| --- | --- | --- |
+| What changes? | Training examples update the model weights. | Recorded outcomes inform conditional rules in the harness. |
+| How is a change checked? | Compare model versions on the same tasks. | Inspect a rule and its source episodes, then test the same model with the rule on and off. |
+| How is an action verified? | Feedback depends on the game interface. | The adapter checks state before acting and reads the result from the game. |
+| What carries over to a new model? | The new model’s perceptions and decisions need evaluation. | Rules and tasks can be reused. Their benefit is measured again on the new model. |
+| What interface is needed? | The model takes frames and produces actions the game accepts. | The model service supports streaming Chat Completions and tool calls. Visual tasks also require image input. |
+
+The Mario experiment shows why the harness needs its own evaluation. With up to three attempts per task, gpt-6.2-astra passed 13 tasks with independent retries and 18 with a hand-designed visual harness. Under the same conditions, gpt-6.2-sol went from 16 to 12. Rules produced by the learning layer will be evaluated separately. [See all five comparisons](#harness-and-independent-retries)
+
+### What’s available now?
+
+- **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
+- **Mario benchmark.** Explore 20 public tasks, single-attempt results for 15 models and a same-budget comparison for the top five. All 531 attempts have recordings and can be rescored offline. [Benchmark and scoring](benchmarks/smb1/README.md)
+- **Game references.** Six commercial games have inline previews, success and failure recordings, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
 
 ## Quick start
 
@@ -127,7 +150,7 @@ Run `python3 benchmarks/smb1/score.py` to rescore 531 attempts offline from fram
 
 The top five single-attempt models took part in the same-budget comparison. With the harness, two passed more tasks than with independent retries, one tied and two passed fewer. Four of Astra’s five additional passes were planning tasks. Sol passed four fewer tasks.
 
-The harness is the visual control loop used in this experiment. The current Play runtime does not include this loop. The framework’s cross-episode learning will be evaluated separately. [Roadmap](#roadmap)
+This experiment used a hand-designed visual harness separate from the Play runtime. Changes to the harness from cross-episode learning will be evaluated separately. [Roadmap](#roadmap)
 
 ![Tasks passed by all five models on a single attempt, independent retries and the harness](docs/media/smb1-v2/top5-en.svg)
 
@@ -252,7 +275,8 @@ These six commercial games are showcases. Slay the Spire 2 is the first planned 
 
 ## Roadmap
 
-- **Framework** · Measure the effect of reviewed experience on fresh layouts, including regressions.
+- **Framework** · Compare the same model on fresh layouts before and after the learning layer revises the harness, tracking both gains and regressions.
+- **Learning** · Use evaluation results to revise how rules are proposed and selected, and test whether they transfer across games.
 - **Evaluation** · Publish the SMB1 runner and save-state calibration first, then add fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3. Full levels and a real-time track follow.
 - **Games** · Start with Slay the Spire 2, then add sustained actions and progress receipts for real-time games.
 
