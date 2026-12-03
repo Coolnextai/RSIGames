@@ -119,3 +119,9 @@
 适配器可以在观察中返回 `blocked_capabilities` 列表。每项提供稳定的 `id`、当前 `reason` 和解除条件 `resumes_when`。可选的 `wake_on` 保存对策略有影响的现场值。模型在没有进行中动作时可用 `game_observe(assessment, wait_for)` 登记其中一项。观察线程持续采样，能力恢复、相关事实或目标改变即重新判断。明确的时间条件可与等待条件一起登记，较早满足的一项唤醒模型。
 
 承诺是让模型明确其等待依据，并让新情况打断等待。依据是适配器能区分能力不可用与可用。未进入唤醒条件的事实仍能被持续观测，模型会在下一次有效事件时读取。出现持续等待或遗漏相关变化时应重审适配器的唤醒条件。
+
+## 接入经验提示
+
+适配器可以在 `EXPERIENCE_FILES` 中按 `(game, version)` 注册已审核的 JSON 文件路径，并实现 `features(observation) -> dict`，只提取玩家可见的特征，例如 `{"front_tile": "~"}`。启用某一版时，`observe` 随现场返回内部字段 `_experience: (game, version)`。运行时读取该快照，将匹配项放入 `facts.prior_experience`，并移除内部字段。关闭提示时省略选择器。冻结文件的内容变更应使用新的版本号。
+
+快照包含 `game`、`version` 和 `rules`。每条规则用 `when` 指定必须同时成立的特征，可附 `action`、`observed_outcome` 和来源回执。提示供模型参考，动作仍由适配器执行和核验。原 LavaGap 快照的顶层 `front_tile` 条件也受支持。[运行时匹配逻辑](../runtime/experience.py) · [适配器示例](../adapters/doorworld.py)

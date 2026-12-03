@@ -12,6 +12,28 @@ sys.path.insert(0, str(PROJECT / "runtime"))
 from environment import adapter_for, exchange, write_json
 
 
+class ExperienceProtocolTest(unittest.TestCase):
+    def test_multi_feature_match_is_scoped_to_selected_game_and_version(self):
+        from experience import with_experience
+
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "rules.json"
+            rule = {"when": {"zone": "ice", "sliding": True}, "action": "brake"}
+            path.write_text(json.dumps({"game": "race", "version": "v1", "rules": [rule]}))
+            view = {"ready": True, "_experience": ("race", "v1"),
+                    "facts": {"zone": "ice"}, "actions": [{"id": "brake"}]}
+            observe = with_experience(lambda root: view, {("race", "v1"): path},
+                                      lambda state: state["facts"])
+            self.assertNotIn("prior_experience", observe(None)["facts"])
+            view["facts"]["sliding"] = True
+            matched = observe(None)
+            self.assertEqual(matched["facts"]["prior_experience"]["matches"], [rule])
+            self.assertNotIn("_experience", matched)
+            self.assertEqual(matched["actions"], view["actions"])
+            view["_experience"] = ("other-game", "v1")
+            self.assertNotIn("prior_experience", observe(None)["facts"])
+
+
 @unittest.skipUnless(find_spec("minigrid"), "MiniGrid example dependencies are optional")
 class LearningTest(unittest.TestCase):
     def test_frozen_knowledge_matches_native_training_receipts(self):

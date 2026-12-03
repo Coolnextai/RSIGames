@@ -10,7 +10,7 @@
 
 ![A character in blue and gold surrounded by game scenes](docs/media/rsigames-play-hero.png)
 
-RSIGames-Play lets an agent carry a lesson from one game into the next. The learning layer looks for actions that failed under specific conditions, checks successful runs for counterexamples and tests the rule on unfamiliar layouts. Once reviewed, the rule can guide the model through its gameplay harness. In MiniGrid LavaGap, for example, the model sees a warning that moving forward previously caused an immediate loss only when the tile ahead is lava. [Inspect the rule and its source episodes](examples/minigrid/experience/lavagap-v1.json)
+RSIGames-Play uses episode receipts to derive rules for the gameplay harness. The report from a separate Mario experiment describes how Astra revised a rule to remove a pause on an early platform. With DeepSeek making in-game decisions, the earlier checkpoint stopped at X=1825 on three starting timings. The later frozen checkpoint reached the flag on all three. [Rule versions, retests and replays](#retesting-frozen-rules)
 
 **One framework can serve different games.** Each game supplies an adapter. Its `observe` function exposes the visible state and available actions. Its `act` function executes an action and reports what happened. Games share the runtime, episode logging and replay checks. The adapter developer defines the starting conditions and success criteria for each new task.
 
@@ -35,7 +35,7 @@ A vision model can interpret frames and choose actions within Play. Training tha
 ### What’s available now?
 
 - **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
-- **Mario World 1-1 benchmark.** Compare how far 15 models advance and how they score with and without the basic harness. Two models also have learning-layer blind-test results. [Full-level leaderboard](#mario-1-1-real-time-full-level-benchmark)
+- **Mario World 1-1 benchmark.** Compare how far 15 models advance and how they score with and without the basic harness. Retests pair frozen rules from Astra and Neon with DeepSeek as the in-game model. [Full-level leaderboard](#mario-1-1-real-time-full-level-benchmark)
 - **Game references.** Six commercial games have inline previews, success and failure recordings, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
 
 ## Quick start
@@ -90,30 +90,34 @@ Formal evaluation also needs reproducible starts, verifiable success criteria an
 
 ## Mario 1-1 real-time full-level benchmark
 
-Each model starts at X=40 with one life to reach the flagpole at X=3161. The game runs continuously at 45 frames per second. Each model plays the same three starting seeds both unaided and with the basic single-episode harness, for 90 runs. Unaided, all 15 models averaged 6.17 points and a furthest position of X=315. Every model advanced farther with the basic harness. **gemini-4-hydrogen** led at **18.66 points and an average furthest X of 872**. No run in either setting cleared the level.
+These results come from a separate Mario experiment using `gameagent / learning-layer-v2`. Its SMB1 runner reads game state through `gym-super-mario-bros` and `nes-py`. The basic harness manages actions during play, and the learning layer revises rules between episodes. This repository publishes the run index, a score checker and selected videos. The original runner, harness, rule-revision code and frame-level logs await publication. The experiment reports paired replays and frozen retests. Counterexample narrowing and maintainer review in the framework diagram are unverified for these runs.
+
+Each model starts at X=40 with one life to reach the flag at X=3161. The game runs at 45 frames per second. Both conditions use the same three starting timings. All 45 unaided runs ended at the first Goomba at X=315, worth 6.17 points. The records lack decision latency and the physics frame of the first effective input, so they cannot isolate response speed as the cause. With the basic harness, the 15 means ranged from 10.10 to 18.66, with no clears.
+
+Open circles show individual runs and diamonds show three-run means. Three models averaged 15.71, 15.70 and 15.67. With only three runs each, small differences in the sorted means do not establish a reliable ranking.
 
 ![Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line](docs/media/smb1-world-1-1/basic-harness-en.svg)
 
 <details>
-<summary>All 15 ranks, distances and scores by seed</summary>
+<summary>Mean scores, distances and individual runs for all 15 models</summary>
 
-| Rank | Model | Basic harness mean | Gain over unaided | Mean furthest X | Seed scores (s1 / s2 / s3) |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 1 | gemini-4-hydrogen | 18.66 | +12.49 | 872 | 19.3 / 18.5 / 18.3 |
-| 2 | gemini-4-neon | 16.95 | +10.78 | 796 | 19.3 / 15.8 / 15.8 |
-| 3 | gemini-4-carbon | 15.71 | +9.54 | 741 | 15.7 / 15.7 / 15.7 |
-| 4 | gpt-6.2-astra | 15.70 | +9.53 | 740 | 15.3 / 16.1 / 15.7 |
-| 5 | gpt-6.2-sol | 15.67 | +9.50 | 739 | 15.3 / 15.7 / 16.0 |
-| 6 | gpt-6.1-terra | 14.50 | +8.33 | 687 | 12.5 / 15.3 / 15.7 |
-| 7 | step-5 | 14.36 | +8.19 | 680 | 12.4 / 15.3 / 15.3 |
-| 8 | kimi-k3.1-pro | 13.97 | +7.80 | 663 | 15.7 / 12.4 / 13.7 |
-| 9 | deepseek-v4.1-flash-1017 | 13.19 | +7.02 | 628 | 8.9 / 15.4 / 15.3 |
-| 10 | qwen4-max | 12.33 | +6.16 | 590 | 12.5 / 15.3 / 9.2 |
-| 11 | grok-4.7 | 12.31 | +6.14 | 589 | 12.4 / 9.2 / 15.3 |
-| 12 | claude-sonnet-5-5 | 11.69 | +5.52 | 561 | 13.7 / 12.5 / 8.9 |
-| 13 | claude-opus-5-5 | 10.68 | +4.51 | 516 | 8.9 / 10.7 / 12.4 |
-| 14 | glm-5.4-or | 10.25 | +4.08 | 497 | 9.5 / 8.9 / 12.4 |
-| 15 | minimax-m3.1-flash | 10.10 | +3.93 | 490 | 8.9 / 8.9 / 12.4 |
+| Model | Basic harness mean | Mean furthest X | Seed scores (s1 / s2 / s3) |
+| --- | ---: | ---: | --- |
+| gemini-4-hydrogen | 18.66 | 872 | 19.3 / 18.5 / 18.3 |
+| gemini-4-neon | 16.95 | 796 | 19.3 / 15.8 / 15.8 |
+| gemini-4-carbon | 15.71 | 741 | 15.7 / 15.7 / 15.7 |
+| gpt-6.2-astra | 15.70 | 740 | 15.3 / 16.1 / 15.7 |
+| gpt-6.2-sol | 15.67 | 739 | 15.3 / 15.7 / 16.0 |
+| gpt-6.1-terra | 14.50 | 687 | 12.5 / 15.3 / 15.7 |
+| step-5 | 14.36 | 680 | 12.4 / 15.3 / 15.3 |
+| kimi-k3.1-pro | 13.97 | 663 | 15.7 / 12.4 / 13.7 |
+| deepseek-v4.1-flash-1017 | 13.19 | 628 | 8.9 / 15.4 / 15.3 |
+| qwen4-max | 12.33 | 590 | 12.5 / 15.3 / 9.2 |
+| grok-4.7 | 12.31 | 589 | 12.4 / 9.2 / 15.3 |
+| claude-sonnet-5-5 | 11.69 | 561 | 13.7 / 12.5 / 8.9 |
+| claude-opus-5-5 | 10.68 | 516 | 8.9 / 10.7 / 12.4 |
+| glm-5.4-or | 10.25 | 497 | 9.5 / 8.9 / 12.4 |
+| minimax-m3.1-flash | 10.10 | 490 | 8.9 / 8.9 / 12.4 |
 
 In unaided play the model reads the current state and chooses one fixed-duration action. The basic harness hands control back at the first hazard and permits defensive moves in place while waiting for a decision. Its action history resets after each episode.
 
@@ -121,35 +125,45 @@ The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score r
 
 </details>
 
-### Learning-layer blind tests
+### Retesting frozen rules
 
-Astra and Neon revised rules between episodes. Both used `deepseek-v4.1-flash-1017` for in-game decisions. At each checkpoint the rules were frozen and tested on the same three held-out World 1-1 seeds. **After five training rounds, Neon averaged 67.09 and Astra 40.04. Neither cleared any of the three runs.** A separate ten-round Astra checkpoint cleared all three and averaged 98.50.
+**With the same in-game model, `deepseek-v4.1-flash-1017`, the basic harness averaged 13.19 with 0/3 clears. With Astra’s rules after ten training episodes (v5), DeepSeek averaged 98.50 with 3/3 clears.** After five training episodes Neon’s rules averaged 67.09 and Astra’s 40.04, both with 0/3 clears. All checkpoints used the same three World 1-1 starting timings as the basic and unaided conditions. The 85.31-point difference includes the learning condition’s additional training budget.
 
-![Three blind runs per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/smb1-world-1-1/learning-layer-en.svg)
+![DeepSeek basic-harness baseline 13.19. Three same-world retests per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/smb1-world-1-1/learning-layer-en.svg)
 
 | Learning model | Training rounds · version | World 1-1 scores (s1 / s2 / s3) | 1-1 clears | World 1-2 zero-shot mean (2 runs) |
 | --- | ---: | --- | ---: | ---: |
+| DeepSeek basic harness (no learned rules) | 0 | 8.86 / 15.36 / 15.34 | 0/3 | Pending |
 | gemini-4-neon | 5 · v4 | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
 | gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
 | gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
 
-World 1-2 tested the same frozen rules on two additional seeds. None of the three checkpoints cleared that world.
+The cross-world holdout on 1-2 used warm-ups of 13 and 37 frames. All three checkpoints failed to clear. A basic-harness DeepSeek run on each of those starts is still needed to determine the direction of any transfer effect.
 
 ### Replays and per-run scores
 
 The final five seconds of the ten-round Astra checkpoint on seed s1 show the flagpole clear.
 
-![Final segment of Astra’s World 1-1 blind-test clear after ten training rounds](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+![Final segment of Astra’s World 1-1 retest clear after ten training rounds](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
 
 | Comparison | Replays on the same World 1-1 seed, s1 (individual scores) |
 | --- | --- |
-| Astra across tiers | [Unaided 6.17](docs/media/smb1-world-1-1/replays/astra-bare-1-1-s1.mp4) · [Basic harness 15.34](docs/media/smb1-world-1-1/replays/astra-basic-1-1-s1.mp4) · [10 training rounds 98.50](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-1-s1.mp4) |
-| Blind test after 5 training rounds | [Neon 67.24](docs/media/smb1-world-1-1/replays/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) |
-| Highest basic-harness mean | [Hydrogen 19.27](docs/media/smb1-world-1-1/replays/hydrogen-basic-1-1-s1.mp4) |
+| Astra plays in the first two clips. DeepSeek plays with Astra’s rules in the third. | [Unaided 6.17](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-bare-1-1-s1.mp4) · [Basic harness 15.34](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-basic-1-1-s1.mp4) · [10 training rounds 98.50](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-1-s1.mp4) |
+| Retest after 5 training rounds | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
+| Highest basic-harness mean | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
 
-Astra first reached the flag in training round five (98.50 points). The frozen checkpoint then stopped at X=1825 on all three held-out seeds. The training and blind replays show how the same rules behaved with different starting timings. [Training round five](docs/media/smb1-world-1-1/replays/astra-learning-5-training-1-1.mp4) · [Five-round blind test on s1](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) · [Ten-round checkpoint on World 1-2](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-2-s1.mp4)
+Astra first reached the flag in training round five (98.50 points). The frozen checkpoint then stopped at X=1825 on all three retest timings. Only the ten-round checkpoint cleared all three. The fifth training episode alone overstated the earlier rules’ reliability. [Training round five](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [Five-round retest on s1](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [Ten-round checkpoint on World 1-2](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+
+<details>
+<summary>Training scores and frozen-checkpoint retests</summary>
+
+![Astra scored 98.50 in training round five, averaged 40.04 on retest, and averaged 98.50 at the ten-round checkpoint.](docs/media/smb1-world-1-1/training-en.svg)
+
+</details>
 
 The index covers 120 runs, including 45 unaided runs, 45 basic-harness runs, 15 training episodes and 15 evaluations with frozen rules. It lists each score, furthest X and original MP4 SHA-256, with recordings for eight selected runs. [Per-run CSV](benchmarks/smb1-world-1-1/runs.csv)
+
+[Score audit and field provenance](benchmarks/smb1-world-1-1/README.md) · [Historical smb1-v2 short tasks](benchmarks/smb1/README.md)
 
 ## Game references
 
@@ -159,7 +173,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   <thead><tr>
     <th scope="col">Game</th>
     <th scope="col">Clip</th>
-    <th scope="col">Control reference and recorded outcomes</th>
+    <th scope="col">Control interfaces and recorded outcomes</th>
   </tr></thead>
   <tbody>
   <tr>
@@ -253,8 +267,8 @@ These six commercial games are showcases. Slay the Spire 2 is the first planned 
 
 ## Roadmap
 
-1. **Make World 1-1 independently reproducible.** Publish the SMB1 runner, version details, starting save-state calibration and verification instructions. A third party should be able to replay a seed and its controller inputs and recover the furthest position, clear status and score.
-2. **Retest the learning layer at equal budgets.** Start with Astra and Neon, the two models with blind-test results. Freeze model and rule versions, then run the unaided, basic-harness and learning-layer conditions on the same seeds in fresh held-out scenes. Under the v3 plan, run each condition five times per scene and publish individual outcomes, uncertainty intervals by scene and any regressions.
+1. **Make World 1-1 independently reproducible.** Publish the original SMB1 runner and basic harness, frozen rules and revision code, starting save-state calibration and compressed frame-level logs. A third party should be able to replay a seed and its controller inputs and recover the furthest position, clear status and score.
+2. **Retest at equal total budgets.** First run the missing DeepSeek basic-harness pair on 1-2. Then hold the in-game model fixed and match total episodes across conditions, including training and retries, with five evaluation runs per condition and scene. Vary save states, use at least two starts each on 1-2, 2-1 and 4-1, and report no-rule baselines, latency, first effective input and regressions. Repeat with another in-game model using the same Astra rules.
 3. **Test whether the learning method improves across rounds.** Use failures and counterexamples from one round to revise how the next round proposes and filters rules. Compare each revision with a fixed extraction method on fresh held-out tasks at the same budget. Track rule versions, gains and regressions. [Learning design (中文)](docs/learning.md)
 4. **Test rule transfer in a commercial game.** Start with Slay the Spire 2. Implement tasks with repeatable resets and automatic scoring, then test which rules transfer. For real-time games, add interruptible actions whose adapters report progress and the actual stopping position. [Game adapter plans (中文)](docs/games.md)
 
@@ -268,7 +282,8 @@ Contribute an adapter, calibrate a benchmark scene or propose a game. [Contribut
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m unittest discover -s benchmarks/smb1 -v
+.venv/bin/python benchmarks/smb1-world-1-1/score.py
+.venv/bin/python -m unittest discover -s benchmarks/smb1 -v  # historical short tasks
 node --test tests/test_*.mjs
 .venv/bin/python benchmarks/replay.py
 ```

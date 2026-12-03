@@ -3,7 +3,6 @@ Assume deterministic reset and native transitions for a fixed seed and version.
 Replaying short histories on each read costs time but keeps this one-user test isolated.
 If a receipt disagrees with a native replay its integrity takes precedence over progress.
 """
-from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -15,6 +14,7 @@ from minigrid.core.constants import IDX_TO_COLOR, IDX_TO_OBJECT, OBJECT_TO_IDX
 from minigrid.envs.dynamicobstacles import DynamicObstaclesEnv
 from minigrid.wrappers import FullyObsWrapper
 from environment import write_json
+from experience import load_snapshot, matching_rules
 from navigation import route_options
 
 GAME = "MiniGrid-DoorKey-5x5-v0"
@@ -343,16 +343,22 @@ def latest_receipt(steps):
                 native_actions=[step["action"] for step in native])
 
 
-@lru_cache(maxsize=1)
+EXPERIENCE_FILES = {
+    ("MiniGrid-LavaGapS7-v0", "lavagap-v1"):
+        Path(__file__).resolve().parents[1] / "examples/minigrid/experience/lavagap-v1.json"
+}
+
+
+def features(observation):
+    return {"front_tile": observation["facts"]["front_tile"]}
+
+
 def load_lavagap_experience():
-    path = Path(__file__).resolve().parents[1] / "examples/minigrid/experience/lavagap-v1.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    return load_snapshot(EXPERIENCE_FILES["MiniGrid-LavaGapS7-v0", "lavagap-v1"])
 
 
 def match_experience(knowledge, game, front_tile):
-    if knowledge["game"] != game:
-        return []
-    return [rule for rule in knowledge["rules"] if rule["front_tile"] == front_tile]
+    return matching_rules(knowledge, game, {"front_tile": front_tile})
 
 
 def observe(root):
@@ -368,11 +374,6 @@ def observe(root):
         facts = {**view(obs,env,include_objects=True),"map_legend":LEGEND,"step":len(steps)}
         if isinstance(env.unwrapped, DynamicObstaclesEnv):
             facts["obstacles_move_each_action"] = True
-        if reason is None and run.get("experience") == "lavagap-v1":
-            knowledge = load_lavagap_experience()
-            matches = match_experience(knowledge, run["game"], facts["front_tile"])
-            if matches:
-                facts["prior_experience"] = {"version": knowledge["version"], "matches": matches}
         actions = choices(env, facts, obs["image"], obs["mission"])
         routes = {}
         if run["routes"]:
@@ -386,6 +387,7 @@ def observe(root):
             actions.insert(0, pickup[1])
         return {"ready":reason is None,"reason":reason,"session":run["name"],"revision":revision,
                 **routes,
+                "_experience": (run["game"], run["experience"]) if isinstance(run.get("experience"), str) else None,
                 "observed_at":time.time(),"valid_for":90,"goal":obs["mission"],
                 "facts":facts,
                 "actions":actions,

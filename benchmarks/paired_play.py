@@ -13,7 +13,7 @@ import gymnasium as gym
 from minigrid.wrappers import FullyObsWrapper
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from benchmarks.learning import GAME, PROJECT, TRAIN_SEED, VERSION
+from learning.lavagap import GAME, PROJECT, TRAIN_SEED, VERSION
 from environment import adapter_for, write_json
 
 

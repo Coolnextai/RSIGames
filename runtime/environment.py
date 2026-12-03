@@ -35,6 +35,9 @@ def adapter_for(name):
     adapter = importlib.util.module_from_spec(spec)
     # A same-size edit inside one second can match Python's timestamp-based bytecode cache.
     exec(compile(path.read_bytes(), str(path), "exec"), adapter.__dict__)
+    if hasattr(adapter, "EXPERIENCE_FILES"):
+        from experience import with_experience
+        adapter.observe = with_experience(adapter.observe, adapter.EXPERIENCE_FILES, adapter.features)
     return adapter
 
 
