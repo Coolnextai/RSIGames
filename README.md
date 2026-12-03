@@ -115,20 +115,41 @@ Each model starts at X=40 with one life to reach the flagpole at X=3161. The gam
 | 14 | glm-5.4-or | 10.25 | +4.08 | 497 | 9.5 / 8.9 / 12.4 |
 | 15 | minimax-m3.1-flash | 10.10 | +3.93 | 490 | 8.9 / 8.9 / 12.4 |
 
+In unaided play the model reads the current state and chooses one fixed-duration action. The basic harness hands control back at the first hazard and permits defensive moves in place while waiting for a decision. Its action history resets after each episode.
+
 The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score rounds to 6.2. Scores are out of 100. An unfinished run earns 70 times its furthest valid progress fraction, capped at 69.9. A clear earns 80 points plus up to 5 for damage status and 15 for speed. The evaluation summary reports an operation log and a 30 fps recording for each of the 90 runs, with all recordings passing ffprobe checks.
 
 </details>
 
 ### Learning-layer blind tests
 
-With the learning layer enabled, gpt-6.2-astra cleared all 10 blind-test runs and averaged 98.50 points. gemini-4-neon averaged 67.09 points across five runs, with zero clears. The unaided and basic-harness means each cover three runs per model. Gains in the table use the unaided mean of 6.17 as the baseline.
+Astra and Neon revised rules between episodes. Both used `deepseek-v4.1-flash-1017` for in-game decisions. At each checkpoint the rules were frozen and tested on the same three held-out World 1-1 seeds. **After five training rounds, Neon averaged 67.09 and Astra 40.04. Neither cleared any of the three runs.** A separate ten-round Astra checkpoint cleared all three and averaged 98.50.
 
-![Unaided, basic harness and learning-layer means were 6.17, 15.70 and 98.50 for Astra, and 6.17, 16.95 and 67.09 for Neon. Blind-test clears were 10/10 and 0/5 respectively.](docs/media/smb1-world-1-1/learning-layer-en.svg)
+![Three blind runs per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/smb1-world-1-1/learning-layer-en.svg)
 
-| Model | Rounds | Learning-layer mean | Clear rate | Gain over unaided |
-| --- | ---: | ---: | ---: | ---: |
-| gpt-6.2-astra | 10 | 98.50 | 100% | +92.33 |
-| gemini-4-neon | 5 | 67.09 | 0% | +60.92 |
+| Learning model | Training rounds · version | World 1-1 scores (s1 / s2 / s3) | 1-1 clears | World 1-2 zero-shot mean (2 runs) |
+| --- | ---: | --- | ---: | ---: |
+| gemini-4-neon | 5 · v4 | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
+| gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
+| gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
+
+World 1-2 tested the same frozen rules on two additional seeds. None of the three checkpoints cleared that world.
+
+### Replays and per-run scores
+
+The final five seconds of the ten-round Astra checkpoint on seed s1 show the flagpole clear.
+
+![Final segment of Astra’s World 1-1 blind-test clear after ten training rounds](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+
+| Comparison | Replays on the same World 1-1 seed, s1 (individual scores) |
+| --- | --- |
+| Astra across tiers | [Unaided 6.17](docs/media/smb1-world-1-1/replays/astra-bare-1-1-s1.mp4) · [Basic harness 15.34](docs/media/smb1-world-1-1/replays/astra-basic-1-1-s1.mp4) · [10 training rounds 98.50](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-1-s1.mp4) |
+| Blind test after 5 training rounds | [Neon 67.24](docs/media/smb1-world-1-1/replays/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) |
+| Highest basic-harness mean | [Hydrogen 19.27](docs/media/smb1-world-1-1/replays/hydrogen-basic-1-1-s1.mp4) |
+
+Astra first reached the flag in training round five (98.50 points). The frozen checkpoint then stopped at X=1825 on all three held-out seeds. The training and blind replays show how the same rules behaved with different starting timings. [Training round five](docs/media/smb1-world-1-1/replays/astra-learning-5-training-1-1.mp4) · [Five-round blind test on s1](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) · [Ten-round checkpoint on World 1-2](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-2-s1.mp4)
+
+The index covers 120 runs, including 45 unaided runs, 45 basic-harness runs, 15 training episodes and 15 evaluations with frozen rules. It lists each score, furthest X and original MP4 SHA-256, with recordings for eight selected runs. [Per-run CSV](benchmarks/smb1-world-1-1/runs.csv)
 
 ## Game references
 

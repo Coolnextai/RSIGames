@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="626.4pt" height="273.6pt" viewBox="0 0 626.4 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="chart-title chart-desc">
- <title id="chart-title">马力欧 1-1 · 学习层盲测</title>
- <desc id="chart-desc">gpt-6.2-astra 98.50, 10/10, gemini-4-neon 67.09, 0/5</desc>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="655.2pt" height="226.8pt" viewBox="0 0 655.2 226.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>马力欧 1-1 · 冻结规则后的盲测</title>
+ <desc>gemini-4-neon (5), 67.09, 0/3; gpt-6.2-astra (5), 40.04, 0/3; gpt-6.2-astra (10), 98.50, 3/3</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -22,170 +22,139 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 273.6
-L 626.4 273.6
-L 626.4 0
+   <path d="M 0 226.8
+L 655.2 226.8
+L 655.2 0
 L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="line2d_1">
-    <path d="M 150.48 64.08
-L 150.48 246.24
-" clip-path="url(#pd3c55e86bb)" style="fill: none; stroke: #e5e6ed; stroke-width: 0.7; stroke-linecap: square"/>
+    <path d="M 241.2 66.96
+L 241.2 186.48
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke: #e6e7ee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
-    <path d="M 224.28 64.08
-L 224.28 246.24
-" clip-path="url(#pd3c55e86bb)" style="fill: none; stroke: #e5e6ed; stroke-width: 0.7; stroke-linecap: square"/>
+    <path d="M 311.4 66.96
+L 311.4 186.48
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke: #e6e7ee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
-    <path d="M 298.08 64.08
-L 298.08 246.24
-" clip-path="url(#pd3c55e86bb)" style="fill: none; stroke: #e5e6ed; stroke-width: 0.7; stroke-linecap: square"/>
+    <path d="M 381.6 66.96
+L 381.6 186.48
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke: #e6e7ee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
-    <path d="M 371.88 64.08
-L 371.88 246.24
-" clip-path="url(#pd3c55e86bb)" style="fill: none; stroke: #e5e6ed; stroke-width: 0.7; stroke-linecap: square"/>
+    <path d="M 451.8 66.96
+L 451.8 186.48
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke: #e6e7ee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
-    <path d="M 445.68 64.08
-L 445.68 246.24
-" clip-path="url(#pd3c55e86bb)" style="fill: none; stroke: #e5e6ed; stroke-width: 0.7; stroke-linecap: square"/>
+    <path d="M 522 66.96
+L 522 186.48
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke: #e6e7ee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_2">
-    <path d="M 150.48 89.28
-L 168.69384 89.28
-L 168.69384 97.92
-L 150.48 97.92
+    <path d="M 241.2 77.4
+L 429.59808 77.4
+L 429.59808 89.64
+L 241.2 89.64
 z
-" clip-path="url(#pd3c55e86bb)" style="fill: #adb1bf"/>
+" clip-path="url(#pfa1f5a49a0)" style="fill: #7370b0"/>
    </g>
    <g id="patch_3">
-    <path d="M 150.48 110.88
-L 196.8264 110.88
-L 196.8264 119.52
-L 150.48 119.52
+    <path d="M 241.2 121.32
+L 353.63232 121.32
+L 353.63232 133.56
+L 241.2 133.56
 z
-" clip-path="url(#pd3c55e86bb)" style="fill: #7774b9"/>
+" clip-path="url(#pfa1f5a49a0)" style="fill: #7370b0"/>
    </g>
    <g id="patch_4">
-    <path d="M 150.48 132.48
-L 441.252 132.48
-L 441.252 141.12
-L 150.48 141.12
+    <path d="M 241.2 165.24
+L 517.788 165.24
+L 517.788 177.48
+L 241.2 177.48
 z
-" clip-path="url(#pd3c55e86bb)" style="fill: #3530a4"/>
+" clip-path="url(#pfa1f5a49a0)" style="fill: #3530a4"/>
    </g>
-   <g id="patch_5">
-    <path d="M 150.48 181.44
-L 168.69384 181.44
-L 168.69384 190.08
-L 150.48 190.08
-z
-" clip-path="url(#pd3c55e86bb)" style="fill: #adb1bf"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 150.48 203.04
-L 200.5164 203.04
-L 200.5164 211.68
-L 150.48 211.68
-z
-" clip-path="url(#pd3c55e86bb)" style="fill: #7774b9"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 150.48 224.64
-L 348.52968 224.64
-L 348.52968 233.28
-L 150.48 233.28
-z
-" clip-path="url(#pd3c55e86bb)" style="fill: #3530a4"/>
+   <g id="line2d_6">
+    <path d="M 10.8 149.04
+L 633.6 149.04
+" clip-path="url(#pfa1f5a49a0)" style="fill: none; stroke-dasharray: 3.145,1.36; stroke-dashoffset: 0; stroke: #dedfe7; stroke-width: 0.85"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="12.96" y="26.358682" transform="rotate(-0 12.96 26.358682)">马力欧 1-1 · 学习层盲测</text>
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="12.96" y="25.638682" transform="rotate(-0 12.96 25.638682)">马力欧 1-1 · 冻结规则后的盲测</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="150.48" y="54.587686" transform="rotate(-0 150.48 54.587686)">平均得分（满分 100）</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="53.818701" transform="rotate(-0 11.52 53.818701)">学习层模型</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="497.52" y="54.566201" transform="rotate(-0 497.52 54.566201)">盲测通关局数</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="129.6" y="53.890029" transform="rotate(-0 129.6 53.890029)">学习轮数</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 9px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #51566a" x="150.48" y="260.809102" transform="rotate(-0 150.48 260.809102)">0</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="241.2" y="53.867686" transform="rotate(-0 241.2 53.867686)">盲测均分（满分 100）</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 9px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #51566a" x="224.28" y="260.809102" transform="rotate(-0 224.28 260.809102)">25</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="577.44" y="53.812686" transform="rotate(-0 577.44 53.812686)">通关局数</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #51566a" x="298.08" y="260.809102" transform="rotate(-0 298.08 260.809102)">50</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #202337" x="241.2" y="203.467891" transform="rotate(-0 241.2 203.467891)">0</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 9px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #51566a" x="371.88" y="260.809102" transform="rotate(-0 371.88 260.809102)">75</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #202337" x="311.4" y="203.467891" transform="rotate(-0 311.4 203.467891)">25</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 9px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #51566a" x="445.68" y="260.809102" transform="rotate(-0 445.68 260.809102)">100</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #202337" x="381.6" y="203.467891" transform="rotate(-0 381.6 203.467891)">50</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="12.96" y="76.545352" transform="rotate(-0 12.96 76.545352)">gpt-6.2-astra</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #202337" x="451.8" y="203.467891" transform="rotate(-0 451.8 203.467891)">75</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="96.772754" transform="rotate(-0 18.72 96.772754)">裸跑</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #202337" x="522" y="203.467891" transform="rotate(-0 522 203.467891)">100</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="173.73384" y="96.187891" transform="rotate(-0 173.73384 96.187891)">6.17</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="86.625352" transform="rotate(-0 11.52 86.625352)">gemini-4-neon</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="118.293066" transform="rotate(-0 18.72 118.293066)">基础 Harness</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="86.36668" transform="rotate(-0 133.92 86.36668)">5 · v4</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="201.8664" y="117.787891" transform="rotate(-0 201.8664 117.787891)">15.70</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="434.63808" y="86.36668" transform="rotate(-0 434.63808 86.36668)">67.09</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="139.90791" transform="rotate(-0 18.72 139.90791)">加入学习层</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="578.88" y="86.884258" transform="rotate(-0 578.88 86.884258)">0/3</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="446.292" y="139.387891" transform="rotate(-0 446.292 139.387891)">98.50</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="130.545352" transform="rotate(-0 11.52 130.545352)">gpt-6.2-astra</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="497.52" y="114.818203" transform="rotate(-0 497.52 114.818203)">10/10</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="130.28668" transform="rotate(-0 133.92 130.28668)">5 · v4</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="497.52" y="133.417754" transform="rotate(-0 497.52 133.417754)">100% 通关</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="358.67232" y="130.28668" transform="rotate(-0 358.67232 130.28668)">40.04</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="12.96" y="168.705352" transform="rotate(-0 12.96 168.705352)">gemini-4-neon</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="578.88" y="130.804258" transform="rotate(-0 578.88 130.804258)">0/3</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="188.932754" transform="rotate(-0 18.72 188.932754)">裸跑</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="11.52" y="174.465352" transform="rotate(-0 11.52 174.465352)">gpt-6.2-astra</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="173.73384" y="188.347891" transform="rotate(-0 173.73384 188.347891)">6.17</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="133.92" y="174.20668" transform="rotate(-0 133.92 174.20668)">10 · v5</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="210.453066" transform="rotate(-0 18.72 210.453066)">基础 Harness</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="522.828" y="174.20668" transform="rotate(-0 522.828 174.20668)">98.50</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="205.5564" y="209.947891" transform="rotate(-0 205.5564 209.947891)">16.95</text>
-   </g>
-   <g id="text_23">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="18.72" y="232.06791" transform="rotate(-0 18.72 232.06791)">加入学习层</text>
-   </g>
-   <g id="text_24">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="353.56968" y="231.547891" transform="rotate(-0 353.56968 231.547891)">67.09</text>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="497.52" y="206.978203" transform="rotate(-0 497.52 206.978203)">0/5</text>
-   </g>
-   <g id="text_26">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #51566a" x="497.52" y="225.577754" transform="rotate(-0 497.52 225.577754)">0% 通关</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="578.88" y="174.724258" transform="rotate(-0 578.88 174.724258)">3/3</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pd3c55e86bb">
-   <rect x="0" y="0" width="626.4" height="273.6"/>
+  <clipPath id="pfa1f5a49a0">
+   <rect x="0" y="0" width="655.2" height="226.8"/>
   </clipPath>
  </defs>
 </svg>

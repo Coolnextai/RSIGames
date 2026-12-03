@@ -115,20 +115,41 @@ export DEEPSEEK_API_KEY='你的密钥'
 | 14 | glm-5.4-or | 10.25 | +4.08 | 497 | 9.5 / 8.9 / 12.4 |
 | 15 | minimax-m3.1-flash | 10.10 | +3.93 | 490 | 8.9 / 8.9 / 12.4 |
 
+裸跑时，模型读取当前状态并选择一个固定帧数的动作。基础 Harness 会在首次遇险时把控制权交还模型，并在等待决策时允许原地防守。每局结束即清空动作记录。
+
 三个种子的起跑预热分别为 11、29、47 帧。所有模型的裸跑单局得分按一位小数均为 6.2。满分 100，未通关按最远有效推进比例乘以 70 计分，最高 69.9。通关得 80 分，另加状态分（最多 5 分）和速度分（最多 15 分）。评测汇总记载这 90 局均有操作日志及 30 fps 录像，录像均通过 ffprobe 检查。
 
 </details>
 
 ### 学习层盲测
 
-加入学习层后，gpt-6.2-astra 在 10 轮盲测中全部通关，均分 98.50。gemini-4-neon 的均分达到 67.09，5 轮均未通关。图中裸跑和基础 Harness 的均分各来自每个模型的 3 局测试。表中增分以裸跑均分 6.17 为基准。
+Astra 和 Neon 负责在局间修订规则，两组都用 `deepseek-v4.1-flash-1017` 做局内决策。每个学习截点先冻结规则，再跑相同的三个 1-1 留出种子。**同样学习 5 轮，Neon 均分 67.09，Astra 均分 40.04，两组均为 0/3 通关。** Astra 另有 10 轮版本，在三个种子上均通关，均分 98.50。
 
-![裸跑、基础 Harness 和加入学习层的均分依次为：Astra 6.17、15.70、98.50；Neon 6.17、16.95、67.09。盲测通关分别为 10/10 和 0/5。](docs/media/smb1-world-1-1/learning-layer-zh.svg)
+![冻结后三局盲测：五轮 Neon 67.09 分、0/3 通关，五轮 Astra 40.04 分、0/3 通关，十轮 Astra 98.50 分、3/3 通关。](docs/media/smb1-world-1-1/learning-layer-zh.svg)
 
-| 模型 | 轮数 | 学习层均分 | 通关率 | 比裸跑多得 |
-| --- | ---: | ---: | ---: | ---: |
-| gpt-6.2-astra | 10 | 98.50 | 100% | +92.33 |
-| gemini-4-neon | 5 | 67.09 | 0% | +60.92 |
+| 学习层模型 | 学习轮数 · 版本 | 1-1 三局得分（s1 / s2 / s3） | 1-1 通关 | 1-2 跨关均分（2 局） |
+| --- | ---: | --- | ---: | ---: |
+| gemini-4-neon | 5 · v4 | 67.24 / 67.02 / 67.02 | 0/3 | 19.91 |
+| gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
+| gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
+
+1-2 使用另外两个种子，直接测试冻结规则。三个版本均未通关。
+
+### 代表录像与逐局成绩
+
+Astra 的十轮版在种子 s1 夺旗，以下是录像最后五秒。
+
+![马力欧 1-1，Astra 十轮版本在盲测中夺旗的片段](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+
+| 对照 | 同一 1-1 种子 s1 的录像（单局得分） |
+| --- | --- |
+| Astra 三档 | [裸跑 6.17](docs/media/smb1-world-1-1/replays/astra-bare-1-1-s1.mp4) · [基础 Harness 15.34](docs/media/smb1-world-1-1/replays/astra-basic-1-1-s1.mp4) · [学习 10 轮 98.50](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-1-s1.mp4) |
+| 学习 5 轮后盲测 | [Neon 67.24](docs/media/smb1-world-1-1/replays/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) |
+| 基础 Harness 均分第一 | [Hydrogen 19.27](docs/media/smb1-world-1-1/replays/hydrogen-basic-1-1-s1.mp4) |
+
+Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子均停在 X=1825。对照这两段录像，可以看到同一版规则在学习种子和留出种子上的差异。[第 5 轮学习录像](docs/media/smb1-world-1-1/replays/astra-learning-5-training-1-1.mp4) · [第 5 轮冻结后的 s1 录像](docs/media/smb1-world-1-1/replays/astra-learning-5-blind-1-1-s1.mp4) · [10 轮版跨关测试 1-2](docs/media/smb1-world-1-1/replays/astra-learning-10-blind-1-2-s1.mp4)
+
+逐局索引收录 120 条记录：45 局裸跑、45 局基础 Harness，以及学习层的 15 局学习和 15 局冻结后评测。CSV 含每局得分、最远 X 和原始 MP4 的 SHA-256，其中 8 局附录像。[下载逐局成绩 CSV](benchmarks/smb1-world-1-1/runs.csv)
 
 ## 游戏参考
 
