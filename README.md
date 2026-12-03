@@ -118,20 +118,19 @@ Fifteen models each played 20 public tasks once. The highest single-attempt resu
 
 The GIFs show successful runs. The last column links to a candidate control interface and reports what happened in the success and failure recordings. Times are clip lengths.
 
-<table>
+<table width="100%">
   <thead><tr>
     <th scope="col">Game</th>
-    <th scope="col">Gameplay</th>
+    <th scope="col">Clip</th>
     <th scope="col">Control reference and recorded outcomes</th>
   </tr></thead>
   <tbody>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
-      <strong>Slay the Spire 2</strong><br>
-      <sub>Planning</sub>
+      <strong>Slay the Spire 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="100%" alt="Defeating the floor 33 boss">
     </td>
     <td width="36%">
@@ -141,12 +140,11 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
-      <strong>Overcooked! 2</strong><br>
-      <sub>State, adaptation, cooperation</sub>
+      <strong>Overcooked! 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="Two chefs completing level 2-5">
     </td>
     <td width="36%">
@@ -156,12 +154,11 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
-      <strong>Dave the Diver</strong><br>
-      <sub>Resource management</sub>
+      <strong>Dave the Diver</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="100%" alt="Catching a large fish underwater">
     </td>
     <td width="36%">
@@ -171,27 +168,25 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
-      <strong>GTA V</strong><br>
-      <sub>Real-time control</sub>
+      <strong>GTA V</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="100%" alt="Completing Crystal Maze">
     </td>
     <td width="36%">
-      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">ScriptHookV<wbr>DotNet</a><br>
+      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
       Success · Crystal Maze mission passed (43 s).<br>
       Failure · Character died on the same mission (39 s).
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
-      <strong>Red Dead Redemption 2</strong><br>
-      <sub>Navigation</sub>
+      <strong>Red Dead Redemption 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="100%" alt="Jumping onto a moving train">
     </td>
     <td width="36%">
@@ -201,12 +196,11 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
-      <strong>Cyberpunk 2077</strong><br>
-      <sub>Navigation</sub>
+      <strong>Cyberpunk 2077</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="100%" alt="Walking to Lizzie’s Bar">
     </td>
     <td width="36%">

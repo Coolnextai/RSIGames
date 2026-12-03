@@ -118,7 +118,7 @@ py -3.12 -m venv .venv
 
 动图展示成功片段。右栏列出接入时可参考的控制层，以及原始录屏中的成功与失败结果。括号内为片段时长。
 
-<table>
+<table width="100%">
   <thead><tr>
     <th scope="col">游戏</th>
     <th scope="col">实机片段</th>
@@ -126,12 +126,11 @@ py -3.12 -m venv .venv
   </tr></thead>
   <tbody>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
-      <strong>杀戮尖塔 2</strong><br>
-      <sub>多步规划</sub>
+      <strong>杀戮尖塔 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="100%" alt="击败第 33 层首领">
     </td>
     <td width="36%">
@@ -141,12 +140,11 @@ py -3.12 -m venv .venv
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
-      <strong>胡闹厨房 2</strong><br>
-      <sub>状态理解、变化适应、协作分工</sub>
+      <strong>胡闹厨房 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="双人协作完成 2-5 关">
     </td>
     <td width="36%">
@@ -156,12 +154,11 @@ py -3.12 -m venv .venv
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
-      <strong>潜水员戴夫</strong><br>
-      <sub>资源管理</sub>
+      <strong>潜水员戴夫</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="100%" alt="水下捕获大鱼">
     </td>
     <td width="36%">
@@ -171,27 +168,25 @@ py -3.12 -m venv .venv
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
-      <strong>GTA V</strong><br>
-      <sub>实时操控</sub>
+      <strong>GTA V</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="100%" alt="完成「冰毒迷宫」任务">
     </td>
     <td width="36%">
-      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">ScriptHookV<wbr>DotNet</a><br>
+      <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
       成功 · 「冰毒迷宫」任务通过（43 秒）。<br>
       失败 · 同任务中角色阵亡（39 秒）。
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
-      <strong>荒野大镖客 2</strong><br>
-      <sub>空间导航</sub>
+      <strong>荒野大镖客 2</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="100%" alt="跃上行驶中的火车">
     </td>
     <td width="36%">
@@ -201,12 +196,11 @@ py -3.12 -m venv .venv
     </td>
   </tr>
   <tr>
-    <td align="center" width="19%">
+    <td align="center" width="24%">
       <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
-      <strong>赛博朋克 2077</strong><br>
-      <sub>空间导航</sub>
+      <strong>赛博朋克 2077</strong>
     </td>
-    <td align="center" width="45%">
+    <td align="center" width="40%">
       <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="100%" alt="步行抵达丽姿酒吧">
     </td>
     <td width="36%">
