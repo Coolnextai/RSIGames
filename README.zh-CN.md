@@ -123,10 +123,19 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 同样允许三次尝试时，Astra 用 Harness 多通过 5 题，其中 4 题来自多步规划。Sol 则在独立重试时多通过 4 题。下面两组录像均取各自任务的第 2 次尝试。
 
-| 同题录像（MP4） | 裸跑重试 · 第 2 次 | Harness · 第 2 次 |
-| --- | --- | --- |
-| gpt-6.2-astra · P03 | [失败](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) | [通过](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true) |
-| gpt-6.2-sol · P02 | [通过](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) | [耗尽帧预算](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true) |
+两侧从同一时刻开始播放，先结束的一侧停在最后一帧。
+
+**gpt-6.2-astra · P03**
+
+![P03 第 2 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
+
+完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
+
+**gpt-6.2-sol · P02**
+
+![P02 第 2 次尝试，左侧裸跑通过，右侧 Harness 耗尽帧预算](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
+
+完整 MP4　[左 · 裸跑（通过）](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [右 · Harness（耗尽帧预算）](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
 
 [项目通用评测协议与对照设计](docs/evaluation.md)
 

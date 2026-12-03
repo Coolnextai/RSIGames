@@ -125,10 +125,19 @@ The top five single-attempt models ran the same 20 tasks under three conditions.
 
 With the same attempt limit, Astra solved five more tasks with the harness, including all four planning tasks. Sol solved four more tasks with independent retries. Each pair below shows the second attempt on the same task.
 
-| Paired replays (MP4) | Bare retry · attempt 2 | Harness · attempt 2 |
-| --- | --- | --- |
-| gpt-6.2-astra · P03 | [Failed](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) | [Passed](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true) |
-| gpt-6.2-sol · P02 | [Passed](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) | [Frame budget exhausted](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true) |
+Both sides start together. The shorter replay holds its final frame.
+
+**gpt-6.2-astra · P03**
+
+![P03, attempt 2. Bare retry on the left (failed), harness on the right (passed).](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
+
+Full MP4 · [Left · Bare retry (failed)](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
+
+**gpt-6.2-sol · P02**
+
+![P02, attempt 2. Bare retry on the left (passed), harness on the right (frame budget exhausted).](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
+
+Full MP4 · [Left · Bare retry (passed)](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [Right · Harness (frame budget exhausted)](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
 
 [General scoring and comparison protocol (中文)](docs/evaluation.md)
 
