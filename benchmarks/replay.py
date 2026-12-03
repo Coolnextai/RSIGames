@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import json
+from math import fsum, isclose
 from pathlib import Path
 import sys
 
@@ -57,6 +58,12 @@ def check_episode(episode, steps, grid_adapter):
             raise ValueError(f"{name}: unfinished recording")
         if outcome != episode["outcome"]:
             raise ValueError(f"{name}: {outcome} != {episode['outcome']}")
+        if "reward" in episode:
+            expected_reward = episode["reward"]
+            total_reward = fsum(record["reward"] for record in steps)
+            if type(expected_reward) not in (int, float) or not isclose(
+                    total_reward, expected_reward, rel_tol=0, abs_tol=1e-12):
+                raise ValueError(f"{name}: total reward {total_reward!r} != {expected_reward!r}")
     finally:
         env.close()
 
