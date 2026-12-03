@@ -2,9 +2,9 @@
 
 # RSIGames-Play
 
-**面向递归自我改进（RSI）的开源打游戏智能体框架。**
+**会自我改进的开源打游戏智能体框架**
 
-智能体从每局的成败中提炼经验，在陌生局面复测，在旧策略失效时尝试新打法。
+学习层从每局成败中提炼经验，在陌生局面检验，再据此改写打游戏的 Harness；旧策略失效时，它会主动探索新打法。
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
