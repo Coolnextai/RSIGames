@@ -54,13 +54,17 @@ def play(adapter, directory, seed, arm, args):
     with (directory / "worker.log").open("w") as log:
         proc = subprocess.Popen([sys.executable, str(PROJECT / "run.py"), "--adapter", "doorworld"],
                                 env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        failure = None
         try:
             deadline = time.monotonic() + args.seconds
             while not outcome(json.loads(episode_path.read_text())):
-                if proc.poll() is not None:
-                    raise RuntimeError(f"Worker exited before game end; see {log.name}")
+                returncode = proc.poll()
+                if returncode is not None:
+                    failure = dict(outcome="worker_exit", returncode=returncode)
+                    break
                 if time.monotonic() >= deadline:
-                    raise RuntimeError(f"Time limit before game end; see {log.name}")
+                    failure = dict(outcome="timeout")
+                    break
                 time.sleep(.2)
         finally:
             # Stop the worker and its model/observation processes even on Ctrl+C.
@@ -75,17 +79,26 @@ def play(adapter, directory, seed, arm, args):
                 proc.wait()
     episode, game, _ = adapter.restore(state)
     game.close()
-    return dict(seed=seed, arm=arm, outcome=outcome(episode), steps=len(episode["steps"]))
+    result = dict(seed=seed, arm=arm, outcome=outcome(episode), steps=len(episode["steps"]))
+    # The worker may have persisted its terminal receipt just before exiting.
+    if failure and (failure["outcome"] == "timeout" or result["outcome"] is None):
+        result.update(failure, log="worker.log")
+    return result
 
 
 def summarize(results):
     totals = {}
     for arm in ("baseline", "with_hint"):
         runs = [item for item in results if item["arm"] == arm]
-        wins = sum(r["outcome"] == "win" for r in runs)
-        totals[arm] = dict(episodes=len(runs), wins=wins, win_rate=wins / len(runs),
-                           deaths=sum(r["outcome"] == "death" for r in runs),
-                           mean_native_steps=sum(r["steps"] for r in runs) / len(runs))
+        completed = [r for r in runs if r["outcome"] not in ("timeout", "worker_exit")]
+        wins = sum(r["outcome"] == "win" for r in completed)
+        totals[arm] = dict(episodes=len(runs), completed=len(completed), wins=wins,
+                           win_rate=wins / len(completed) if completed else None,
+                           deaths=sum(r["outcome"] == "death" for r in completed),
+                           timeouts=sum(r["outcome"] == "timeout" for r in runs),
+                           worker_exits=sum(r["outcome"] == "worker_exit" for r in runs),
+                           mean_native_steps=(sum(r["steps"] for r in completed) / len(completed)
+                                              if completed else None))
     return totals
 
 
