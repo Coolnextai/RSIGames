@@ -96,7 +96,7 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 图中空心点是单局成绩，菱形是三局均分。三个模型的均分分别为 15.71、15.70 和 15.67。每个模型仅有三局，表格按均分排序，细小分差不足以判断能力高低。
 
-![15 个模型的基础 Harness 均分，虚线表示裸跑均分 6.17](docs/media/smb1-world-1-1/basic-harness-zh.svg)
+![15 个模型的基础 Harness 均分，虚线表示裸跑均分 6.17](docs/media/mario/basic-harness-zh.svg)
 
 <details>
 <summary>15 个模型的均分、推进距离与三局得分</summary>
@@ -129,7 +129,7 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 **同一局内模型 `deepseek-v4.1-flash-1017` 用基础 Harness 均分 13.19，0/3 通关。加载 Astra 学习 10 轮后的规则（v5）均分 98.50，3/3 通关。** 五轮版本中，Neon 均分 67.09，Astra 均分 40.04，均为 0/3。三组冻结规则都用 s1–s3 做同关复测，这三个起跑时机也用于基础 Harness 和裸跑。学习组额外获得 5 或 10 局训练，85.31 分的差额包含这部分预算。
 
-![DeepSeek 基础 Harness 基线 13.19。冻结后三局同关复测：五轮 Neon 67.09 分、0/3 通关，五轮 Astra 40.04 分、0/3 通关，十轮 Astra 98.50 分、3/3 通关。](docs/media/smb1-world-1-1/learning-layer-zh.svg)
+![DeepSeek 基础 Harness 基线 13.19。冻结后三局同关复测：五轮 Neon 67.09 分、0/3 通关，五轮 Astra 40.04 分、0/3 通关，十轮 Astra 98.50 分、3/3 通关。](docs/media/mario/learning-layer-zh.svg)
 
 | 学习层模型 | 学习轮数 · 版本 | 同关三局得分（s1 / s2 / s3） | 同关通关 | 跨关均分（2 局） |
 | --- | ---: | --- | ---: | ---: |

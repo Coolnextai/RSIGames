@@ -96,7 +96,7 @@ Each model starts at X=40 with one life to reach the flag at X=3161. The game ru
 
 Open circles show individual runs and diamonds show three-run means. Three models averaged 15.71, 15.70 and 15.67. With only three runs each, small differences in the sorted means do not establish a reliable ranking.
 
-![Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line](docs/media/smb1-world-1-1/basic-harness-en.svg)
+![Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line](docs/media/mario/basic-harness-en.svg)
 
 <details>
 <summary>Mean scores, distances and individual runs for all 15 models</summary>
@@ -129,7 +129,7 @@ The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score r
 
 **With the same in-game model, `deepseek-v4.1-flash-1017`, the basic harness averaged 13.19 with 0/3 clears. With Astra’s rules after ten training episodes (v5), DeepSeek averaged 98.50 with 3/3 clears.** After five training episodes Neon’s rules averaged 67.09 and Astra’s 40.04, both with 0/3 clears. All checkpoints used the same three starting timings as the basic and unaided conditions. The 85.31-point difference includes the learning condition’s additional training budget.
 
-![DeepSeek basic-harness baseline 13.19. Three same-world retests per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/smb1-world-1-1/learning-layer-en.svg)
+![DeepSeek basic-harness baseline 13.19. Three same-world retests per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/mario/learning-layer-en.svg)
 
 | Learning model | Training rounds · version | Same-world scores (s1 / s2 / s3) | Same-world clears | Cross-world zero-shot mean (2 runs) |
 | --- | ---: | --- | ---: | ---: |
