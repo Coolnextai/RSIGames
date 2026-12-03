@@ -1,6 +1,6 @@
 <div align="center">
 
-# RSIGames-Play — An open-source framework for self-improving game agents
+# RSIGames-Play — An open-source framework for game agents that learn across episodes
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
@@ -10,7 +10,9 @@
 
 ![A character in blue and gold surrounded by game scenes](docs/media/rsigames-play-hero.png)
 
-RSIGames-Play uses episode receipts to derive rules for the gameplay harness. The report from a separate Mario experiment describes how Astra revised a rule to remove a pause on an early platform. With DeepSeek making in-game decisions, the earlier checkpoint stopped at X=1825 on three starting timings. The later frozen checkpoint reached the flag on all three. [Rule versions, retests and replays](#retesting-frozen-rules)
+RSIGames-Play lets an agent carry a lesson from one episode into the next. Its learning layer uses game receipts to identify when an action fails and turns those observations into rules with conditions and supporting evidence. Once frozen and tested, a rule can guide the same model through its gameplay harness without updating the model’s weights.
+
+> **Mario results.** With DeepSeek playing, the basic harness averaged **13.19 points and cleared 0/3 runs**. With frozen rules from Astra, DeepSeek averaged **98.50 and cleared 3/3** on the same starting timings. The latter configuration had ten additional training episodes. Its benefit in another world is still unknown. [Retest scores and replays](#retesting-frozen-rules)
 
 **One framework can serve different games.** Each game supplies an adapter. Its `observe` function exposes the visible state and available actions. Its `act` function executes an action and reports what happened. Games share the runtime, episode logging and replay checks. The adapter developer defines the starting conditions and success criteria for each new task.
 
@@ -20,18 +22,6 @@ RSIGames-Play uses episode receipts to derive rules for the gameplay harness. Th
 - **The learning layer** stores rules with their conditions and supporting evidence. Adapters that support experience hints can enable a particular version. Paired runs can switch those hints off to measure their effect on the same model.
 - **The next step** is to use evaluation results to change how the learning layer proposes and selects rules, then test the change on fresh held-out tasks. This is the project’s recursive self-improvement (RSI) goal. [Learning design (中文)](docs/learning.md)
 
-### How does Play work with a vision model?
-
-A vision model can interpret frames and choose actions within Play. Training that policy and revising its gameplay harness change different parts of the system.
-
-| Question | Training a visual policy | Cross-episode learning in Play |
-| --- | --- | --- |
-| What changes? | Training examples update the model weights. | Recorded outcomes inform conditional rules in the harness. |
-| How is a change checked? | Compare model versions on the same tasks. | Inspect a rule and its source episodes, then test the same model with the rule on and off. |
-| How is an action verified? | Feedback depends on the game interface. | The adapter checks state before acting and reads the result from the game. |
-| What carries over to a new model? | The new model’s perceptions and decisions need evaluation. | Rules and tasks can be reused. Their benefit is measured again on the new model. |
-| What interface is needed? | The model takes frames and produces actions the game accepts. | The model service supports streaming Chat Completions and tool calls. Visual tasks also require image input. |
-
 ### What’s available now?
 
 - **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
@@ -40,7 +30,7 @@ A vision model can interpret frames and choose actions within Play. Training tha
 
 ## Quick start
 
-With Git and Python 3.12, verify the archived games offline.
+Use Git and Python 3.12 to verify the archived games offline. CI uses Python 3.12. The offline replay has also passed on macOS with Python 3.13.
 
 ```sh
 git clone https://github.com/Coolnextai/RSIGames-Play.git
@@ -67,7 +57,7 @@ py -3.12 -m venv .venv
 
 ### Play a live episode
 
-On macOS or Linux, you need Node.js 24+ and a DeepSeek API key. The default model is `deepseek-flash`.
+On macOS or Linux, you need Node.js 24+ and a DeepSeek API key. The default model is `deepseek-flash`. The live runner uses POSIX file locking. On Windows, use a Linux environment under WSL for the commands below. The native PowerShell commands above cover offline replay.
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
@@ -77,24 +67,22 @@ export DEEPSEEK_API_KEY='your-api-key'
 
 Run `.venv/bin/python monitor.py` in another terminal to inspect observations, actions and receipts. For another streaming Chat Completions provider with tool calls, set `GAMEAGENT_API_KEY`, `GAMEAGENT_MODEL_URL` and `GAMEAGENT_MODEL`.
 
-## Build an adapter
-
-Create `adapters/<name>.py` and implement two functions. The sandbox shows the complete path from a starting position of 0 to a goal of 3. [Sandbox source](adapters/sandbox.py) · [Adapter protocol (中文)](docs/adapters.md)
-
-| Function | Responsibility |
-| --- | --- |
-| `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
-| `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
-
-Formal evaluation also needs reproducible starts, verifiable success criteria and independent held-out tasks. [Define tasks for a new game](docs/adapters.md#为新游戏定义训练任务)
-
 ## Mario real-time full-level benchmark
 
-These results come from a separate Mario experiment using `gameagent / learning-layer-v2`. Its SMB1 runner reads game state through `gym-super-mario-bros` and `nes-py`. The basic harness manages actions during play, and the learning layer revises rules between episodes. This repository publishes the run index, a score checker and selected videos. The original runner, harness, rule-revision code and frame-level logs await publication. The experiment reports paired replays and frozen retests. Counterexample narrowing and maintainer review in the framework diagram are unverified for these runs.
+These results come from a separate Mario experiment using `gameagent / learning-layer-v2`. Its SMB1 runner uses `gym-super-mario-bros` and `nes-py` at 45 frames per second. Each run starts at X=40 with one life to reach the flag at X=3161. Unaided and basic-harness runs use the same three starting timings.
 
-Each model starts at X=40 with one life to reach the flag at X=3161. The game runs at 45 frames per second. Both conditions use the same three starting timings. All 45 unaided runs ended at the first Goomba at X=315, worth 6.17 points. The records lack decision latency and the physics frame of the first effective input, so they cannot isolate response speed as the cause. With the basic harness, the 15 means ranged from 10.10 to 18.66, with no clears.
+All 45 unaided runs ended at the first Goomba at X=315 for 6.17 points. With the basic harness, the 15 model means ranged from 10.10 to 18.66, with no clears. Open circles show individual runs and diamonds show three-run means. In descending order, gemini-4-carbon, gpt-6.2-astra and gpt-6.2-sol placed third through fifth at 15.71, 15.70 and 15.67, a spread of just 0.04 points.
 
-Open circles show individual runs and diamonds show three-run means. Three models averaged 15.71, 15.70 and 15.67. With only three runs each, small differences in the sorted means do not establish a reliable ranking.
+<details>
+<summary>Limitations and missing controls</summary>
+
+- The repository provides the run index, score checker and selected recordings. The original runner, basic harness, rule-revision code and frame-level logs await publication. The experiment reports paired replays and frozen retests. The available records do not verify the counterexample checks and maintainer review shown in the framework diagram.
+- Decision latency and the physics frame of the first effective input are missing. The unaided failures therefore cannot be attributed to response speed.
+- Each model played only three runs per condition. Small differences in the means do not establish a reliable ranking.
+- The learning groups had five or ten extra training episodes. Isolating the contribution of learned rules requires a basic-harness control with the same ten practice episodes and rule extraction disabled.
+- The cross-world comparison still needs two DeepSeek basic-harness runs, one at each warm-up of 13 and 37 frames.
+
+</details>
 
 ![Mean basic-harness scores for all 15 models, with the unaided mean of 6.17 marked by a dashed line](docs/media/mario/basic-harness-en.svg)
 
@@ -121,13 +109,13 @@ Open circles show individual runs and diamonds show three-run means. Three model
 
 In unaided play the model reads the current state and chooses one fixed-duration action. The basic harness hands control back at the first hazard and permits defensive moves in place while waiting for a decision. Its action history resets after each episode.
 
-The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score rounds to 6.2. Scores are out of 100. An unfinished run earns 70 times its furthest valid progress fraction, capped at 69.9. A clear earns 80 points plus up to 5 for damage status and 15 for speed. The evaluation summary reports an operation log and a 30 fps recording for each of the 90 runs, with all recordings passing ffprobe checks.
+The warm-ups were 11, 29 and 47 frames. An unfinished run earns 70 times its furthest valid progress fraction, capped at 69.9 points. A clear earns 80 points plus up to 5 for damage status and 15 for speed. Per-seed scores in the table are rounded to one decimal place. Model IDs follow the original results summary. Per-run invocation dates and more precise serving revisions are unavailable.
 
 </details>
 
 ### Retesting frozen rules
 
-**With the same in-game model, `deepseek-v4.1-flash-1017`, the basic harness averaged 13.19 with 0/3 clears. With Astra’s rules after ten training episodes (v5), DeepSeek averaged 98.50 with 3/3 clears.** After five training episodes Neon’s rules averaged 67.09 and Astra’s 40.04, both with 0/3 clears. All checkpoints used the same three starting timings as the basic and unaided conditions. The 85.31-point difference includes the learning condition’s additional training budget.
+**DeepSeek (`deepseek-v4.1-flash-1017`) played in every condition below. It averaged 13.19 with the basic harness (0/3 clears) and 98.50 with Astra’s ten-round rules, v5 (3/3 clears).** The 85.31-point difference includes ten extra training episodes. At the matched five-round training budget, DeepSeek averaged 67.09 using Neon’s rules and 40.04 using Astra’s. Both cleared 0/3. All configurations were evaluated on starting timings s1–s3.
 
 ![DeepSeek basic-harness baseline 13.19. Three same-world retests per frozen checkpoint. Five rounds of training yielded 67.09 and 0/3 clears for Neon, and 40.04 and 0/3 for Astra. Ten rounds yielded 98.50 and 3/3 for Astra.](docs/media/mario/learning-layer-en.svg)
 
@@ -138,13 +126,15 @@ The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score r
 | gpt-6.2-astra | 5 · v4 | 40.04 / 40.04 / 40.04 | 0/3 | 19.76 |
 | gpt-6.2-astra | 10 · v5 | 98.50 / 98.50 / 98.50 | 3/3 | 19.76 |
 
+Across the three same-world starts, each Astra checkpoint produced identical scores on all three runs. The spread for Neon’s checkpoint was just 0.22 points. The 3/3 clears establish what happened on those starts. Reliability across a wider range of starting conditions remains open.
+
 The cross-world holdout used warm-ups of 13 and 37 frames. All three checkpoints failed to clear. A basic-harness DeepSeek run on each of those starts is still needed to determine the direction of any transfer effect.
 
 ### Replays and per-run scores
 
-The final five seconds of the ten-round Astra checkpoint on seed s1 show the flagpole clear.
+The final five seconds show DeepSeek reaching the flag on seed s1 with Astra’s ten-round rules (v5).
 
-![Final segment of Astra’s same-world retest clear after ten training rounds](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
+![DeepSeek reaching the flag in a same-world retest with Astra’s ten-round rules](docs/media/smb1-world-1-1/astra-v5-flag-preview.gif)
 
 | Comparison | Replays on the same starting seed, s1 (individual scores) |
 | --- | --- |
@@ -152,22 +142,48 @@ The final five seconds of the ten-round Astra checkpoint on seed s1 show the fla
 | Retest after 5 training rounds | [Neon 67.24](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/neon-learning-5-blind-1-1-s1.mp4) · [Astra 40.04](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) |
 | Highest basic-harness mean | [Hydrogen 19.27](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/hydrogen-basic-1-1-s1.mp4) |
 
-Astra first reached the flag in training round five (98.50 points). The frozen checkpoint then stopped at X=1825 on all three retest timings. Only the ten-round checkpoint cleared all three. The fifth training episode alone overstated the earlier rules’ reliability. [Training round five](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [Five-round retest on s1](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [Cross-world test of the ten-round checkpoint](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
+DeepSeek first reached the flag in training round five with Astra’s v4 rules (98.50 points). With v4 frozen, it stopped at X=1825 on all three retest starts. Astra revised the rules to v5 in round seven. DeepSeek cleared rounds eight through ten using that same version, then cleared all three retest starts with v5 frozen. [Training round five](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-training-1-1.mp4) · [Five-round retest on s1](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-5-blind-1-1-s1.mp4) · [Cross-world test of the ten-round checkpoint](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v2/astra-learning-10-blind-1-2-s1.mp4)
 
 <details>
 <summary>Training scores and frozen-checkpoint retests</summary>
 
-![Astra scored 98.50 in training round five, averaged 40.04 on retest, and averaged 98.50 at the ten-round checkpoint.](docs/media/smb1-world-1-1/training-en.svg)
+![DeepSeek scored 98.50 with Astra’s rules in training round five, averaged 40.04 on retest, and averaged 98.50 at the ten-round checkpoint.](docs/media/smb1-world-1-1/training-en.svg)
 
 </details>
 
-The index covers 120 runs, including 45 unaided runs, 45 basic-harness runs, 15 training episodes and 15 evaluations with frozen rules. It lists each score, furthest X and original MP4 SHA-256, with recordings for eight selected runs. [Per-run CSV](benchmarks/smb1-world-1-1/runs.csv)
+The index covers 120 runs: 45 unaided, 45 with the basic harness, 15 training episodes and 15 frozen-rule evaluations. The experiment reports operation logs and 30 fps recordings for all 90 unaided and basic-harness runs, with the recordings passing ffprobe checks. The eight public videos were selected from all 120 runs: one unaided, two basic-harness and five training or retest runs. Each CSV row includes the score, furthest X and original video SHA-256. [Per-run CSV](benchmarks/smb1-world-1-1/runs.csv)
 
 [Score audit and field provenance](benchmarks/smb1-world-1-1/README.md) · [Historical smb1-v2 short tasks](benchmarks/smb1/README.md)
 
+## Build an adapter
+
+Create `adapters/<name>.py` and implement two functions. The sandbox shows the complete path from a starting position of 0 to a goal of 3. [Sandbox source](adapters/sandbox.py) · [Adapter protocol (中文)](docs/adapters.md)
+
+| Function | Responsibility |
+| --- | --- |
+| `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
+| `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
+
+Formal evaluation also needs reproducible starts, verifiable success criteria and independent held-out tasks. [Define tasks for a new game](docs/adapters.md#为新游戏定义训练任务)
+
+<details>
+<summary>How does Play work with a vision model?</summary>
+
+A vision model can interpret frames and choose actions within Play. Training that policy and revising its gameplay harness change different parts of the system.
+
+| Question | Training a visual policy | Cross-episode learning in Play |
+| --- | --- | --- |
+| What changes? | Training examples update the model weights. | Recorded outcomes inform conditional rules in the harness. |
+| How is a change checked? | Compare model versions on the same tasks. | Inspect a rule and its source episodes, then test the same model with the rule on and off. |
+| How is an action verified? | Feedback depends on the game interface. | The adapter checks state before acting and reads the result from the game. |
+| What carries over to a new model? | The new model’s perceptions and decisions need evaluation. | Rules and tasks can be reused. Their benefit is measured again on the new model. |
+| What interface is needed? | The model takes frames and produces actions the game accepts. | The model service supports streaming Chat Completions and tool calls. Visual tasks also require image input. |
+
+</details>
+
 ## Game references
 
-The GIFs preview successful runs. The last column links to each candidate control interface and the successful run, and lists the recorded outcomes.
+The GIFs preview successful runs. The last column links to each control interface and successful run. Failure outcomes are listed as text.
 
 <table width="100%">
   <thead><tr>
@@ -285,4 +301,4 @@ node --test tests/test_*.mjs
 
 ## License and acknowledgements
 
-[Apache License 2.0](LICENSE). [Dependency licenses](docs/licenses/). Thanks to [@JunyeZzzz](https://github.com/JunyeZzzz) and [@belfiore04](https://github.com/belfiore04).
+[Apache License 2.0](LICENSE). [Dependency licenses](docs/licenses/) · [Game media sources](docs/licenses/game-media.md). Thanks to [@JunyeZzzz](https://github.com/JunyeZzzz) and [@belfiore04](https://github.com/belfiore04).

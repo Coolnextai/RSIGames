@@ -72,4 +72,6 @@ SMB1 当前评测覆盖实时整关与冻结规则后的跨关测试。以下商
 
 下车后步行抵达丽姿酒吧（43 秒）。把驾驶和步行设为不同阶段，以离车和抵达任务标记作为切换条件。 [控制层源码 · WkMCP · CETBridge](https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge)
 
+## 封面来源
+
 封面取自各游戏的 Steam 商店页。[杀戮尖塔 2](https://store.steampowered.com/app/2868840/) · [胡闹厨房 2](https://store.steampowered.com/app/728880/) · [潜水员戴夫](https://store.steampowered.com/app/1868140/) · [GTA V](https://store.steampowered.com/app/271590/) · [荒野大镖客 2](https://store.steampowered.com/app/1174180/) · [赛博朋克 2077](https://store.steampowered.com/app/1091500/)

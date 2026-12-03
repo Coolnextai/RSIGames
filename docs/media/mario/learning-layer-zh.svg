@@ -156,7 +156,7 @@ L 46.8 231.12
     <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="578.88" y="174.724258" transform="rotate(-0 578.88 174.724258)">3/3</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="54.72" y="234.272344" transform="rotate(-0 54.72 234.272344)">同一局内模型 · DeepSeek 基础 Harness 均分 13.19 (0/3)</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Hiragino Sans GB', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #202337" x="54.72" y="234.272344" transform="rotate(-0 54.72 234.272344)">局内操作模型同为 DeepSeek · 基础 Harness 均分 13.19 (0/3)</text>
    </g>
    <g id="line2d_8">
     <path d="M 278.22816 66.96
