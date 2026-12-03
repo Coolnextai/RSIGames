@@ -121,7 +121,9 @@ The three seeds use warm-ups of 11, 29 and 47 frames. Every unaided seed score r
 
 ### Learning-layer blind tests
 
-Two models have reported blind-test scores with the learning layer enabled. They ran different numbers of rounds. Gains below use each model’s unaided mean of 6.17 as the baseline.
+With the learning layer enabled, gpt-6.2-astra cleared all 10 blind-test runs and averaged 98.50 points. gemini-4-neon averaged 67.09 points across five runs, with zero clears. The unaided and basic-harness means each cover three runs per model. Gains in the table use the unaided mean of 6.17 as the baseline.
+
+![Unaided, basic harness and learning-layer means were 6.17, 15.70 and 98.50 for Astra, and 6.17, 16.95 and 67.09 for Neon. Blind-test clears were 10/10 and 0/5 respectively.](docs/media/smb1-world-1-1/learning-layer-en.svg)
 
 | Model | Rounds | Learning-layer mean | Clear rate | Gain over unaided |
 | --- | ---: | ---: | ---: | ---: |
@@ -230,10 +232,10 @@ These six commercial games are showcases. Slay the Spire 2 is the first planned 
 
 ## Roadmap
 
-- **Framework** · Compare the same model on fresh layouts before and after the learning layer revises the harness, tracking both gains and regressions.
-- **Learning** · Use evaluation results to revise how rules are proposed and selected, and test whether they transfer across games.
-- **Evaluation** · Publish the SMB1 runner and save-state calibration first, then add fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3.
-- **Games** · Start with Slay the Spire 2, then add sustained actions and progress receipts for real-time games.
+1. **Make World 1-1 independently reproducible.** Publish the SMB1 runner, version details, starting save-state calibration and verification instructions. A third party should be able to replay a seed and its controller inputs and recover the furthest position, clear status and score.
+2. **Retest the learning layer at equal budgets.** Start with Astra and Neon, the two models with blind-test results. Freeze model and rule versions, then run the unaided, basic-harness and learning-layer conditions on the same seeds in fresh held-out scenes. Under the v3 plan, run each condition five times per scene and publish individual outcomes, uncertainty intervals by scene and any regressions.
+3. **Test whether the learning method improves across rounds.** Use failures and counterexamples from one round to revise how the next round proposes and filters rules. Compare each revision with a fixed extraction method on fresh held-out tasks at the same budget. Track rule versions, gains and regressions. [Learning design (中文)](docs/learning.md)
+4. **Test rule transfer in a commercial game.** Start with Slay the Spire 2. Implement tasks with repeatable resets and automatic scoring, then test which rules transfer. For real-time games, add interruptible actions whose adapters report progress and the actual stopping position. [Game adapter plans (中文)](docs/games.md)
 
 ## Contributing
 
