@@ -115,6 +115,8 @@ Tasks passed counts fully completed objectives. Mean progress averages all 20 ta
 
 The top five single-attempt models ran the same 20 tasks under three conditions. Bare Best-of-3 retries independently after a failed first attempt. The visual harness adds subgoals, stall checks and reflection on failure frames. Both retry conditions allow up to three attempts per task, using the same pixel observations, buttons and hold durations. Scores count tasks passed.
 
+![Tasks passed by the top five models with Bare@1, Bare Best-of-3 and Harness. The table below lists the values.](docs/media/smb1-v2/top5-tasks-passed-en.png)
+
 | Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |

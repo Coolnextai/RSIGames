@@ -113,6 +113,8 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 对单次裸跑前五名，在相同的 20 题上比较三种方式。裸跑 Best-of-3 在首试失败后独立重试。Harness 加入视觉子目标、卡顿自检和基于失败画面的反思。两组每题最多尝试三次，均仅从画面观察游戏，使用相同的按键和持续帧数。表中数字为通过题数。
 
+![Top 5 模型在单次裸跑、裸跑 Best-of-3 和 Harness 下的通过题数。各柱的数值见下表。](docs/media/smb1-v2/top5-tasks-passed-zh.png)
+
 | 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
