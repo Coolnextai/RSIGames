@@ -250,7 +250,7 @@ Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gpt-6.1-terra-H02-bare-bo
 
 ## Games seeking adapters
 
-These seven games are proposed integrations. Each card lists a task and links to a third-party control project where available. Six games include GIF previews of successful runs. Select a preview or replay title to watch the full MP4. The GTA VI artwork is from Rockstar Games and the other covers are from Steam.
+These seven games are proposed integrations. Six games include GIF previews of successful runs. Select a preview or replay title to watch the full MP4. The GTA VI artwork is from Rockstar Games and the other covers are from Steam.
 
 Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-based game such as Slay the Spire 2 is a practical first target. For real-time games, an adapter can expose longer actions such as driving to a checkpoint and let the agent reassess progress along the way. [Latency measurements and run records (中文)](docs/experiments.md)
 
@@ -259,14 +259,13 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
     <td width="50%" align="center" valign="top">
       <p><strong>GTA V</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA V cover art" width="100%">
-      <p><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" alt="Completed the Crystal Maze mission" width="100%"></a><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">Complete the Crystal Maze mission (43s)</a></p>
-      <p><strong>Proposed task</strong> · Drive to a checkpoint and compare arrival rates on new routes.</p>
-      <p>Third-party control reference · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a> (zlib)<br>Read the player’s position and send movement and driving inputs through .NET scripts in PC single-player mode.</p>
+      <p><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true"><img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" alt="Completed the Crystal Maze mission" width="100%"></a><br><a href="docs/media/game-cases/gta-v-crystal-maze.mp4?raw=true">Completed the Crystal Maze mission (43s)</a><br>完成「冰毒迷宫」任务</p>
+      <p>Third-party control reference · <a href="https://github.com/scripthookvdotnet/scripthookvdotnet/tree/main/source/scripting_v3/GTA">ScriptHookVDotNet</a> (zlib)</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>GTA VI</strong></p>
       <img src="https://www.rockstargames.com/VI/_next/static/media/meta.0t8ty~nlmxq2s.jpg?6wC5t2qhtJZtllO-YhLcO" alt="Grand Theft Auto VI official artwork" width="100%">
-      <p><strong>Proposed task</strong> · Drive to a waypoint and measure arrival rate and travel time across routes.<br>Gameplay video pending</p>
+      <p>Gameplay video pending</p>
       <p>Control interface to be evaluated · <a href="https://www.rockstargames.com/VI">Official game page</a></p>
     </td>
   </tr>
@@ -274,41 +273,36 @@ Most of these games run on Windows, while v0.1 supports macOS and Linux. A turn-
     <td width="50%" align="center" valign="top">
       <p><strong>Cyberpunk 2077</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg" alt="Cyberpunk 2077 cover art" width="100%">
-      <p><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" alt="Reached the entrance to Lizzie’s Bar on foot" width="100%"></a><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">Approach Lizzie’s Bar on foot (43s)</a></p>
-      <p><strong>Proposed task</strong> · Walk to a mission marker and measure detour distance and travel time.</p>
-      <p>Third-party control reference · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP / CETBridge</a> (MIT)<br>Use Cyber Engine Tweaks to read player position, health and inventory, or move the player to specific coordinates.</p>
+      <p><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true"><img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" alt="Reached the entrance to Lizzie’s Bar on foot" width="100%"></a><br><a href="docs/media/game-cases/cyberpunk-2077-lizzies-bar.mp4?raw=true">Reached the entrance to Lizzie’s Bar on foot (43s)</a><br>下车后步行抵达丽姿酒吧门口</p>
+      <p>Third-party control reference · <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP / CETBridge</a> (MIT)</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>Red Dead Redemption 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 cover art" width="100%">
-      <p><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump-preview.gif" alt="Jumped from the ridge onto the moving train" width="100%"></a><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">Jump from the ridge onto the moving train (30s)</a></p>
-      <p><strong>Proposed task</strong> · Ride to a waypoint and compare arrival rates from different starting positions.</p>
-      <p>Third-party control reference · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle</a> (MIT)<br>Choose actions from game frames and use keyboard and mouse inputs to move, mount and dismount.</p>
+      <p><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true"><img src="docs/media/game-cases/rdr2-train-jump-preview.gif" alt="Jumped from the ridge onto the moving train" width="100%"></a><br><a href="docs/media/game-cases/rdr2-train-jump.mp4?raw=true">Jumped from the ridge onto the moving train (30s)</a><br>从山脊跃上行驶中的火车</p>
+      <p>Third-party control reference · <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle</a> (MIT)</p>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>Dave the Diver</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg" alt="Dave the Diver cover art" width="100%">
-      <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="Caught a large fish underwater" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">Catch a large fish underwater (12s)</a></p>
-      <p><strong>Proposed task</strong> · Return to the surface before oxygen runs out and record the safe-return rate.</p>
-      <p>Third-party control reference · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a> (MIT)<br>This local co-op mod in development maps a second controller to swimming, dashing and firing a harpoon.</p>
+      <p><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true"><img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" alt="Caught a large fish underwater" width="100%"></a><br><a href="docs/media/game-cases/dave-the-diver-fishing.mp4?raw=true">Caught a large fish underwater (12s)</a><br>在水下捕获一条大鱼</p>
+      <p>Third-party control reference · <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a> (MIT)</p>
     </td>
     <td width="50%" align="center" valign="top">
       <p><strong>Slay the Spire 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg" alt="Slay the Spire 2 cover art" width="100%">
-      <p><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" alt="Defeated the floor 33 boss and earned a card reward" width="100%"></a><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">Defeat the floor 33 boss and reach the card reward (26s)</a></p>
-      <p><strong>Proposed task</strong> · Choose a card sequence and compare combat win rates across encounters.</p>
-      <p>Third-party control reference · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a> (MIT)<br>Read the current run and use MCP to play cards, select rewards and choose a route.</p>
+      <p><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true"><img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" alt="Defeated the floor 33 boss and earned a card reward" width="100%"></a><br><a href="docs/media/game-cases/slay-the-spire-2-floor-33.mp4?raw=true">Defeated the floor 33 boss and earned a card reward (26s)</a><br>击败第 33 层首领，获得选牌奖励</p>
+      <p>Third-party control reference · <a href="https://github.com/LightEnding/autoSpire">autoSpire</a> (MIT)</p>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <p><strong>Overcooked! 2</strong></p>
       <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg" alt="Overcooked! 2 cover art" width="100%">
-      <p><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" alt="Scored 483 points in level 2-5 with two cooks" width="100%"></a><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">Two-player run on level 2-5 with 483 points (16s)</a></p>
-      <p><strong>Proposed task</strong> · Coordinate two cooks to serve orders on time and compare completion rates in new kitchens.</p>
-      <p>Third-party control reference · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef plugin</a> (MIT)<br>Read the kitchen state and control the second chef with a virtual gamepad.</p>
+      <p><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true"><img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" alt="Scored 483 points in level 2-5 with two cooks" width="100%"></a><br><a href="docs/media/game-cases/overcooked-2-level-2-5.mp4?raw=true">Scored 483 points in level 2-5 with two cooks (16s)</a><br>第 2-5 关双人协作，得分 483</p>
+      <p>Third-party control reference · <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef plugin</a> (MIT)</p>
     </td>
   </tr>
 </table>
