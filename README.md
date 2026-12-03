@@ -118,57 +118,57 @@ Fifteen models each played 20 public tasks once. The highest single-attempt resu
 
 <table>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
       <strong>Slay the Spire 2</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="420" alt="Defeating the floor 33 boss">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/slay-the-spire-2-floor-33-preview.gif" width="100%" alt="Defeating the floor 33 boss">
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
       <strong>Overcooked! 2</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="420" alt="Two chefs completing level 2-5">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/overcooked-2-level-2-5-preview.gif" width="100%" alt="Two chefs completing level 2-5">
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
       <strong>Dave the Diver</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="420" alt="Catching a large fish underwater">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/dave-the-diver-fishing-preview.gif" width="100%" alt="Catching a large fish underwater">
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
       <strong>GTA V</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="420" alt="Completing Crystal Maze">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/gta-v-crystal-maze-preview.gif" width="100%" alt="Completing Crystal Maze">
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
       <strong>Red Dead Redemption 2</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="420" alt="Jumping onto a moving train">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/rdr2-train-jump-preview.gif" width="100%" alt="Jumping onto a moving train">
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="30%">
       <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
       <strong>Cyberpunk 2077</strong>
     </td>
-    <td align="center">
-      <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="420" alt="Walking to Lizzie’s Bar">
+    <td align="center" width="70%">
+      <img src="docs/media/game-cases/cyberpunk-2077-lizzies-bar-preview.gif" width="100%" alt="Walking to Lizzie’s Bar">
     </td>
   </tr>
 </table>
