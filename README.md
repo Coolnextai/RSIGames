@@ -265,13 +265,6 @@ The GIFs preview successful runs. The last column links to each candidate contro
 
 These six commercial games are showcases. Slay the Spire 2 is the first planned adapter. Ranked tasks require programmable resets, automatic success checks, pinned versions and independent reproduction. [Full game reference](docs/games.md)
 
-## Roadmap
-
-1. **Make the Mario benchmark independently reproducible.** Publish the original SMB1 runner and basic harness, frozen rules and revision code, starting save-state calibration and compressed frame-level logs. A third party should be able to replay a seed and its controller inputs and recover the furthest position, clear status and score.
-2. **Retest at equal total budgets.** First run the missing DeepSeek basic-harness pair for the cross-world test. Then hold the in-game model fixed and match total episodes across conditions, including training and retries, with five evaluation runs per condition and scene. Vary save states, use at least two starts in each of three test scenarios, and report no-rule baselines, latency, first effective input and regressions. Repeat with another in-game model using the same Astra rules.
-3. **Test whether the learning method improves across rounds.** Use failures and counterexamples from one round to revise how the next round proposes and filters rules. Compare each revision with a fixed extraction method on fresh held-out tasks at the same budget. Track rule versions, gains and regressions. [Learning design (中文)](docs/learning.md)
-4. **Test rule transfer in a commercial game.** Start with Slay the Spire 2. Implement tasks with repeatable resets and automatic scoring, then test which rules transfer. For real-time games, add interruptible actions whose adapters report progress and the actual stopping position. [Game adapter plans (中文)](docs/games.md)
-
 ## Contributing
 
 Contribute an adapter, calibrate a benchmark scene or propose a game. [Contribution guide](CONTRIBUTING.md)
