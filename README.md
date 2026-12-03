@@ -32,12 +32,10 @@ A vision model can interpret frames and choose actions within Play. Training tha
 | What carries over to a new model? | The new model’s perceptions and decisions need evaluation. | Rules and tasks can be reused. Their benefit is measured again on the new model. |
 | What interface is needed? | The model takes frames and produces actions the game accepts. | The model service supports streaming Chat Completions and tool calls. Visual tasks also require image input. |
 
-The Mario experiment shows why the harness needs its own evaluation. With up to three attempts per task, gpt-6.2-astra passed 13 tasks with independent retries and 18 with a hand-designed visual harness. Under the same conditions, gpt-6.2-sol went from 16 to 12. [See all five comparisons](#harness-and-independent-retries)
-
 ### What’s available now?
 
 - **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
-- **Mario benchmarks.** The real-time World 1-1 leaderboard measures how far 15 models get in one life and includes learning-layer blind tests for two models. The 20 short tasks test skills such as jumping, hazard avoidance and planning, with 531 attempts available for offline rescoring. [Full-level leaderboard](#mario-1-1-real-time-full-level-benchmark) · [Short tasks and scoring](benchmarks/smb1/README.md)
+- **Mario World 1-1 benchmark.** Compare how far 15 models advance and how they score with and without the basic harness. Two models also have learning-layer blind-test results. [Full-level leaderboard](#mario-1-1-real-time-full-level-benchmark)
 - **Game references.** Six commercial games have inline previews, success and failure recordings, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
 
 ## Quick start
@@ -129,89 +127,6 @@ Two models have reported blind-test scores with the learning layer enabled. They
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 10 | 98.50 | 100% | +92.33 |
 | gemini-4-neon | 5 | 67.09 | 0% | +60.92 |
-
-## Mario benchmark smb1-v2
-
-Across 20 public tasks, the best single-attempt result among 15 models was **13 passes**. With the same budget of up to three attempts per task, gpt-6.2-astra passed **13 with independent retries** and **18 with the harness**.
-
-### PlayBench tasks and protocol
-
-PlayBench is the project’s game evaluation suite. Its 2026-12-02 `smb1-v2` release tests five skills in Super Mario Bros., with four tasks per skill. Each task starts from a specified position. Controller inputs and game events are recorded frame by frame.
-
-| Skill and task IDs | What counts as a pass |
-| --- | --- |
-| Jumping · J01–J04 | Land in the target zone and stay grounded for four consecutive frames. |
-| Hazard avoidance · H01–H04 | Pass the enemies and cross the line unharmed. |
-| Instruction following · G01–G04 | Avoid the marked coin on G01/G03. Collect it before crossing on G02/G04. |
-| Planning · P01–P04 | Hit the marked block, collect its mushroom, then cross the line powered up. |
-| Recovery · R01–R04 | Cross the line in one life from either a normal approach or a recoverable mistake. |
-
-<details>
-<summary>Observations, actions and scoring</summary>
-
-**What can the model do?** It sees the last four annotated frames, the Chinese instruction and its previous input. It selects a button combination to hold for 4, 8, 12, 16, 20 or 24 frames. Bare retries and the harness share the same observations, controls and three-attempt limit. The harness adds visual subgoals, stall checks and reflection on failure frames.
-
-**How is a run scored?** A pass requires the full objective. Mean progress gives each of the 20 tasks equal weight and credits intermediate steps. On G02, collecting the coin earns 0.5. Crossing the line afterwards brings the total to 1.
-
-</details>
-
-Run `python3 benchmarks/smb1/score.py` to rescore 531 attempts offline from frame events (300 single runs, 65 additional independent retries and 166 harness runs). Scoring needs no ROM or model key. Running the models again requires the original runner, emulator version, calibrated save states and model settings.
-
-[Reproduction limits](benchmarks/smb1/README.md#复现资料的范围) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
-
-### Single-attempt results
-
-![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt-en.svg)
-
-<details>
-<summary>All 15 single-attempt results</summary>
-
-| Model | Tasks passed | Mean progress |
-| --- | ---: | ---: |
-| gpt-6.2-astra | 13/20 | 69.2% |
-| gemini-4-neon | 13/20 | 66.7% |
-| gpt-6.2-sol | 12/20 | 66.7% |
-| gemini-4-carbon | 12/20 | 65.8% |
-| gpt-6.1-terra | 12/20 | 63.3% |
-| gemini-4-hydrogen | 9/20 | 50.0% |
-| kimi-k3.1-pro | 7/20 | 35.0% |
-| claude-opus-5-5 | 6/20 | 30.0% |
-| glm-5.4-or | 6/20 | 30.0% |
-| grok-4.7 | 5/20 | 25.0% |
-| minimax-m3.1-flash | 5/20 | 25.0% |
-| qwen4-max | 4/20 | 22.5% |
-| claude-sonnet-5-5 | 4/20 | 20.0% |
-| deepseek-v4.1-flash-1017 | 1/20 | 5.0% |
-| step-5 | 1/20 | 5.0% |
-
-</details>
-
-### Harness and independent retries
-
-The top five single-attempt models took part in the same-budget comparison. With the harness, two passed more tasks than with independent retries, one tied and two passed fewer. Four of Astra’s five additional passes were planning tasks. Sol passed four fewer tasks.
-
-This experiment used a hand-designed visual harness separate from the Play runtime. For learning-layer blind tests on World 1-1, see the [full-level leaderboard](#mario-1-1-real-time-full-level-benchmark).
-
-![Tasks passed by all five models on a single attempt, independent retries and the harness](docs/media/smb1-v2/top5-en.svg)
-
-<details>
-<summary>Same-budget results for all five models</summary>
-
-| Model | Bare@1 | Bare best-of-3 | Harness (up to 3) | Harness minus bare best-of-3 |
-| --- | ---: | ---: | ---: | ---: |
-| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
-| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
-| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
-| gemini-4-neon | 13/20 | 18/20 | 16/20 | −2 |
-| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | −4 |
-
-</details>
-
-**P01 planning** · gpt-6.2-astra must hit the marked block, collect the mushroom and cross the line powered up. All three bare runs failed at frame 16. The replay shows the first attempt on both sides. The bare run freezes when it ends (left), while the harness crosses the line at frame 372 (right).
-
-![Astra on P01, attempt one. The bare run fails on the left and the harness completes all three steps on the right.](docs/media/smb1-v2/gpt-6.2-astra-P01-comparison-a1.gif)
-
-[Tasks, scoring, raw records and replays](benchmarks/smb1/README.md)
 
 ## Game references
 
