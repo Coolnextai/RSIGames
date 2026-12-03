@@ -1,6 +1,6 @@
 <div align="center">
 
-# RSIGames-Play：会自我改进的开源打游戏智能体框架
+# RSIGames-Play：自我改进的开源打游戏智能体框架
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
