@@ -36,7 +36,7 @@ RSIGames-Play 让智能体把上一局的教训带到下一局。学习层从游
 
 - **可运行的框架**包括游戏运行时、监控面板和离线学习脚本。可以从沙盒、出租车或基于 MiniGrid 的开门环境入手。[快速开始](#快速开始)
 - **马力欧整关评测**比较 15 个模型在裸跑和基础 Harness 下的推进距离与得分，并报告 Astra、Neon 修订规则、DeepSeek 操作时的冻结复测结果。[查看整关榜](#马力欧实时整关评测)
-- **游戏参考**收录六款商业游戏的实机动图、成功与失败录像，以及候选控制接口。首个计划接入的是《杀戮尖塔 2》。[查看游戏参考](#游戏参考)
+- **游戏参考**收录六款商业游戏的实机动图、成功录像，以及候选控制接口。首个计划接入的是《杀戮尖塔 2》。[查看游戏参考](#游戏参考)
 
 ## 快速开始
 
@@ -167,7 +167,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
 
 ## 游戏参考
 
-动图展示成功片段。右栏列出可参考的控制层、成功与失败的完整录像及片段时长。
+动图展示成功片段。右栏列出可参考的控制层、成功录像链接和实机结果。
 
 <table width="100%">
   <thead><tr>
@@ -187,7 +187,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">成功</a> · 第 33 层击败首领，进入选牌（26 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33-failure.mp4">失败</a> · 第 48 层首领战败（28 秒）。
+      失败 · 第 48 层首领战败（28 秒）。
     </td>
   </tr>
   <tr>
@@ -201,7 +201,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 双人协作，483 分（16 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4">失败</a> · 同关厨房起火，−65 分（16 秒）。
+      失败 · 同关厨房起火，−65 分（16 秒）。
     </td>
   </tr>
   <tr>
@@ -215,7 +215,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">成功</a> · 水下捕获大鱼（12 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing-failure.mp4">失败</a> · 氧气耗尽，潜水结束（24 秒）。
+      失败 · 氧气耗尽，潜水结束（24 秒）。
     </td>
   </tr>
   <tr>
@@ -229,7 +229,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">成功</a> · 「冰毒迷宫」任务通过（43 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze-failure.mp4">失败</a> · 同任务中角色阵亡（39 秒）。
+      失败 · 同任务中角色阵亡（39 秒）。
     </td>
   </tr>
   <tr>
@@ -243,7 +243,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">成功</a> · 从山脊跃上行驶的火车（30 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump-failure.mp4">失败</a> · 从同一山脊起跳，跌落铁轨（28 秒）。
+      失败 · 从同一山脊起跳，跌落铁轨（28 秒）。
     </td>
   </tr>
   <tr>
@@ -257,7 +257,7 @@ Astra 在学习第 5 轮首次夺旗（98.50 分），冻结后换三个种子�
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">成功</a> · 提前下车，步行抵达丽姿酒吧（43 秒）。<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar-failure.mp4">失败</a> · 驾车前往时撞车，角色死亡（30 秒）。
+      失败 · 驾车前往时撞车，角色死亡（30 秒）。
     </td>
   </tr>
   </tbody>

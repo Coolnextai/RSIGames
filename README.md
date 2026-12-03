@@ -36,7 +36,7 @@ A vision model can interpret frames and choose actions within Play. Training tha
 
 - **Runnable framework.** Try the runtime, monitor and offline learning scripts with the sandbox, Taxi or a MiniGrid door-and-key environment. [Quick start](#quick-start)
 - **Mario full-level benchmark.** Compare how far 15 models advance and how they score with and without the basic harness. Retests pair frozen rules from Astra and Neon with DeepSeek as the in-game model. [Full-level leaderboard](#mario-real-time-full-level-benchmark)
-- **Game references.** Six commercial games have inline previews, success and failure recordings, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
+- **Game references.** Six commercial games have inline previews, recordings of successful runs, and candidate control interfaces. Slay the Spire 2 is the first planned commercial adapter. [Explore the games](#game-references)
 
 ## Quick start
 
@@ -167,7 +167,7 @@ The index covers 120 runs, including 45 unaided runs, 45 basic-harness runs, 15 
 
 ## Game references
 
-The GIFs preview successful runs. The last column links to each candidate control interface and both recordings, with their outcomes and clip lengths.
+The GIFs preview successful runs. The last column links to each candidate control interface and the successful run, and lists the recorded outcomes.
 
 <table width="100%">
   <thead><tr>
@@ -187,7 +187,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">Success</a> · Floor 33 boss defeated. Card reward shown (26 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33-failure.mp4">Failure</a> · Defeated on floor 48 (28 s).
+      Failure · Defeated on floor 48 (28 s).
     </td>
   </tr>
   <tr>
@@ -201,7 +201,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">Success</a> · Two chefs scored 483 (16 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4">Failure</a> · Kitchen fire. Score −65 (16 s).
+      Failure · Kitchen fire. Score −65 (16 s).
     </td>
   </tr>
   <tr>
@@ -215,7 +215,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">Success</a> · Caught a large fish (12 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing-failure.mp4">Failure</a> · Ran out of oxygen during the dive (24 s).
+      Failure · Ran out of oxygen during the dive (24 s).
     </td>
   </tr>
   <tr>
@@ -229,7 +229,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">Success</a> · Crystal Maze mission passed (43 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze-failure.mp4">Failure</a> · Character died on the same mission (39 s).
+      Failure · Character died on the same mission (39 s).
     </td>
   </tr>
   <tr>
@@ -243,7 +243,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">Success</a> · Jumped from the ridge onto the moving train (30 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump-failure.mp4">Failure</a> · Missed the train from the same ridge (28 s).
+      Failure · Missed the train from the same ridge (28 s).
     </td>
   </tr>
   <tr>
@@ -257,7 +257,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
       <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">Success</a> · Reached Lizzie’s Bar on foot after leaving the car (43 s).<br>
-      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar-failure.mp4">Failure</a> · Crashed and died en route by car (30 s).
+      Failure · Crashed and died en route by car (30 s).
     </td>
   </tr>
   </tbody>
