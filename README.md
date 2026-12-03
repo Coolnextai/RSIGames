@@ -1,16 +1,16 @@
 <div align="center">
 
-# RSIGames-Play
-
-**An open-source framework for research on recursive self-improvement (RSI) in game-playing agents.**
-
-Agents learn from completed episodes, test lessons on unfamiliar layouts and try new strategies when earlier ones fail.
+# RSIGames-Play — An open-source framework for self-improving game agents
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
 **English** · [简体中文](README.zh-CN.md)
 
 </div>
+
+![A character in blue and gold surrounded by game scenes](docs/media/rsigames-play-hero.png)
+
+The learning layer draws lessons from each win and loss, tests them in unfamiliar situations and uses the results to revise the gameplay harness. When an old strategy stops working, it explores new ways to play.
 
 ![RSIGames-Play architecture](docs/media/rsi-framework-blue.svg)
 
