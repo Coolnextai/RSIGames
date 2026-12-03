@@ -1,6 +1,6 @@
 # World 1-1 run index and scoring
 
-[Run index](runs.csv) · [Recordings](https://github.com/Coolnextai/RSIGames-Play/releases/tag/media-v2) · [中文结果](../../README.zh-CN.md#冻结规则后的复测) · [English results](../../README.md#retesting-frozen-rules)
+[Run index](runs.csv) · [Recordings](https://github.com/Coolnextai/RSIGames-Play/releases/tag/media-v2) · [历史中文结果](https://github.com/Coolnextai/RSIGames-Play/blob/8663438dd9f729b4d3680639b5d3bfa1f1feb7ba/README.zh-CN.md#冻结规则后的复测) · [Archived English results](https://github.com/Coolnextai/RSIGames-Play/blob/8663438dd9f729b4d3680639b5d3bfa1f1feb7ba/README.md#retesting-frozen-rules)
 
 From the repository root, run `python3 benchmarks/smb1-world-1-1/score.py`. It checks 120 records and prints mean scores and clear counts by condition, model, checkpoint and world. The release contains eight selected originals. Compare a downloaded file with its `original_mp4_sha256` using `shasum -a 256 FILE.mp4`.
 

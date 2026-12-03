@@ -1,10 +1,9 @@
 # 游戏参考
 
-SMB1 当前评测覆盖实时 1-1 整关和冻结规则的 1-2 跨关测试。以下商业游戏片段展示已有的实机场景，各行的控制层是待评估的接入参考。进入评测需同时满足四项条件：可以通过程序重置起点，成功事件可从游戏状态读取，环境版本可固定，第三方能独立复现。商业展示与主榜分别发布。
+以下商业游戏片段展示已有的实机场景，各行的控制层是待评估的接入参考。进入评测需同时满足四项条件：可以通过程序重置起点，成功事件可从游戏状态读取，环境版本可固定，第三方能独立复现。商业展示与主榜分别发布。
 
 | 游戏 | 能力 | 实机片段 | 控制层（许可） | 可复现候选 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| 超级马力欧兄弟 | 实时推进、避险与冻结规则复测 | [1-1 录像与结果](../README.zh-CN.md#代表录像与逐局成绩) | 同关三个起跑时机 | [历史短任务题集](../benchmarks/smb1/README.md) | 已发布逐局成绩 |
 | <img src="media/game-cases/covers/slay-the-spire-2.jpg" width="96" alt=""><br>杀戮尖塔 2 | 多步规划 | [击败第 33 层首领，获得选牌奖励（26 秒）](#杀戮尖塔-2) | [autoSpire](https://github.com/LightEnding/autoSpire)（MIT） | 《杀戮尖塔》+ CommunicationMod | 优先接入 |
 | <img src="media/game-cases/covers/overcooked-2.jpg" width="96" alt=""><br>胡闹厨房 2 | 状态理解、变化适应、协作分工 | [2-5 关双人协作，得分 483（16 秒）](#胡闹厨房-2) | [CoChef](https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin)（MIT） | Overcooked-AI，中途换单或固定脚本搭档 | 待接入 |
 | <img src="media/game-cases/covers/dave-the-diver.jpg" width="96" alt=""><br>潜水员戴夫 | 资源管理 | [水下捕获大鱼（12 秒）](#潜水员戴夫) | [Daves the Divers](https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src)（MIT） | 待选 | 待接入 |
