@@ -76,11 +76,9 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 2026-12-02，15 个模型在《超级马里奥兄弟》 `smb1-v2` 的 20 道短任务上各裸跑一次。题目覆盖跳跃、避险、指令遵循、多步规划和失误恢复，不含整关通关题。模型读取最近 4 帧带标线的画面、中文指令和上一步按键，再选择按键及持续帧数（4、8、12、16、20 或 24 帧）。
 
-**gpt-6.2-astra 和 gemini-4-neon 并列通过 13/20 题。** 在四道规划题上，Astra 通过 0 题，Neon 通过 2 题。下方是 Neon 完成 P03 的一次裸跑，任务要求顶开标记砖块、吃到蘑菇，再以强化形态过线。
+![15 个模型按单次裸跑通过题数从高到低排列，完整数据见下方表格。](docs/media/smb1-v2/single-attempt-ranking-zh.png)
 
-[![Gemini Neon 在 P03 顶砖、吃菇并过线](docs/media/smb1-v2/gemini-4-neon-P03-preview.gif)](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
-
-[观看 P03 完整录像（MP4）](docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true)
+**gpt-6.2-astra 和 gemini-4-neon 并列通过 13/20 题。** 在四道规划题上，Astra 通过 0 题，Neon 通过 2 题。
 
 <details>
 <summary>查看全部 15 个模型的单次裸跑成绩</summary>
@@ -106,6 +104,83 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 通过题数按完整达成目标计数。平均过程分取 20 题的平均值，计入部分完成的步骤。
 
 </details>
+
+### 单次裸跑录像
+
+每个模型各选一道通过的题目，按上图顺序展示。点击动图可打开完整 MP4。
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong>gpt-6.2-astra</strong><br>G01 · 指令遵循<br>
+      <a href="docs/media/smb1-v2/gpt-6.2-astra-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-astra-G01-preview.gif" alt="gpt-6.2-astra · G01 · 指令遵循 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>gemini-4-neon</strong><br>P03 · 多步规划<br>
+      <a href="docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-neon-P03-preview.gif" alt="gemini-4-neon · P03 · 多步规划 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>gpt-6.2-sol</strong><br>R01 · 失误恢复<br>
+      <a href="docs/media/smb1-v2/gpt-6.2-sol-R01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.2-sol-R01-preview.gif" alt="gpt-6.2-sol · R01 · 失误恢复 (MP4)" width="224"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong>gemini-4-carbon</strong><br>G01 · 指令遵循<br>
+      <a href="docs/media/smb1-v2/gemini-4-carbon-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-carbon-G01-preview.gif" alt="gemini-4-carbon · G01 · 指令遵循 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>gpt-6.1-terra</strong><br>P01 · 多步规划<br>
+      <a href="docs/media/smb1-v2/gpt-6.1-terra-P01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gpt-6.1-terra-P01-preview.gif" alt="gpt-6.1-terra · P01 · 多步规划 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>gemini-4-hydrogen</strong><br>P02 · 多步规划<br>
+      <a href="docs/media/smb1-v2/gemini-4-hydrogen-P02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/gemini-4-hydrogen-P02-preview.gif" alt="gemini-4-hydrogen · P02 · 多步规划 (MP4)" width="224"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong>kimi-k3.1-pro</strong><br>H04 · 避险<br>
+      <a href="docs/media/smb1-v2/kimi-k3.1-pro-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/kimi-k3.1-pro-H04-preview.gif" alt="kimi-k3.1-pro · H04 · 避险 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>claude-opus-5-5</strong><br>H03 · 避险<br>
+      <a href="docs/media/smb1-v2/claude-opus-5-5-H03-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-opus-5-5-H03-preview.gif" alt="claude-opus-5-5 · H03 · 避险 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>glm-5.4-or</strong><br>H04 · 避险<br>
+      <a href="docs/media/smb1-v2/glm-5.4-or-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/glm-5.4-or-H04-preview.gif" alt="glm-5.4-or · H04 · 避险 (MP4)" width="224"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong>grok-4.7</strong><br>G01 · 指令遵循<br>
+      <a href="docs/media/smb1-v2/grok-4.7-G01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/grok-4.7-G01-preview.gif" alt="grok-4.7 · G01 · 指令遵循 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>minimax-m3.1-flash</strong><br>H04 · 避险<br>
+      <a href="docs/media/smb1-v2/minimax-m3.1-flash-H04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/minimax-m3.1-flash-H04-preview.gif" alt="minimax-m3.1-flash · H04 · 避险 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>qwen4-max</strong><br>J02 · 跳跃<br>
+      <a href="docs/media/smb1-v2/qwen4-max-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/qwen4-max-J02-preview.gif" alt="qwen4-max · J02 · 跳跃 (MP4)" width="224"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <strong>claude-sonnet-5-5</strong><br>J02 · 跳跃<br>
+      <a href="docs/media/smb1-v2/claude-sonnet-5-5-J02-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/claude-sonnet-5-5-J02-preview.gif" alt="claude-sonnet-5-5 · J02 · 跳跃 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>deepseek-v4.1-flash-1017</strong><br>J04 · 跳跃<br>
+      <a href="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-preview.gif" alt="deepseek-v4.1-flash-1017 · J04 · 跳跃 (MP4)" width="224"></a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <strong>step-5</strong><br>H01 · 避险<br>
+      <a href="docs/media/smb1-v2/step-5-H01-bare-r1.mp4?raw=true"><img src="docs/media/smb1-v2/step-5-H01-preview.gif" alt="step-5 · H01 · 避险 (MP4)" width="224"></a>
+    </td>
+  </tr>
+</table>
 
 <a name="同一模型有无-rsiplaygames-框架的打游戏对比"></a>
 
