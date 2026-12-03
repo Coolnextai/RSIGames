@@ -14,7 +14,7 @@ RSIGames-Play lets an agent carry a lesson from one game into the next. The lear
 
 **One framework can serve different games.** Each game supplies an adapter. Its `observe` function exposes the visible state and available actions. Its `act` function executes an action and reports what happened. Games share the runtime, episode logging and replay checks. The adapter developer defines the starting conditions and success criteria for each new task.
 
-![RSIGames-Play architecture](docs/media/rsi-framework-blue.svg)
+![RSIGames-Play architecture](docs/media/rsi-framework-en.svg)
 
 - **The gameplay layer** checks the session and state revision before acting, then reads the outcome from the game and records it.
 - **The learning layer** stores rules with their conditions and supporting evidence. Adapters that support experience hints can enable a particular version. Paired runs can switch those hints off to measure their effect on the same model.

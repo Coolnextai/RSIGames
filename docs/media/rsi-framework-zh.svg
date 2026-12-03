@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="756" viewBox="0 0 1400 756" role="img" aria-labelledby="title desc">
+<title id="title">RSIGames-Play · 自我改进的开源打游戏智能体框架</title>
+<desc id="desc">打游戏层在单局中运行，Harness 包括运行时、游戏适配器、追踪和经验提示。学习层从对局回执中提炼条件规则，冻结复测、成对评测并经维护者审核后，作为经验提示回到 Harness。学习层内的虚线回路是规划中的递归自我改进：根据评测修订 02–03 步提取与筛选规则的方法。</desc>
+<rect x="0" y="0" width="1400" height="756" rx="0" fill="#F6F7FC" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1400" height="112" rx="0" fill="#1A15AF" stroke="none" stroke-width="1.5"/>
+<text x="40" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="600" fill="#FFC71F" text-anchor="start" letter-spacing="1.5">RSIGames-Play  /  ARCHITECTURE</text>
+<text x="38" y="92" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="start">自我改进的开源打游戏智能体框架</text>
+<rect x="990" y="32" width="22" height="14" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1022" y="45" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" text-anchor="start">已实现</text>
+<rect x="990" y="72" width="22" height="14" rx="3" fill="#FFFFFF" stroke="#F2B400" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1022" y="85" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" text-anchor="start">已有脚本 · 待出结果</text>
+<rect x="1190" y="32" width="22" height="14" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1222" y="45" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" text-anchor="start">规划中</text>
+<rect x="1190" y="72" width="22" height="14" rx="3" fill="#FFC71F" stroke="none" stroke-width="1.5"/>
+<text x="1222" y="85" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" text-anchor="start">接入时编写</text>
+<text x="40" y="150" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" fill="#3F4366" text-anchor="start">打游戏层记录每一步的游戏回执；学习层从多局回执中提炼条件规则，经评测和审核后作为经验提示回到 Harness。</text>
+<rect x="40" y="172" width="1320" height="276" rx="16" fill="#FFFFFF" stroke="#DDDFF0" stroke-width="1.5"/>
+<text x="60" y="204" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" fill="#221D95" text-anchor="start">打游戏层</text>
+<text x="160" y="204" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#6E7393" text-anchor="start">单局运行 · 在线</text>
+<rect x="364" y="216" width="712" height="220" rx="12" fill="#F7F7FF" stroke="#7773D8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="410" y="206" width="300" height="22" rx="11" fill="#EEF0FF" stroke="#7773D8" stroke-width="1.2"/>
+<text x="560.0" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#221D95" text-anchor="middle">Harness  ·  模型之外的打游戏代码</text>
+<rect x="60" y="244" width="260" height="108" rx="10" fill="#EEF0FF" stroke="#7773D8" stroke-width="1.5"/>
+<text x="78" y="278" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">模型（策略）</text>
+<text x="78" y="306" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15.5" font-weight="400" fill="#474B6B" text-anchor="start">LLM 根据目标、现场</text>
+<text x="78" y="328" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15.5" font-weight="400" fill="#474B6B" text-anchor="start">和经验提示选择动作</text>
+<rect x="380" y="244" width="360" height="108" rx="10" fill="#FFFFFF" stroke="#CDCFE9" stroke-width="1.5"/>
+<text x="398" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">运行时</text>
+<text x="398" y="300" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#474B6B" text-anchor="start">持续采样，只保留最新快照</text>
+<text x="398" y="321" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#474B6B" text-anchor="start">提交前复核会话、版本、有效期</text>
+<text x="398" y="342" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="400" fill="#474B6B" text-anchor="start">先记意图，按游戏回执确认</text>
+<rect x="800" y="244" width="260" height="108" rx="10" fill="#FFF9E3" stroke="#F2B400" stroke-width="2.4"/>
+<rect x="963" y="256" width="83" height="24" rx="12" fill="#FFC71F" stroke="none" stroke-width="1.5"/>
+<text x="1004.5" y="273" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="700" fill="#14117A" text-anchor="middle">接入时编写</text>
+<text x="818" y="278" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">游戏适配器</text>
+<text x="818" y="310" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15.5" font-weight="500" fill="#14117A" text-anchor="start">observe(root)</text>
+<text x="818" y="334" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15.5" font-weight="500" fill="#14117A" text-anchor="start">act(root, intent)</text>
+<rect x="1120" y="244" width="220" height="108" rx="10" fill="#EFF0F6" stroke="#CDCFE9" stroke-width="1.5"/>
+<text x="1138" y="278" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14117A" text-anchor="start">游戏 / 模拟器</text>
+<text x="1138" y="304" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">沙盒 · MiniGrid</text>
+<text x="1138" y="324" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">你的游戏</text>
+<text x="1138" y="344" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#6E7393" text-anchor="start">原生状态与终局判定</text>
+<polyline points="323,284 377,284" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="377,284 368,279 368,289" fill="#1A15AF"/>
+<polyline points="377,316 323,316" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="323,316 332,311 332,321" fill="#1A15AF"/>
+<text x="350.0" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">决策</text>
+<text x="350.0" y="336" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">意图</text>
+<polyline points="743,284 797,284" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="797,284 788,279 788,289" fill="#1A15AF"/>
+<polyline points="797,316 743,316" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="743,316 752,311 752,321" fill="#1A15AF"/>
+<text x="770.0" y="276" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">observe</text>
+<text x="770.0" y="336" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">act</text>
+<polyline points="1063,284 1117,284" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1117,284 1108,279 1108,289" fill="#1A15AF"/>
+<polyline points="1117,316 1063,316" fill="none" stroke="#1A15AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1063,316 1072,311 1072,321" fill="#1A15AF"/>
+<text x="1090.0" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">执行</text>
+<text x="1090.0" y="336" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1A15AF" text-anchor="middle">回执</text>
+<rect x="380" y="368" width="360" height="56" rx="10" fill="#EEF0F8" stroke="#CDCFE9" stroke-width="1.5"/>
+<text x="398" y="392" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" fill="#14117A" text-anchor="start">追踪与回放</text>
+<text x="398" y="413" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">保存观察、决策与回执，可逐步回放</text>
+<polyline points="560,353 560,366" fill="none" stroke="#6E7393" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="560,366 555,357 565,357" fill="#6E7393"/>
+<rect x="800" y="368" width="260" height="56" rx="10" fill="#F2F8F6" stroke="#28736B" stroke-width="2"/>
+<text x="818" y="392" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" fill="#174E4B" text-anchor="start">经验提示</text>
+<text x="818" y="413" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#174E4B" text-anchor="start">条件匹配时并入观察</text>
+<rect x="972" y="378" width="78" height="20" rx="10" fill="#FFFFFF" stroke="#28736B" stroke-width="1.2"/>
+<text x="1011.0" y="392" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" font-weight="600" fill="#28736B" text-anchor="middle">按版本开关</text>
+<polyline points="930,366 930,355" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="930,355 925,364 935,364" fill="#28736B"/>
+<rect x="40" y="500" width="1320" height="232" rx="16" fill="#FFFFFF" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="60" y="532" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" fill="#174E4B" text-anchor="start">学习层</text>
+<text x="140" y="532" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#6E7393" text-anchor="start">跨局学习 · 离线脚本</text>
+<polyline points="440,425 440,474 50,474 50,614 58,614" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="58,614 49,609 49,619" fill="#28736B"/>
+<text x="452" y="468" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="700" fill="#174E4B" text-anchor="start">对局轨迹</text>
+<polyline points="1245,552 1245,474 930,474 930,427" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="930,427 925,436 935,436" fill="#28736B"/>
+<text x="1233" y="468" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="700" fill="#174E4B" text-anchor="end">发布经验版本</text>
+<rect x="60" y="554" width="190" height="120" rx="10" fill="#F2F8F6" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="76" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">01</text>
+<text x="76" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">收集对局</text>
+<text x="76" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">动作前现场、动作</text>
+<text x="76" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">与游戏回执</text>
+<polyline points="253,614.0 275,614.0" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="275,614.0 266,609.0 266,619.0" fill="#28736B"/>
+<rect x="278" y="554" width="190" height="120" rx="10" fill="#F2F8F6" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="294" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">02</text>
+<text x="294" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">提出规则</text>
+<text x="294" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">从失败回执中找</text>
+<text x="294" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">重复出现的条件</text>
+<polyline points="471,614.0 493,614.0" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="493,614.0 484,609.0 484,619.0" fill="#28736B"/>
+<rect x="496" y="554" width="190" height="120" rx="10" fill="#F2F8F6" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="512" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">03</text>
+<text x="512" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">反例收窄</text>
+<text x="512" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">用同动作的成功</text>
+<text x="512" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">记录收窄条件</text>
+<polyline points="689,614.0 711,614.0" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="711,614.0 702,609.0 702,619.0" fill="#28736B"/>
+<rect x="714" y="554" width="190" height="120" rx="10" fill="#F2F8F6" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="730" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">04</text>
+<text x="730" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">冻结复测</text>
+<text x="730" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">固定版本，在未见</text>
+<text x="730" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">布局上测命中/误报</text>
+<polyline points="907,614.0 929,614.0" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="929,614.0 920,609.0 920,619.0" fill="#28736B"/>
+<rect x="932" y="554" width="190" height="120" rx="10" fill="#FFFFFF" stroke="#F2B400" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1046" y="566" width="66" height="20" rx="10" fill="#FFF9E3" stroke="#F2B400" stroke-width="1.2"/>
+<text x="1079.0" y="580" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" font-weight="700" fill="#8A6500" text-anchor="middle">待出结果</text>
+<text x="948" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">05</text>
+<text x="948" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">成对评测</text>
+<text x="948" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">同起点、同预算</text>
+<text x="948" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">对照有无经验</text>
+<polyline points="1125,614.0 1147,614.0" fill="none" stroke="#28736B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1147,614.0 1138,609.0 1138,619.0" fill="#28736B"/>
+<rect x="1150" y="554" width="190" height="120" rx="10" fill="#F2F8F6" stroke="#B9D9D1" stroke-width="1.5"/>
+<text x="1166" y="582" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="14" font-weight="700" fill="#28736B" text-anchor="start">06</text>
+<text x="1166" y="610" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" fill="#174E4B" text-anchor="start">审核发布</text>
+<text x="1166" y="636" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">维护者审核证据</text>
+<text x="1166" y="657" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="400" fill="#474B6B" text-anchor="start">发布经验版本</text>
+<polyline points="1027,676 1027,704 373,704 373,677" fill="none" stroke="#7A7F99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="373,677 368,686 378,686" fill="#7A7F99"/>
+<rect x="465.0" y="690" width="470" height="28" rx="14" fill="#F4F4F8" stroke="#AEB2C6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="700" y="709" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#373C58" text-anchor="middle">RSI 回路 · 依据评测修订 02–03 的提取与筛选方法（规划中）</text>
+</svg>
