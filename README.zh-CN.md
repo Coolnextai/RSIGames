@@ -8,7 +8,7 @@
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速开始](#快速开始) · [马力欧评测 smb1-v2](#马力欧评测-smb1-v2) · [游戏参考](#游戏参考) · [接入自己的游戏](#接入自己的游戏)
+[English](README.md) · **简体中文** · [快速开始](#快速开始) · [接入自己的游戏](#接入自己的游戏) · [马力欧评测 smb1-v2](#马力欧评测-smb1-v2) · [游戏参考](#游戏参考)
 
 </div>
 
@@ -46,7 +46,7 @@ py -3.12 -m venv .venv
 
 ### 让模型玩一局
 
-在 macOS / Linux 上使用 Node.js 24+。设置 `DEEPSEEK_API_KEY` 后运行以下命令，默认模型为 `deepseek-flash`。
+在 macOS 或 Linux 上运行需要 Node.js 24+ 和 DeepSeek 密钥。默认模型为 `deepseek-flash`。
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
@@ -69,11 +69,11 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 ## 马力欧评测 smb1-v2
 
-15 个模型在 20 道公开短任务上单次最高通过 **13 题**。同样每题最多三次，gpt-6.2-astra 使用 Harness 通过 **18 题**，独立重试通过 13 题。
+15 个模型各跑 20 道公开题，单次最多通过 **13 题**。在每题最多三次的相同预算下，gpt-6.2-astra 独立重试通过 **13 题**，使用 Harness 通过 **18 题**。
 
 ### PlayBench 题集与评测方法
 
-2026-12-02 的 `smb1-v2` 在《超级马力欧兄弟》中设置了 20 道公开短任务，每项能力 4 题。每题从指定起点开始，按游戏帧记录按键和事件。
+PlayBench 是本仓库的游戏评测题集。2026-12-02 发布的 `smb1-v2` 在《超级马力欧兄弟》中测试五项能力，每项四题。每题从指定起点开始，按游戏帧记录按键和事件。
 
 | 能力与题号 | 怎样才算通过 |
 | --- | --- |
@@ -92,11 +92,11 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 </details>
 
-在仓库根目录运行 `python3 benchmarks/smb1/score.py`，即可用逐帧事件离线复算 531 次尝试（300 次单跑、65 次额外独立重试、166 次 Harness），无需 ROM 或模型密钥。重新调用模型还需补齐原运行器、模拟器版本、存档标定和模型生成参数。[复现资料的范围](benchmarks/smb1/README.md#复现资料的范围) · [完整 Benchmark 规范](benchmarks/smb1/README.md) · [20 题清单](benchmarks/smb1/cases.json) · [逐次原始记录](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
+运行 `python3 benchmarks/smb1/score.py` 可从逐帧事件离线复算 531 次尝试（300 次单跑、65 次额外独立重试、166 次 Harness），无需 ROM 或模型密钥。重新运行模型还需原运行器、模拟器版本、存档标定和模型参数。
+
+[复现范围](benchmarks/smb1/README.md#复现资料的范围) · [20 题清单](benchmarks/smb1/cases.json) · [逐次原始记录](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
 
 ### 单次裸跑成绩
-
-15 个模型各尝试 20 道公开短任务，每题一次。gpt-6.2-astra 和 gemini-4-neon 均通过 13 题，平均过程分分别为 69.2% 和 66.7%。
 
 ![15 个模型的单次裸跑通过题数和平均过程分](docs/media/smb1-v2/single-attempt-zh.svg)
 
@@ -125,7 +125,7 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 ### Harness 与独立重试对照
 
-单次成绩前五名采用相同预算，每题最多三次。与裸跑 Best-of-3 相比，Harness 让两个模型多通过题目，一个持平，两个减少。gpt-6.2-astra 从 13 题增至 18 题，其中四道新增通过题为多步规划。gpt-6.2-sol 从 16 题降至 12 题。
+单次成绩前五名参加同预算对照。与裸跑 Best-of-3 相比，使用 Harness 后两个模型多通过题目，一个持平，两个减少。Astra 多通过的五题中有四道多步规划题，Sol 少通过四题。
 
 本次 Harness 是实验专用的视觉控制循环，尚未并入 Play 运行时。框架的跨局经验收益将单独评测。[路线图](#路线图)
 
@@ -144,9 +144,9 @@ export DEEPSEEK_API_KEY='你的密钥'
 
 </details>
 
-**G02 指令遵循** · gemini-4-carbon 需要先拿到标记金币，再抵达标线。第 3 次尝试中，裸跑在第 94 帧死亡（左）。Harness 在第 220 帧取币、第 340 帧过线（右）。
+**P01 多步规划** · gpt-6.2-astra 要依次顶开标记方块、取得蘑菇、以强化形态过线。三次裸跑均在第 16 帧失败。动图并排展示首次尝试：左侧裸跑结束后定格，右侧 Harness 在第 372 帧过线。
 
-![G02 · gemini-4-carbon](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
+![Astra 的 P01 首次尝试，左侧裸跑失败，右侧 Harness 完成三步目标](docs/media/smb1-v2/gpt-6.2-astra-P01-comparison-a1.gif)
 
 [题目、判分、原始数据与录像](benchmarks/smb1/README.md)
 
@@ -163,7 +163,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   <tbody>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt="杀戮尖塔 2 封面"><br>
       <strong>杀戮尖塔 2</strong>
     </td>
     <td align="center" width="40%">
@@ -177,7 +177,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt="胡闹厨房 2 封面"><br>
       <strong>胡闹厨房 2</strong>
     </td>
     <td align="center" width="40%">
@@ -191,7 +191,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt="潜水员戴夫 封面"><br>
       <strong>潜水员戴夫</strong>
     </td>
     <td align="center" width="40%">
@@ -205,7 +205,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt="GTA V 封面"><br>
       <strong>GTA V</strong>
     </td>
     <td align="center" width="40%">
@@ -219,7 +219,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt="荒野大镖客 2 封面"><br>
       <strong>荒野大镖客 2</strong>
     </td>
     <td align="center" width="40%">
@@ -233,7 +233,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt="赛博朋克 2077 封面"><br>
       <strong>赛博朋克 2077</strong>
     </td>
     <td align="center" width="40%">
@@ -248,7 +248,7 @@ export DEEPSEEK_API_KEY='你的密钥'
   </tbody>
 </table>
 
-六款商业游戏用于实机展示，优先接入《杀戮尖塔 2》。进入评测排名的任务需能程序化复位、自动判定成功、固定版本，并可由第三方复现。[完整游戏参考](docs/games.md) · [马力欧评测](benchmarks/smb1/README.md)
+六款商业游戏用于实机展示，优先接入《杀戮尖塔 2》。进入评测排名的任务需能程序化复位、自动判定成功、固定版本，并可由第三方复现。[完整游戏参考](docs/games.md)
 
 ## 路线图
 

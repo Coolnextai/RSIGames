@@ -8,7 +8,7 @@ Agents learn from completed episodes, test lessons on unfamiliar layouts and try
 
 [![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Mario benchmark smb1-v2](#mario-benchmark-smb1-v2) · [Game references](#game-references) · [Build an adapter](#build-an-adapter)
+**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Build an adapter](#build-an-adapter) · [Mario benchmark smb1-v2](#mario-benchmark-smb1-v2) · [Game references](#game-references)
 
 </div>
 
@@ -46,7 +46,7 @@ py -3.12 -m venv .venv
 
 ### Play a live episode
 
-On macOS or Linux, install Node.js 24+ and set `DEEPSEEK_API_KEY` in your shell. The default model is `deepseek-flash`.
+On macOS or Linux, you need Node.js 24+ and a DeepSeek API key. The default model is `deepseek-flash`.
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
@@ -69,11 +69,11 @@ Formal evaluation also needs reproducible starts, verifiable success criteria an
 
 ## Mario benchmark smb1-v2
 
-Across 20 public tasks, the best single-attempt result among 15 models was **13 passes**. With up to three attempts per task, gpt-6.2-astra passed **18 with the harness** and 13 with independent retries.
+Across 20 public tasks, the best single-attempt result among 15 models was **13 passes**. With the same budget of up to three attempts per task, gpt-6.2-astra passed **13 with independent retries** and **18 with the harness**.
 
 ### PlayBench tasks and protocol
 
-On 2026-12-02, `smb1-v2` tested five skills in Super Mario Bros. across 20 public short tasks, four per skill. Each task starts from a specified position. Controller inputs and game events are recorded frame by frame.
+PlayBench is the project’s game evaluation suite. Its 2026-12-02 `smb1-v2` release tests five skills in Super Mario Bros., with four tasks per skill. Each task starts from a specified position. Controller inputs and game events are recorded frame by frame.
 
 | Skill and task IDs | What counts as a pass |
 | --- | --- |
@@ -92,11 +92,11 @@ On 2026-12-02, `smb1-v2` tested five skills in Super Mario Bros. across 20 publi
 
 </details>
 
-Run `python3 benchmarks/smb1/score.py` from the repository root to rescore 531 archived attempts from frame events: 300 single runs, 65 additional independent retries and 166 harness runs. Scoring needs no ROM or model key. Running the models again requires the original runner, emulator version, calibrated save states and model settings. [Reproduction limits](benchmarks/smb1/README.md#复现资料的范围) · [Benchmark protocol](benchmarks/smb1/README.md) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
+Run `python3 benchmarks/smb1/score.py` to rescore 531 attempts offline from frame events (300 single runs, 65 additional independent retries and 166 harness runs). Scoring needs no ROM or model key. Running the models again requires the original runner, emulator version, calibrated save states and model settings.
+
+[Reproduction limits](benchmarks/smb1/README.md#复现资料的范围) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
 
 ### Single-attempt results
-
-Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-neon both passed 13 of 20 tasks, with mean progress of 69.2% and 66.7%, respectively.
 
 ![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt-en.svg)
 
@@ -125,7 +125,7 @@ Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-n
 
 ### Harness and independent retries
 
-The top five single-attempt models had the same budget of up to three attempts per task. Compared with bare best-of-three, two passed more tasks with the harness, one tied and two passed fewer. gpt-6.2-astra went from 13 to 18, gaining four planning tasks. gpt-6.2-sol went from 16 to 12.
+The top five single-attempt models took part in the same-budget comparison. With the harness, two passed more tasks than with independent retries, one tied and two passed fewer. Four of Astra’s five additional passes were planning tasks. Sol passed four fewer tasks.
 
 The harness is the visual control loop used in this experiment. The current Play runtime does not include this loop. The framework’s cross-episode learning will be evaluated separately. [Roadmap](#roadmap)
 
@@ -144,9 +144,9 @@ The harness is the visual control loop used in this experiment. The current Play
 
 </details>
 
-**G02 instruction following** · gemini-4-carbon must collect the marked coin before crossing the line. On attempt three, the bare run ends in death at frame 94 (left). The harness collects the coin at frame 220 and crosses at frame 340 (right).
+**P01 planning** · gpt-6.2-astra must hit the marked block, collect the mushroom and cross the line powered up. All three bare runs failed at frame 16. The replay shows the first attempt on both sides. The bare run freezes when it ends (left), while the harness crosses the line at frame 372 (right).
 
-![G02 · gemini-4-carbon](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
+![Astra on P01, attempt one. The bare run fails on the left and the harness completes all three steps on the right.](docs/media/smb1-v2/gpt-6.2-astra-P01-comparison-a1.gif)
 
 [Tasks, scoring, raw records and replays](benchmarks/smb1/README.md)
 
@@ -163,7 +163,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   <tbody>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/slay-the-spire-2.jpg" width="144" alt="Slay the Spire 2 cover"><br>
       <strong>Slay the Spire 2</strong>
     </td>
     <td align="center" width="40%">
@@ -177,7 +177,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/overcooked-2.jpg" width="144" alt="Overcooked! 2 cover"><br>
       <strong>Overcooked! 2</strong>
     </td>
     <td align="center" width="40%">
@@ -191,7 +191,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/dave-the-diver.jpg" width="144" alt="Dave the Diver cover"><br>
       <strong>Dave the Diver</strong>
     </td>
     <td align="center" width="40%">
@@ -205,7 +205,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/gta-v.jpg" width="144" alt="GTA V cover"><br>
       <strong>GTA V</strong>
     </td>
     <td align="center" width="40%">
@@ -219,7 +219,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/rdr2.jpg" width="144" alt="Red Dead Redemption 2 cover"><br>
       <strong>Red Dead Redemption 2</strong>
     </td>
     <td align="center" width="40%">
@@ -233,7 +233,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tr>
   <tr>
     <td align="center" width="24%">
-      <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt=""><br>
+      <img src="docs/media/game-cases/covers/cyberpunk-2077.jpg" width="144" alt="Cyberpunk 2077 cover"><br>
       <strong>Cyberpunk 2077</strong>
     </td>
     <td align="center" width="40%">
@@ -248,7 +248,7 @@ The GIFs preview successful runs. The last column links to each candidate contro
   </tbody>
 </table>
 
-These six commercial games are showcases. Slay the Spire 2 is the first planned adapter. Ranked tasks require programmable resets, automatic success checks, pinned versions and independent reproduction. [Full game reference](docs/games.md) · [Mario benchmark](benchmarks/smb1/README.md)
+These six commercial games are showcases. Slay the Spire 2 is the first planned adapter. Ranked tasks require programmable resets, automatic success checks, pinned versions and independent reproduction. [Full game reference](docs/games.md)
 
 ## Roadmap
 
