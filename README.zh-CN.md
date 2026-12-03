@@ -206,11 +206,15 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 **gpt-6.2-astra · P03 多步规划 · 第 2 次尝试**
 
+顶开标记方块，吃到蘑菇，以强化形态抵达标线。
+
 ![P03 第 2 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
 
 完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
 
 **gemini-4-neon · R04 失误恢复 · 第 3 次尝试**
+
+起步时助跑速度不足，用一条命越过标线。
 
 ![R04 第 3 次尝试，左侧裸跑通过，右侧 Harness 失败](docs/media/smb1-v2/gemini-4-neon-R04-comparison-a3.gif)
 
@@ -218,17 +222,23 @@ GAMEAGENT_ROOT="$world" .venv/bin/python run.py --adapter sandbox
 
 **gpt-6.2-sol · P02 多步规划 · 第 2 次尝试**
 
+顶开标记方块，吃到蘑菇，以强化形态抵达标线。
+
 ![P02 第 2 次尝试，左侧裸跑通过，右侧 Harness 耗尽帧预算](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
 
 完整 MP4　[左 · 裸跑（通过）](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [右 · Harness（耗尽帧预算）](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
 
 **gemini-4-carbon · G02 指令遵循 · 第 3 次尝试**
 
+先拿到标记金币，再抵达标线。
+
 ![G02 第 3 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
 
 完整 MP4　[左 · 裸跑（失败）](docs/media/smb1-v2/gemini-4-carbon-G02-bare-bo3-a3.mp4?raw=true) · [右 · Harness（通过）](docs/media/smb1-v2/gemini-4-carbon-G02-harness-a3.mp4?raw=true)
 
 **gpt-6.1-terra · H02 避险 · 第 1 次尝试**
+
+无伤越过近处的敌人，抵达标线。
 
 ![H02 第 1 次尝试，左侧裸跑失败，右侧 Harness 通过](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
 

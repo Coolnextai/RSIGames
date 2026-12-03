@@ -208,11 +208,15 @@ Each model is shown on a task with different outcomes across the two conditions.
 
 **gpt-6.2-astra · P03 Planning · attempt 2**
 
+Hit the marked block, collect the mushroom and reach the line powered up.
+
 ![P03, attempt 2. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gpt-6.2-astra-P03-comparison-a2.gif)
 
 Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4?raw=true)
 
 **gemini-4-neon · R04 Recovery · attempt 3**
+
+Recover from a slow start and cross the line without losing a life.
 
 ![R04, attempt 3. Bare on the left (passed), Harness on the right (failed).](docs/media/smb1-v2/gemini-4-neon-R04-comparison-a3.gif)
 
@@ -220,17 +224,23 @@ Full MP4 · [Left · Bare (passed)](docs/media/smb1-v2/gemini-4-neon-R04-bare-bo
 
 **gpt-6.2-sol · P02 Planning · attempt 2**
 
+Hit the marked block, collect the mushroom and reach the line powered up.
+
 ![P02, attempt 2. Bare on the left (passed), Harness on the right (frame budget exhausted).](docs/media/smb1-v2/gpt-6.2-sol-P02-comparison-a2.gif)
 
 Full MP4 · [Left · Bare (passed)](docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4?raw=true) · [Right · Harness (frame budget exhausted)](docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4?raw=true)
 
 **gemini-4-carbon · G02 Instruction following · attempt 3**
 
+Collect the marked coin before reaching the line.
+
 ![G02, attempt 3. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gemini-4-carbon-G02-comparison-a3.gif)
 
 Full MP4 · [Left · Bare (failed)](docs/media/smb1-v2/gemini-4-carbon-G02-bare-bo3-a3.mp4?raw=true) · [Right · Harness (passed)](docs/media/smb1-v2/gemini-4-carbon-G02-harness-a3.mp4?raw=true)
 
 **gpt-6.1-terra · H02 Hazard avoidance · attempt 1**
+
+Get past the nearby enemy and reach the line without taking damage.
 
 ![H02, attempt 1. Bare on the left (failed), Harness on the right (passed).](docs/media/smb1-v2/gpt-6.1-terra-H02-comparison-a1.gif)
 
