@@ -68,22 +68,11 @@ For evaluation, define reproducible starts, a verifiable success criterion, and 
 
 ## Mario benchmark smb1-v2
 
-Fifteen models each played 20 public tasks once. The highest single-attempt result was **13 tasks out of 20**. With up to three attempts per task, gpt-6.2-astra solved **18** with the harness versus 13 with independent retries, gaining all four planning tasks. gpt-6.2-sol dropped from 16 to 12.
+### Single-attempt results
 
-![Tasks passed by the top five models](docs/media/smb1-v2/top5.svg)
+Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-neon both passed 13 of 20 tasks, with mean progress of 69.2% and 66.7%, respectively. Progress includes partial credit.
 
-<details>
-<summary>Top five at the same attempt limit</summary>
-
-| Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
-| --- | ---: | ---: | ---: | ---: |
-| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
-| gemini-4-neon | 13/20 | 18/20 | 16/20 | -2 |
-| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | -4 |
-| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
-| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
-
-</details>
+![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt.svg)
 
 <details>
 <summary>All 15 single-attempt results</summary>
@@ -105,6 +94,23 @@ Fifteen models each played 20 public tasks once. The highest single-attempt resu
 | claude-sonnet-5-5 | 4/20 | 20.0% |
 | deepseek-v4.1-flash-1017 | 1/20 | 5.0% |
 | step-5 | 1/20 | 5.0% |
+
+</details>
+
+### Where the harness matched or improved on bare retries
+
+The top five single-attempt models ran the retry comparison. With up to three attempts per task, two passed more tasks with the harness than with bare best-of-three, and one tied. Four of gpt-6.2-astra’s five additional passes were planning tasks. [Results for all five models](benchmarks/smb1/README.md#结果)
+
+![At the same retry limit, Astra gained five tasks, Carbon gained one, and Terra tied](docs/media/smb1-v2/harness-matches-or-beats-bare.svg)
+
+<details>
+<summary>Scores for the three selected models</summary>
+
+| Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
+| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
 </details>
 

@@ -41,7 +41,7 @@ python3 -m unittest discover -s benchmarks/smb1 -v
 
 ## 结果
 
-![15 个模型的单次通过数](../../docs/media/smb1-v2/single-attempt.svg)
+![15 个模型的单次通过题数和平均过程分](../../docs/media/smb1-v2/single-attempt.svg)
 
 | 模型 ID | 通过 / 20 | 平均过程分 |
 | --- | ---: | ---: |

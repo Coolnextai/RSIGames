@@ -68,22 +68,11 @@ py -3.12 -m venv .venv
 
 ## 马力欧评测 smb1-v2
 
-15 个模型各尝试 20 道公开短任务，单次裸跑最高为 **13/20**。同样最多尝试三次，gpt-6.2-astra 从独立重试的 13 题提高到 Harness 的 **18 题**，其中 4 道增益来自多步规划。gpt-6.2-sol 则从 16 题降到 12 题。
+### 单次裸跑成绩
 
-![前五名模型通过题数](docs/media/smb1-v2/top5.svg)
+15 个模型各尝试 20 道公开短任务，每题一次。gpt-6.2-astra 和 gemini-4-neon 均通过 13 题，平均过程分分别为 69.2% 和 66.7%。过程分也计入部分完成的步骤。
 
-<details>
-<summary>Top 5 同预算对照</summary>
-
-| 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
-| --- | ---: | ---: | ---: | ---: |
-| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
-| gemini-4-neon | 13/20 | 18/20 | 16/20 | -2 |
-| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | -4 |
-| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
-| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
-
-</details>
+![15 个模型的单次裸跑通过题数和平均过程分](docs/media/smb1-v2/single-attempt.svg)
 
 <details>
 <summary>全部 15 个模型的单次成绩</summary>
@@ -105,6 +94,23 @@ py -3.12 -m venv .venv
 | claude-sonnet-5-5 | 4/20 | 20.0% |
 | deepseek-v4.1-flash-1017 | 1/20 | 5.0% |
 | step-5 | 1/20 | 5.0% |
+
+</details>
+
+### Harness 持平或提升的同预算对照
+
+单次成绩前五名参加了重试对照。按每题最多三次的通过题数筛选，Harness 超过裸跑 Best-of-3 的有 2 个，持平的有 1 个。gpt-6.2-astra 多通过 5 题，其中 4 道是多步规划题。[全部 5 个模型的对照结果](benchmarks/smb1/README.md#结果)
+
+![同预算下，Astra 多通过 5 题，Carbon 多通过 1 题，Terra 持平](docs/media/smb1-v2/harness-matches-or-beats-bare.svg)
+
+<details>
+<summary>查看这 3 个模型的同预算成绩</summary>
+
+| 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
+| gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
 
 </details>
 
