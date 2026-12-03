@@ -2,7 +2,7 @@
 
 2026-12-02，15 个模型在相同的 20 道公开短任务上各跑一次。单次最高为 13/20。前五名另做同预算对照，Harness 相对独立重试的变化在 −4 到 +5 题之间。这里保存 300 次单次裸跑、65 次额外独立重试和 166 次 Harness 尝试。每次都有逐帧输入、事件和录像。
 
-本目录整合了 RSIGames-PlayBench 的马力欧题集和 Play 的 v2 实测记录。v1 提案包含 24 题、标准集与留出集；本次 v2 实测只覆盖 J、H、G、P、R 五组公开题。后续 v3 计划新建封存场景，采用每题五局、基线策略和由评测方回放手柄输入的核验方式。[PlayBench v1 原规范](archive/smb1-v1.md) · [历史回放协议](replay-protocol.md)
+本目录整合了 RSIGames-PlayBench 的马力欧题集和 Play 的 v2 实测记录。v1 提案包含 24 题，分标准集和留出集。v2 实测覆盖 J、H、G、P、R 五组公开题。跳跃题在目标区连续着地的门槛也从 v1 的 8 帧改为 v2 的 4 帧。后续 v3 计划新建封存场景，采用每题五局、基线策略和由评测方回放手柄输入的核验方式。[PlayBench v1 原规范](archive/smb1-v1.md) · [历史回放协议](replay-protocol.md)
 
 ## 离线复核
 
@@ -73,7 +73,7 @@ python3 -m unittest discover -s benchmarks/smb1 -v
 
 ## 结果
 
-![15 个模型的单次通过题数和平均过程分](../../docs/media/smb1-v2/single-attempt.svg)
+![15 个模型的单次通过题数和平均过程分](../../docs/media/smb1-v2/single-attempt-zh.svg)
 
 | 模型 ID | 通过 / 20 | 平均过程分 |
 | --- | ---: | ---: |
@@ -93,7 +93,7 @@ python3 -m unittest discover -s benchmarks/smb1 -v
 | deepseek-v4.1-flash-1017 | 1 | 5.0% |
 | step-5 | 1 | 5.0% |
 
-![五个模型在三种条件下的通过数](../../docs/media/smb1-v2/top5.svg)
+![五个模型在三种条件下的通过数](../../docs/media/smb1-v2/top5-zh.svg)
 
 | 模型 ID | 单次 | 独立重试 | Harness | 通过数差值 |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,9 +114,9 @@ python3 benchmarks/smb1/charts.py
 
 ## 完整录像
 
-完整录像包 `smb1-v2-recordings.zip` 随本地交付提供。解压后用索引中的 `video` 在 `smb1-v2-recordings/` 下查找，如 `harness/gpt-6.2-astra/P03-2.mp4`。独立重试的第 1 次与单跑共享录像。索引包含所有失败局和预算耗尽局。[531 段录像索引](results/2026-12-02/recordings.csv) · [录像包 SHA-256](results/2026-12-02/recordings.sha256)
+[下载全部 531 次尝试的录像包](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/smb1-v2-recordings.zip)。解压后用索引中的 `video` 在 `smb1-v2-recordings/` 下查找，如 `harness/gpt-6.2-astra/P03-2.mp4`。独立重试的第 1 次与单跑共享录像。索引包含所有失败局和预算耗尽局。[531 段录像索引](results/2026-12-02/recordings.csv) · [录像包 SHA-256](results/2026-12-02/recordings.sha256)
 
-下方已公开的精选片段链接到 Play 固定提交中的视频。
+下方列出 15 段单次裸跑录像，以及 5 组同预算对照的 10 段录像。[查看录像发布页](https://github.com/Coolnextai/RSIGames-Play/releases/tag/media-v1)
 
 ### 单次裸跑精选
 
@@ -126,101 +126,101 @@ python3 benchmarks/smb1/charts.py
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.2-astra</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-astra-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.2-astra-G01-preview.gif" alt="gpt-6.2-astra · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-astra-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.2-astra-G01-preview.gif" alt="gpt-6.2-astra · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
       G01 · 指令遵循<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-astra-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-astra-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-neon</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-neon-P03-preview.gif" alt="gemini-4-neon · P03 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-neon-P03-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-neon-P03-preview.gif" alt="gemini-4-neon · P03 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
       P03 · 多步规划<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-neon-P03-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-neon-P03-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.2-sol</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-sol-R01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.2-sol-R01-preview.gif" alt="gpt-6.2-sol · R01 · 用一条命越过标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-sol-R01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.2-sol-R01-preview.gif" alt="gpt-6.2-sol · R01 · 用一条命越过标线。 本局通过。" width="224"></a><br>
       R01 · 失误恢复<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-sol-R01-bare-r1.mp4">用一条命越过标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-sol-R01-bare-r1.mp4">用一条命越过标线。本局通过。</a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-carbon</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-carbon-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-carbon-G01-preview.gif" alt="gemini-4-carbon · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-carbon-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-carbon-G01-preview.gif" alt="gemini-4-carbon · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
       G01 · 指令遵循<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-carbon-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-carbon-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gpt-6.1-terra</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.1-terra-P01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.1-terra-P01-preview.gif" alt="gpt-6.1-terra · P01 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.1-terra-P01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gpt-6.1-terra-P01-preview.gif" alt="gpt-6.1-terra · P01 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
       P01 · 多步规划<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.1-terra-P01-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.1-terra-P01-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>gemini-4-hydrogen</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-hydrogen-P02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-hydrogen-P02-preview.gif" alt="gemini-4-hydrogen · P02 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-hydrogen-P02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/gemini-4-hydrogen-P02-preview.gif" alt="gemini-4-hydrogen · P02 · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。 本局通过。" width="224"></a><br>
       P02 · 多步规划<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-hydrogen-P02-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-hydrogen-P02-bare-r1.mp4">顶开标记方块，吃到蘑菇，以强化形态抵达标线。本局通过。</a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>kimi-k3.1-pro</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/kimi-k3.1-pro-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/kimi-k3.1-pro-H04-preview.gif" alt="kimi-k3.1-pro · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/kimi-k3.1-pro-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/kimi-k3.1-pro-H04-preview.gif" alt="kimi-k3.1-pro · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
       H04 · 避险<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/kimi-k3.1-pro-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/kimi-k3.1-pro-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>claude-opus-5-5</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/claude-opus-5-5-H03-bare-r1.mp4"><img src="../../docs/media/smb1-v2/claude-opus-5-5-H03-preview.gif" alt="claude-opus-5-5 · H03 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/claude-opus-5-5-H03-bare-r1.mp4"><img src="../../docs/media/smb1-v2/claude-opus-5-5-H03-preview.gif" alt="claude-opus-5-5 · H03 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
       H03 · 避险<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/claude-opus-5-5-H03-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/claude-opus-5-5-H03-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>glm-5.4-or</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/glm-5.4-or-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/glm-5.4-or-H04-preview.gif" alt="glm-5.4-or · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/glm-5.4-or-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/glm-5.4-or-H04-preview.gif" alt="glm-5.4-or · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
       H04 · 避险<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/glm-5.4-or-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/glm-5.4-or-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>grok-4.7</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/grok-4.7-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/grok-4.7-G01-preview.gif" alt="grok-4.7 · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/grok-4.7-G01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/grok-4.7-G01-preview.gif" alt="grok-4.7 · G01 · 绕开标记金币，抵达标线。 本局通过。" width="224"></a><br>
       G01 · 指令遵循<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/grok-4.7-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/grok-4.7-G01-bare-r1.mp4">绕开标记金币，抵达标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>minimax-m3.1-flash</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/minimax-m3.1-flash-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/minimax-m3.1-flash-H04-preview.gif" alt="minimax-m3.1-flash · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/minimax-m3.1-flash-H04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/minimax-m3.1-flash-H04-preview.gif" alt="minimax-m3.1-flash · H04 · 无伤穿过敌群，抵达敌群后的标线。 本局通过。" width="224"></a><br>
       H04 · 避险<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/minimax-m3.1-flash-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/minimax-m3.1-flash-H04-bare-r1.mp4">无伤穿过敌群，抵达敌群后的标线。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>qwen4-max</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/qwen4-max-J02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/qwen4-max-J02-preview.gif" alt="qwen4-max · J02 · 跳过缺口，在对岸的标记区域站稳。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/qwen4-max-J02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/qwen4-max-J02-preview.gif" alt="qwen4-max · J02 · 跳过缺口，在对岸的标记区域站稳。 本局通过。" width="224"></a><br>
       J02 · 跳跃<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/qwen4-max-J02-bare-r1.mp4">跳过缺口，在对岸的标记区域站稳。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/qwen4-max-J02-bare-r1.mp4">跳过缺口，在对岸的标记区域站稳。本局通过。</a>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
       <strong>claude-sonnet-5-5</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/claude-sonnet-5-5-J02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/claude-sonnet-5-5-J02-preview.gif" alt="claude-sonnet-5-5 · J02 · 跳过缺口，在对岸的标记区域站稳。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/claude-sonnet-5-5-J02-bare-r1.mp4"><img src="../../docs/media/smb1-v2/claude-sonnet-5-5-J02-preview.gif" alt="claude-sonnet-5-5 · J02 · 跳过缺口，在对岸的标记区域站稳。 本局通过。" width="224"></a><br>
       J02 · 跳跃<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/claude-sonnet-5-5-J02-bare-r1.mp4">跳过缺口，在对岸的标记区域站稳。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/claude-sonnet-5-5-J02-bare-r1.mp4">跳过缺口，在对岸的标记区域站稳。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>deepseek-v4.1-flash-1017</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-preview.gif" alt="deepseek-v4.1-flash-1017 · J04 · 跳上标记平台并站稳。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/deepseek-v4.1-flash-1017-J04-bare-r1.mp4"><img src="../../docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-preview.gif" alt="deepseek-v4.1-flash-1017 · J04 · 跳上标记平台并站稳。 本局通过。" width="224"></a><br>
       J04 · 跳跃<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/deepseek-v4.1-flash-1017-J04-bare-r1.mp4">跳上标记平台并站稳。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/deepseek-v4.1-flash-1017-J04-bare-r1.mp4">跳上标记平台并站稳。本局通过。</a>
     </td>
     <td width="33%" align="center" valign="top">
       <strong>step-5</strong><br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/step-5-H01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/step-5-H01-preview.gif" alt="step-5 · H01 · 无伤越过敌人，抵达标线。 本局通过。" width="224"></a><br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/step-5-H01-bare-r1.mp4"><img src="../../docs/media/smb1-v2/step-5-H01-preview.gif" alt="step-5 · H01 · 无伤越过敌人，抵达标线。 本局通过。" width="224"></a><br>
       H01 · 避险<br>
-      <a href="https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/step-5-H01-bare-r1.mp4">无伤越过敌人，抵达标线。本局通过。</a>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/step-5-H01-bare-r1.mp4">无伤越过敌人，抵达标线。本局通过。</a>
     </td>
   </tr>
 </table>
@@ -235,7 +235,7 @@ python3 benchmarks/smb1/charts.py
 
 **P03 多步规划 · 第 2 次尝试** · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。
 
-完整 MP4　[左 · 裸跑（失败）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-astra-P03-bare-bo3-a2.mp4) · [右 · Harness（通过）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-astra-P03-harness-a2.mp4)
+完整 MP4　[左 · 裸跑（失败）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-astra-P03-bare-bo3-a2.mp4) · [右 · Harness（通过）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-astra-P03-harness-a2.mp4)
 
 **gemini-4-neon**
 
@@ -243,7 +243,7 @@ python3 benchmarks/smb1/charts.py
 
 **R04 失误恢复 · 第 3 次尝试** · 起步时助跑速度不足，用一条命越过标线。
 
-完整 MP4　[左 · 裸跑（通过）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-neon-R04-bare-bo3-a3.mp4) · [右 · Harness（失败）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-neon-R04-harness-a3.mp4)
+完整 MP4　[左 · 裸跑（通过）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-neon-R04-bare-bo3-a3.mp4) · [右 · Harness（失败）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-neon-R04-harness-a3.mp4)
 
 **gpt-6.2-sol**
 
@@ -251,7 +251,7 @@ python3 benchmarks/smb1/charts.py
 
 **P02 多步规划 · 第 2 次尝试** · 顶开标记方块，吃到蘑菇，以强化形态抵达标线。
 
-完整 MP4　[左 · 裸跑（通过）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-sol-P02-bare-bo3-a2.mp4) · [右 · Harness（耗尽帧预算）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.2-sol-P02-harness-a2.mp4)
+完整 MP4　[左 · 裸跑（通过）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-sol-P02-bare-bo3-a2.mp4) · [右 · Harness（耗尽帧预算）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.2-sol-P02-harness-a2.mp4)
 
 **gemini-4-carbon**
 
@@ -259,7 +259,7 @@ python3 benchmarks/smb1/charts.py
 
 **G02 指令遵循 · 第 3 次尝试** · 先拿到标记金币，再抵达标线。
 
-完整 MP4　[左 · 裸跑（失败）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-carbon-G02-bare-bo3-a3.mp4) · [右 · Harness（通过）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gemini-4-carbon-G02-harness-a3.mp4)
+完整 MP4　[左 · 裸跑（失败）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-carbon-G02-bare-bo3-a3.mp4) · [右 · Harness（通过）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gemini-4-carbon-G02-harness-a3.mp4)
 
 **gpt-6.1-terra**
 
@@ -267,4 +267,4 @@ python3 benchmarks/smb1/charts.py
 
 **H02 避险 · 第 1 次尝试** · 无伤越过近处的敌人，抵达标线。
 
-完整 MP4　[左 · 裸跑（失败）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.1-terra-H02-bare-bo3-a1.mp4) · [右 · Harness（通过）](https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/8e0a070c1d0ed12f9680ecf32196c26b1ca5a62d/docs/media/smb1-v2/gpt-6.1-terra-H02-harness-a1.mp4)
+完整 MP4　[左 · 裸跑（失败）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.1-terra-H02-bare-bo3-a1.mp4) · [右 · Harness（通过）](https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gpt-6.1-terra-H02-harness-a1.mp4)

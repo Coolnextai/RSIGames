@@ -29,7 +29,7 @@ python3.12 -m venv .venv
 .venv/bin/python benchmarks/replay.py
 ```
 
-`Verified 62 episodes, 1050 native steps.`
+The last line of a successful replay reads `Verified 62 episodes, 1050 native steps.`
 
 <details>
 <summary>Windows PowerShell</summary>
@@ -50,6 +50,7 @@ On macOS or Linux, install Node.js 24+ and set `DEEPSEEK_API_KEY` in your shell.
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
+export DEEPSEEK_API_KEY='your-api-key'
 .venv/bin/python run.py --adapter sandbox --fresh
 ```
 
@@ -64,9 +65,11 @@ Create `adapters/<name>.py` and implement two functions. The sandbox shows the c
 | `observe(root)` | Return the goal, visible state and available actions, together with session identity, state version and snapshot expiry. |
 | `act(root, intent)` | Recheck that the intent is current, deduplicate its ID, submit the action and read back the actual game outcome. |
 
-For evaluation, define reproducible starts, a verifiable success criterion, and holdout tasks. Each new game needs rules tied to its own observations and outcomes.
+Formal evaluation also needs reproducible starts, verifiable success criteria and independent held-out tasks. [Define tasks for a new game](docs/adapters.md#为新游戏定义训练任务)
 
 ## Mario benchmark smb1-v2
+
+Across 20 public tasks, the best single-attempt result among 15 models was **13 passes**. With up to three attempts per task, gpt-6.2-astra passed **18 with the harness** and 13 with independent retries.
 
 ### PlayBench tasks and protocol
 
@@ -80,17 +83,22 @@ On 2026-12-02, `smb1-v2` tested five skills in Super Mario Bros. across 20 publi
 | Planning · P01–P04 | Hit the marked block, collect its mushroom, then cross the line powered up. |
 | Recovery · R01–R04 | Cross the line in one life from either a normal approach or a recoverable mistake. |
 
+<details>
+<summary>Observations, actions and scoring</summary>
+
 **What can the model do?** It sees the last four annotated frames, the Chinese instruction and its previous input. It selects a button combination to hold for 4, 8, 12, 16, 20 or 24 frames. Bare retries and the harness share the same observations, controls and three-attempt limit. The harness adds visual subgoals, stall checks and reflection on failure frames.
 
-**How is a run scored?** A pass requires the full objective. Mean progress gives each of the 20 tasks equal weight and credits intermediate steps. On G02, collecting the coin earns 0.5 and crossing the line afterwards earns 1.
+**How is a run scored?** A pass requires the full objective. Mean progress gives each of the 20 tasks equal weight and credits intermediate steps. On G02, collecting the coin earns 0.5. Crossing the line afterwards brings the total to 1.
 
-From the repository root, run `python3 benchmarks/smb1/score.py` to rescore all 531 archived attempts offline without a ROM or model key. [Benchmark protocol](benchmarks/smb1/README.md) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
+</details>
+
+Run `python3 benchmarks/smb1/score.py` from the repository root to rescore 531 archived attempts from frame events: 300 single runs, 65 additional independent retries and 166 harness runs. Scoring needs no ROM or model key. Running the models again requires the original runner, emulator version, calibrated save states and model settings. [Reproduction limits](benchmarks/smb1/README.md#复现资料的范围) · [Benchmark protocol](benchmarks/smb1/README.md) · [20-task manifest](benchmarks/smb1/cases.json) · [Per-attempt records](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
 
 ### Single-attempt results
 
 Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-neon both passed 13 of 20 tasks, with mean progress of 69.2% and 66.7%, respectively.
 
-![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt.svg)
+![Tasks passed and mean progress for all 15 models on a single attempt](docs/media/smb1-v2/single-attempt-en.svg)
 
 <details>
 <summary>All 15 single-attempt results</summary>
@@ -115,19 +123,24 @@ Each of the 15 models tried every public task once. gpt-6.2-astra and gemini-4-n
 
 </details>
 
-### Models that passed more tasks with the harness
+### Harness and independent retries
 
-The top five single-attempt models ran the retry comparison. With up to three attempts per task, two passed more tasks with the harness than with bare best-of-three. gpt-6.2-astra went from 13 to 18 and gemini-4-carbon from 16 to 17. [Results for all five models](benchmarks/smb1/README.md#结果)
+The top five single-attempt models had the same budget of up to three attempts per task. Compared with bare best-of-three, two passed more tasks with the harness, one tied and two passed fewer. gpt-6.2-astra went from 13 to 18, gaining four planning tasks. gpt-6.2-sol went from 16 to 12.
 
-![At the same retry limit, Astra gained five tasks and Carbon gained one](docs/media/smb1-v2/harness-beats-bare.svg)
+The harness is the visual control loop used in this experiment. The current Play runtime does not include this loop. The framework’s cross-episode learning will be evaluated separately. [Roadmap](#roadmap)
+
+![Tasks passed by all five models on a single attempt, independent retries and the harness](docs/media/smb1-v2/top5-en.svg)
 
 <details>
-<summary>Scores for the two selected models</summary>
+<summary>Same-budget results for all five models</summary>
 
-| Model | Bare@1 | Bare Best-of-3 | Harness (up to 3) | Harness vs. Best-of-3 |
+| Model | Bare@1 | Bare best-of-3 | Harness (up to 3) | Harness minus bare best-of-3 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
+| gemini-4-neon | 13/20 | 18/20 | 16/20 | −2 |
+| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | −4 |
 
 </details>
 
@@ -139,7 +152,7 @@ The top five single-attempt models ran the retry comparison. With up to three at
 
 ## Game references
 
-The GIFs show successful runs. The last column links to a candidate control interface and reports what happened in the success and failure recordings. Times are clip lengths.
+The GIFs preview successful runs. The last column links to each candidate control interface and both recordings, with their outcomes and clip lengths.
 
 <table width="100%">
   <thead><tr>
@@ -158,8 +171,8 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
-      Success · Floor 33 boss defeated. Card reward shown (26 s).<br>
-      Failure · Defeated on floor 48 (28 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">Success</a> · Floor 33 boss defeated. Card reward shown (26 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33-failure.mp4">Failure</a> · Defeated on floor 48 (28 s).
     </td>
   </tr>
   <tr>
@@ -172,8 +185,8 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
-      Success · Two chefs scored 483 on level 2-5 (16 s).<br>
-      Failure · Kitchen fire on 2-5. Score −65 (16 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">Success</a> · Two chefs scored 483 on level 2-5 (16 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4">Failure</a> · Kitchen fire on 2-5. Score −65 (16 s).
     </td>
   </tr>
   <tr>
@@ -186,8 +199,8 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
-      Success · Caught a large fish (12 s).<br>
-      Failure · Ran out of oxygen during the dive (24 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">Success</a> · Caught a large fish (12 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing-failure.mp4">Failure</a> · Ran out of oxygen during the dive (24 s).
     </td>
   </tr>
   <tr>
@@ -200,8 +213,8 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
-      Success · Crystal Maze mission passed (43 s).<br>
-      Failure · Character died on the same mission (39 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">Success</a> · Crystal Maze mission passed (43 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze-failure.mp4">Failure</a> · Character died on the same mission (39 s).
     </td>
   </tr>
   <tr>
@@ -214,8 +227,8 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
-      Success · Jumped from the ridge onto the moving train (30 s).<br>
-      Failure · Missed the train from the same ridge (28 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">Success</a> · Jumped from the ridge onto the moving train (30 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump-failure.mp4">Failure</a> · Missed the train from the same ridge (28 s).
     </td>
   </tr>
   <tr>
@@ -228,21 +241,19 @@ The GIFs show successful runs. The last column links to a candidate control inte
     </td>
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
-      Success · Reached Lizzie’s Bar on foot after leaving the car (43 s).<br>
-      Failure · Crashed and died en route by car (30 s).
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">Success</a> · Reached Lizzie’s Bar on foot after leaving the car (43 s).<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar-failure.mp4">Failure</a> · Crashed and died en route by car (30 s).
     </td>
   </tr>
   </tbody>
 </table>
 
-Slay the Spire 2 is the first adapter planned among these six commercial games. For the 20 Super Mario Bros. tasks and frame-level records, see the [smb1-v2 benchmark](benchmarks/smb1/README.md).
-
-Ranked tasks need a programmable reset, machine-readable success, a pinned version and independent reproduction. Commercial demonstrations have their own track. [Full game reference](docs/games.md)
+These six commercial games are showcases. Slay the Spire 2 is the first planned adapter. Ranked tasks require programmable resets, automatic success checks, pinned versions and independent reproduction. [Full game reference](docs/games.md) · [Mario benchmark](benchmarks/smb1/README.md)
 
 ## Roadmap
 
 - **Framework** · Measure the effect of reviewed experience on fresh layouts, including regressions.
-- **Evaluation** · Build fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3. Full levels and a real-time track follow.
+- **Evaluation** · Publish the SMB1 runner and save-state calibration first, then add fresh held-out scenes, baseline anchors, five runs per task, clustered intervals and controller replay verification for v3. Full levels and a real-time track follow.
 - **Games** · Start with Slay the Spire 2, then add sustained actions and progress receipts for real-time games.
 
 ## Contributing

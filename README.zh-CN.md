@@ -29,7 +29,7 @@ python3.12 -m venv .venv
 .venv/bin/python benchmarks/replay.py
 ```
 
-`Verified 62 episodes, 1050 native steps.`
+全部回放通过后，最后一行应为 `Verified 62 episodes, 1050 native steps.`。
 
 <details>
 <summary>Windows PowerShell</summary>
@@ -50,6 +50,7 @@ py -3.12 -m venv .venv
 
 ```sh
 (cd runtime && npm ci --ignore-scripts --no-audit --no-fund)
+export DEEPSEEK_API_KEY='你的密钥'
 .venv/bin/python run.py --adapter sandbox --fresh
 ```
 
@@ -64,9 +65,11 @@ py -3.12 -m venv .venv
 | `observe(root)` | 返回当前目标、玩家可见的信息和可选动作，附上游戏会话、状态版本和快照有效期。 |
 | `act(root, intent)` | 执行前复核会话和版本，按意图 ID 去重，再从游戏读取实际结果。 |
 
-为评测准备可重复的起点、可核验的成功判据和独立的留出任务。学习规则应以该游戏可观察的状态和结果为依据。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
+正式评测还需可重复的起点、可核验的成功判据和独立留出任务。[为新游戏定义训练任务](docs/adapters.md#为新游戏定义训练任务)
 
 ## 马力欧评测 smb1-v2
+
+15 个模型在 20 道公开短任务上单次最高通过 **13 题**。同样每题最多三次，gpt-6.2-astra 使用 Harness 通过 **18 题**，独立重试通过 13 题。
 
 ### PlayBench 题集与评测方法
 
@@ -80,17 +83,22 @@ py -3.12 -m venv .venv
 | 多步规划 P01–P04 | 依次顶开标记方块、取得蘑菇、以强化形态过线。 |
 | 失误恢复 R01–R04 | 从正常接近或已出现失误的起点出发，用一条命过线。 |
 
+<details>
+<summary>观察、动作与计分方式</summary>
+
 **模型怎样操作？** 每次决策只看最近 4 帧带标线的画面、本题中文指令和上一步按键，再选一种按键组合，持续 4、8、12、16、20 或 24 帧。独立重试和 Harness 都最多尝试三次，看到的画面、可用的按键和时长相同。Harness 加入视觉子目标、卡顿自检和失败画面反思。
 
-**怎样算分？** 完整达成目标计为通过。平均过程分给 20 题相同权重，也计入部分完成的步骤。例如 G02 先取到金币得 0.5 分，再过线得 1 分。
+**怎样算分？** 完整达成目标计为通过。平均过程分给 20 题相同权重，也计入部分完成的步骤。例如 G02 取到金币记 0.5 分，随后过线记满 1 分。
 
-在仓库根目录运行 `python3 benchmarks/smb1/score.py`，即可离线复算 531 次归档尝试，无需 ROM 或模型密钥。[完整 Benchmark 规范](benchmarks/smb1/README.md) · [20 题清单](benchmarks/smb1/cases.json) · [逐次原始记录](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
+</details>
+
+在仓库根目录运行 `python3 benchmarks/smb1/score.py`，即可用逐帧事件离线复算 531 次尝试（300 次单跑、65 次额外独立重试、166 次 Harness），无需 ROM 或模型密钥。重新调用模型还需补齐原运行器、模拟器版本、存档标定和模型生成参数。[复现资料的范围](benchmarks/smb1/README.md#复现资料的范围) · [完整 Benchmark 规范](benchmarks/smb1/README.md) · [20 题清单](benchmarks/smb1/cases.json) · [逐次原始记录](benchmarks/smb1/results/2026-12-02/attempts.jsonl.gz)
 
 ### 单次裸跑成绩
 
 15 个模型各尝试 20 道公开短任务，每题一次。gpt-6.2-astra 和 gemini-4-neon 均通过 13 题，平均过程分分别为 69.2% 和 66.7%。
 
-![15 个模型的单次裸跑通过题数和平均过程分](docs/media/smb1-v2/single-attempt.svg)
+![15 个模型的单次裸跑通过题数和平均过程分](docs/media/smb1-v2/single-attempt-zh.svg)
 
 <details>
 <summary>全部 15 个模型的单次成绩</summary>
@@ -115,19 +123,24 @@ py -3.12 -m venv .venv
 
 </details>
 
-### Harness 通过题数提升的模型
+### Harness 与独立重试对照
 
-单次成绩前五名参加了同预算对照，每题最多尝试三次。两个模型使用 Harness 后比裸跑 Best-of-3 通过更多题目：gpt-6.2-astra 从 13 题增至 18 题，gemini-4-carbon 从 16 题增至 17 题。[全部 5 个模型的对照结果](benchmarks/smb1/README.md#结果)
+单次成绩前五名采用相同预算，每题最多三次。与裸跑 Best-of-3 相比，Harness 让两个模型多通过题目，一个持平，两个减少。gpt-6.2-astra 从 13 题增至 18 题，其中四道新增通过题为多步规划。gpt-6.2-sol 从 16 题降至 12 题。
 
-![同预算下，Astra 多通过 5 题，Carbon 多通过 1 题](docs/media/smb1-v2/harness-beats-bare.svg)
+本次 Harness 是实验专用的视觉控制循环，尚未并入 Play 运行时。框架的跨局经验收益将单独评测。[路线图](#路线图)
+
+![五个模型的单次裸跑、独立重试与 Harness 通过题数](docs/media/smb1-v2/top5-zh.svg)
 
 <details>
-<summary>查看这 2 个模型的同预算成绩</summary>
+<summary>查看五个模型的同预算成绩</summary>
 
-| 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对 Best-of-3 |
+| 模型 | 单次裸跑 | 裸跑 Best-of-3 | Harness（最多 3 次） | Harness 相对独立重试 |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 13/20 | 13/20 | 18/20 | +5 |
 | gemini-4-carbon | 12/20 | 16/20 | 17/20 | +1 |
+| gpt-6.1-terra | 12/20 | 14/20 | 14/20 | 0 |
+| gemini-4-neon | 13/20 | 18/20 | 16/20 | −2 |
+| gpt-6.2-sol | 12/20 | 16/20 | 12/20 | −4 |
 
 </details>
 
@@ -139,7 +152,7 @@ py -3.12 -m venv .venv
 
 ## 游戏参考
 
-动图展示成功片段。右栏列出接入时可参考的控制层，以及原始录屏中的成功与失败结果。括号内为片段时长。
+动图展示成功片段。右栏列出可参考的控制层、成功与失败的完整录像及片段时长。
 
 <table width="100%">
   <thead><tr>
@@ -158,8 +171,8 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/LightEnding/autoSpire">autoSpire</a><br>
-      成功 · 第 33 层击败首领，进入选牌（26 秒）。<br>
-      失败 · 第 48 层首领战败（28 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33.mp4">成功</a> · 第 33 层击败首领，进入选牌（26 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/slay-the-spire-2-floor-33-failure.mp4">失败</a> · 第 48 层首领战败（28 秒）。
     </td>
   </tr>
   <tr>
@@ -172,8 +185,8 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/tungyee/overcooked-ai-teammate/tree/main/plugin">CoChef</a><br>
-      成功 · 2-5 关双人协作，483 分（16 秒）。<br>
-      失败 · 同关厨房起火，−65 分（16 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5.mp4">成功</a> · 2-5 关双人协作，483 分（16 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/overcooked-2-level-2-5-failure.mp4">失败</a> · 同关厨房起火，−65 分（16 秒）。
     </td>
   </tr>
   <tr>
@@ -186,8 +199,8 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/masonan777/Daves-the-Diver-Coop-Mod/tree/main/src">Daves the Divers</a><br>
-      成功 · 水下捕获大鱼（12 秒）。<br>
-      失败 · 氧气耗尽，潜水结束（24 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing.mp4">成功</a> · 水下捕获大鱼（12 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/dave-the-diver-fishing-failure.mp4">失败</a> · 氧气耗尽，潜水结束（24 秒）。
     </td>
   </tr>
   <tr>
@@ -200,8 +213,8 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/scripthookvdotnet/scripthookvdotnet">Script&#8203;HookV&#8203;DotNet</a><br>
-      成功 · 「冰毒迷宫」任务通过（43 秒）。<br>
-      失败 · 同任务中角色阵亡（39 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze.mp4">成功</a> · 「冰毒迷宫」任务通过（43 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/gta-v-crystal-maze-failure.mp4">失败</a> · 同任务中角色阵亡（39 秒）。
     </td>
   </tr>
   <tr>
@@ -214,8 +227,8 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/BAAI-Agents/Cradle/tree/main/cradle/environment/rdr2">Cradle · RDR2</a><br>
-      成功 · 从山脊跃上行驶的火车（30 秒）。<br>
-      失败 · 从同一山脊起跳，跌落铁轨（28 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump.mp4">成功</a> · 从山脊跃上行驶的火车（30 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/rdr2-train-jump-failure.mp4">失败</a> · 从同一山脊起跳，跌落铁轨（28 秒）。
     </td>
   </tr>
   <tr>
@@ -228,21 +241,19 @@ py -3.12 -m venv .venv
     </td>
     <td width="36%">
       <a href="https://github.com/Guikingone/WkMCP/tree/main/live-bridge/CETBridge">WkMCP · CETBridge</a><br>
-      成功 · 提前下车，步行抵达丽姿酒吧（43 秒）。<br>
-      失败 · 驾车前往时撞车，角色死亡（30 秒）。
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar.mp4">成功</a> · 提前下车，步行抵达丽姿酒吧（43 秒）。<br>
+      <a href="https://github.com/Coolnextai/RSIGames-Play/releases/download/media-v1/cyberpunk-2077-lizzies-bar-failure.mp4">失败</a> · 驾车前往时撞车，角色死亡（30 秒）。
     </td>
   </tr>
   </tbody>
 </table>
 
-六款商业游戏中，优先接入《杀戮尖塔 2》。超级马力欧兄弟的 20 题成绩与逐帧数据见 [smb1-v2 评测](benchmarks/smb1/README.md)。
-
-评测任务需能程序化复位、自动判定成功、固定版本，并由第三方复现。商业游戏在展示赛道单列。[完整游戏参考](docs/games.md)
+六款商业游戏用于实机展示，优先接入《杀戮尖塔 2》。进入评测排名的任务需能程序化复位、自动判定成功、固定版本，并可由第三方复现。[完整游戏参考](docs/games.md) · [马力欧评测](benchmarks/smb1/README.md)
 
 ## 路线图
 
 - **框架** · 开展首个跨局经验收益对照实验，记录新布局上的成功与退化。
-- **评测** · v3 引入独立封存场景、基线锚点、每题五局、按题计算区间和手柄回放核验。整关与实时赛道后续接入。
+- **评测** · v3 优先开源 SMB1 运行器并发布存档标定，再引入独立封存场景、基线锚点、每题五局、按题计算区间和手柄回放核验。整关与实时赛道后续接入。
 - **游戏** · 优先接入《杀戮尖塔 2》，再用有途中回执的持续动作适配实时游戏。
 
 ## 参与贡献
@@ -264,4 +275,4 @@ node --test tests/test_*.mjs
 
 ## 许可与鸣谢
 
-[Apache License 2.0](LICENSE)。[依赖许可](docs/licenses/) · 感谢 [@JunyeZzzz](https://github.com/JunyeZzzz) 和 [@belfiore04](https://github.com/belfiore04).
+[Apache License 2.0](LICENSE)。[依赖许可](docs/licenses/) · 感谢 [@JunyeZzzz](https://github.com/JunyeZzzz) 和 [@belfiore04](https://github.com/belfiore04)。
