@@ -125,10 +125,14 @@ def score_suite(suite, results, baseline=None):
         comparison = summarize(baseline["configuration"], cases, baseline_episodes)
         report["baseline"] = comparison
         paired = episodes.keys() & baseline_episodes.keys()
-        gained = sum(episodes[key]["outcome"] == "success" and baseline_episodes[key]["outcome"] != "success" for key in paired)
-        lost = sum(episodes[key]["outcome"] != "success" and baseline_episodes[key]["outcome"] == "success" for key in paired)
+        verified = {key for key in paired
+                    if episodes[key]["outcome"] in VERIFIED_OUTCOMES
+                    and baseline_episodes[key]["outcome"] in VERIFIED_OUTCOMES}
+        gained = sum(episodes[key]["outcome"] == "success" and baseline_episodes[key]["outcome"] != "success" for key in verified)
+        lost = sum(episodes[key]["outcome"] != "success" and baseline_episodes[key]["outcome"] == "success" for key in verified)
         report["comparison"] = {
-            "matched_cases": len(paired), "gained_successes": gained, "lost_successes": lost,
+            "matched_cases": len(paired), "verified_pairs": len(verified),
+            "gained_successes": gained, "lost_successes": lost,
             "dimension_deltas": {
                 metric: round(candidate["dimensions"][metric] - comparison["dimensions"][metric], 4)
                 for metric in candidate["dimensions"]
