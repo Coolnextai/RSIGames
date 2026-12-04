@@ -1,0 +1,4 @@
+# These files are hashed byte for byte by the published acceptance record.
+acceptance/protocol.md -text
+acceptance/round1-seeds.revealed.json -text
+freeze/freeze.json -text
