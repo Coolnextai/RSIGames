@@ -44,3 +44,11 @@
 ## 原始记录
 
 每局的输入、原生帧记录和日志不放进仓库，作为 Release [`cairnfall-parity-v2-data`](https://github.com/Coolnextai/RSIGames-Play/releases/tag/cairnfall-parity-v2-data) 的附件发布（压缩后约 8 MB）。游戏副本和学习层读到的游戏源码不在任何发布内容里。
+
+解压后，在仓库根目录运行以下命令（Linux 或 macOS，Python 3.12）：
+
+```sh
+python experiments/cairnfall/audit_acceptance.py /path/to/cairnfall-parity-v2-raw
+```
+
+命令复用实验的终局验证逻辑，核对公开的 30 个种子，并根据保留的终局状态、引擎日志和原生日志重算结果。预期为 28 胜、2 负。此检查不会启动游戏、调用模型或证明种子承诺的公布时间。

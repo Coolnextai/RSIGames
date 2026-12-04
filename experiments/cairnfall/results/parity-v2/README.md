@@ -44,3 +44,15 @@ In training, Morok, Ghaer, Korvath, Umbra, Kaelum and Zheryx were each lost at l
 ## Raw records
 
 Per-game inputs, native frame records and logs are not in the repository. They are published as an asset of the Release [`cairnfall-parity-v2-data`](https://github.com/Coolnextai/RSIGames-Play/releases/tag/cairnfall-parity-v2-data) (about 8 MB compressed). Neither the game copy nor the game source the learner read is in any published file.
+
+After extracting the archive, reuse the live experiment's terminal verifier to
+audit all 30 acceptance games offline (Python 3.12 on Linux or macOS):
+
+```sh
+python experiments/cairnfall/audit_acceptance.py /path/to/cairnfall-parity-v2-raw
+```
+
+Run from the repository root. The command checks the exact revealed seed set
+and rebuilds each published result from the saved terminal view, original
+engine log and native journal. Expect 28 victories and 2 wipes. It does not
+run the game, call a model or prove when the recorded commitment was published.
