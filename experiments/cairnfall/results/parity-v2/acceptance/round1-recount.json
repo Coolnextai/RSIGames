@@ -1,0 +1,44 @@
+{
+  "games": 30,
+  "wins_C": 28,
+  "bar": 20,
+  "passes_bar": true,
+  "losses": [
+    {
+      "seed": 678328696,
+      "outcome": "wipe",
+      "tick": 7519,
+      "hits": 11,
+      "boss_hp_fraction": 0.0949602577873256
+    },
+    {
+      "seed": 3741414373,
+      "outcome": "wipe",
+      "tick": 10010,
+      "hits": 12,
+      "boss_hp_fraction": 0.11985929108485496
+    }
+  ],
+  "games_with_problems": [],
+  "ledger_disagreements": [],
+  "side_effects_candidate_only": {
+    "median_boss_hp_fraction": 0.0,
+    "hits_per_game_mean": 7.3,
+    "model_commands_per_game_mean": 49.5,
+    "tick_limit_games": 0,
+    "command_kinds_total": {
+      "reserve_90": 1430,
+      "approach": 5,
+      "reserve_30": 10,
+      "dodge_right": 3,
+      "basic_attack": 9,
+      "skill_3": 3,
+      "skill_2": 9,
+      "dodge_left": 11,
+      "skill_0": 2,
+      "counter": 1,
+      "retreat": 1
+    },
+    "decision_to_input_p95": "not recomputed: needs the GameAgent worker traces"
+  }
+}

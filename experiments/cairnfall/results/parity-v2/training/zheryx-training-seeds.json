@@ -1,0 +1,28 @@
+{
+ "campaign": "parity-v2",
+ "seeds": [
+  1269232665,
+  461233905,
+  287446582,
+  3574499245,
+  959224755,
+  2045098851,
+  3161625893,
+  809308401,
+  2439513151,
+  1432242977,
+  1802449328,
+  836411029,
+  2583617339,
+  3836721055,
+  68073355,
+  971475794
+ ],
+ "auditor_confirmed_disjoint": true,
+ "cleared_by": "Claude (operator/auditor)",
+ "cleared_utc": "2026-12-03T03:41:08.891003+00:00",
+ "checks": [
+  "not in sealed holdout set (commitment e6f35e57\u2026)",
+  "outside 125601\u2013125630"
+ ]
+}

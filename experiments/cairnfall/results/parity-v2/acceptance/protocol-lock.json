@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "d110eb3eba52e8d7324a43b3643450237cbb289517d27f36ef80e86a36a6f877",
+  "version": "2.1",
+  "locked_by": "Claude (operator)",
+  "note": "v2.0 per user decisions 2026-12-02",
+  "previous": {
+    "version": "2.0",
+    "sha256": "4b993d70f9f49be1221730826dad18538e2643ebd6bdab71d2fcd5c81d06ebb1"
+  },
+  "round1_commitment": "1b0e876d0c9c23803d931e807285a9aaffce187d1de50dd652daab7e95b4a221"
+}
