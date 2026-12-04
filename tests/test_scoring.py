@@ -9,7 +9,7 @@ def case(case_id, split, *, game="example", task="dispatch"):
 
 
 def episode(case_id, outcome="success", actions=4):
-    if outcome == "runtime_timeout":
+    if outcome in {"runtime_timeout", "runtime_error"}:
         return dict(case_id=case_id, outcome=outcome, reason="No response from runtime")
     return dict(case_id=case_id, outcome=outcome, evidence=f"receipts/{case_id}.json",
                 native_actions=actions, elapsed_ms=2000)
@@ -31,8 +31,26 @@ class ScoringTest(unittest.TestCase):
                          dict(completion=50, reliability=100, efficiency=50, generalization=100))
         self.assertEqual(report["baseline"]["outcomes"]["runtime_timeout"], 1)
         paired = report["comparison"]
-        self.assertEqual((paired["matched_cases"], paired["gained_successes"], paired["lost_successes"]), (3, 2, 1))
+        self.assertEqual((paired["matched_cases"], paired["verified_pairs"],
+                          paired["gained_successes"], paired["lost_successes"]), (3, 2, 1, 1))
         self.assertEqual(paired["dimension_deltas"]["generalization"], 100)
+
+    def test_infrastructure_outcomes_are_not_paired_wins_or_losses(self):
+        candidate = results(episode("s1"), episode("s2", "runtime_timeout"), episode("h", "failure"))
+        baseline = results(episode("s1", "runtime_error"), episode("s2"), episode("h"), label="baseline")
+        report = score_suite(self.suite, candidate, baseline)
+        comparison = report["comparison"]
+        self.assertEqual((comparison["matched_cases"], comparison["verified_pairs"],
+                          comparison["gained_successes"], comparison["lost_successes"]), (3, 1, 0, 1))
+        for side in ("candidate", "baseline"):
+            self.assertAlmostEqual(report[side]["dimensions"]["reliability"], 66.6667)
+
+    def test_verified_budgets_still_count_as_paired_changes(self):
+        candidate = results(episode("s1"), episode("s2", "action_budget", 12), episode("h"))
+        baseline = results(episode("s1", "action_budget", 12), episode("s2"), episode("h"), label="baseline")
+        comparison = score_suite(self.suite, candidate, baseline)["comparison"]
+        self.assertEqual((comparison["matched_cases"], comparison["verified_pairs"],
+                          comparison["gained_successes"], comparison["lost_successes"]), (3, 3, 1, 1))
 
     def test_equal_weighting_by_task_and_game(self):
         cases = [case(f"s{i}", "standard") for i in range(6)] + [case("h", "holdout")]

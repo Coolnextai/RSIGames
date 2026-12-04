@@ -49,3 +49,9 @@
 python3 benchmarks/score.py suite.json results.json
 python3 benchmarks/score.py suite.json results.json --baseline baseline.json
 ```
+
+`matched_cases` counts cases recorded on both sides. `verified_pairs` counts those
+with a verified game outcome on both sides, and is the denominator for
+`gained_successes` and `lost_successes`. Runtime errors, timeouts and interruptions
+remain visible in each arm's outcomes and reliability, not as paired gameplay wins
+or losses.
