@@ -2,7 +2,7 @@
 
 # RSIGames-Play：跨局自我改进的开源打游戏智能体框架
 
-[![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
+[![Verify](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml/badge.svg)](https://github.com/Coolnextai/RSIGames-Play/actions/workflows/verify.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![Node 24+](https://img.shields.io/badge/Node-24%2B-339933) [![Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE) [![加入 Discord 社区](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2F2MECXbC6Q%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&suffix=%20online&label=Chat%20on%20Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/2MECXbC6Q)
 
 [English](README.md) · **简体中文**
 
