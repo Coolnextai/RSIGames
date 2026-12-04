@@ -13,35 +13,43 @@ from contextlib import closing
 
 def read_trace(trace):
     """Use observations and action-tool events only, never model prompts."""
-    observations = {}
+    observations = []
+    prefetched = {}
+    ended = set()
     pending = {}
     commands = []
     with closing(sqlite3.connect(trace.resolve(strict=True).as_uri() + "?mode=ro", uri=True)) as db:
         events = db.execute(
             "SELECT seq, run_id, phase, summary, detail FROM events "
-            "WHERE phase IN ('prefetch_end', 'tool_start', 'tool_end', 'round_end') ORDER BY seq"
+            "WHERE phase IN ('prefetch_end', 'tool_start', 'action_basis', 'tool_end', 'round_end') ORDER BY seq"
         )
         for seq, run_id, phase, raw_summary, raw_detail in events:
             summary, detail = json.loads(raw_summary), json.loads(raw_detail) or {}
             if phase == "prefetch_end":
-                observations[run_id] = {"event": seq, "view": detail["observation"]}
+                prefetched[run_id] = seq
+                observations.append((run_id, {"event": seq, "view": detail["observation"]}))
                 continue
-            if phase == "round_end" and run_id in observations:
-                observations[run_id]["ended"] = True
+            if phase == "round_end":
+                ended.add(run_id)
                 continue
             if summary.get("tool") != "game_schedule" or not summary.get("call_id"):
                 continue
             key = (run_id, summary["call_id"])
             if phase == "tool_start":
-                basis = observations.get(run_id, {})
                 arguments = detail.get("arguments", {})
-                pending[key] = {"submission_event": seq, "observation_event": basis.get("event"),
+                pending[key] = {"submission_event": seq, "observation_event": prefetched.get(run_id),
                                 "selection": {key: arguments[key] for key in ("action", "choice") if key in arguments}}
+            elif phase == "action_basis" and key in pending:
+                observations.append((run_id, {"event": seq, "view": detail["observation"]}))
+                pending[key]["observation_event"] = seq
             elif phase == "tool_end" and key in pending:
                 request = pending.pop(key)
                 receipt = {name: value for name, value in detail.items() if name != "task"}
                 commands.append({**request, "receipt_event": seq, "receipt": receipt})
-    return {"observations": list(observations.values()), "commands": commands,
+    for run_id, observation in observations:
+        if run_id in ended:
+            observation["ended"] = True
+    return {"observations": [observation for _, observation in observations], "commands": commands,
             "unconfirmed_submissions": list(pending.values())}
 
 
