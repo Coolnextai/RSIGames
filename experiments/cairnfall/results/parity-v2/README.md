@@ -43,4 +43,4 @@ In training, Morok, Ghaer, Korvath, Umbra, Kaelum and Zheryx were each lost at l
 
 ## Raw records
 
-Per-game inputs, native frame records and logs are not in the repository. They will be published separately as a GitHub Release asset (about 8 MB compressed). Neither the game copy nor the game source the learner read is in any published file.
+Per-game inputs, native frame records and logs are not in the repository. They are published as an asset of the Release [`cairnfall-parity-v2-data`](https://github.com/Coolnextai/RSIGames-Play/releases/tag/cairnfall-parity-v2-data) (about 8 MB compressed). Neither the game copy nor the game source the learner read is in any published file.

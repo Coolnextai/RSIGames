@@ -43,4 +43,4 @@
 
 ## 原始记录
 
-每局的输入、原生帧记录和日志不放进仓库，会作为 GitHub Release 附件单独发布（压缩后约 8 MB）。游戏副本和学习层读到的游戏源码不在任何发布内容里。
+每局的输入、原生帧记录和日志不放进仓库，作为 Release [`cairnfall-parity-v2-data`](https://github.com/Coolnextai/RSIGames-Play/releases/tag/cairnfall-parity-v2-data) 的附件发布（压缩后约 8 MB）。游戏副本和学习层读到的游戏源码不在任何发布内容里。
