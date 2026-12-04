@@ -4,10 +4,15 @@ from collections import defaultdict
 
 def derive_rules(steps, *, game, version, training_ids, feature):
     """Compare an action-only explanation with a rule conditioned on the visible tile."""
+    training_ids = list(training_ids)
+    allowed_episodes = set(training_ids)
     evidence = defaultdict(list)
     safe_counts = defaultdict(int)
     first_counterexample = {}
     for tile, action, loss, receipt in steps:
+        episode = receipt["episode"]
+        if episode not in allowed_episodes:
+            raise ValueError(f"Receipt from undeclared training episode: {episode!r}")
         if loss:
             evidence[tile, action].append(receipt)
         else:
@@ -32,5 +37,5 @@ def derive_rules(steps, *, game, version, training_ids, feature):
             condition = {feature: tile} if feature == "front_tile" else {"when": {feature: tile}}
             rules.append({**condition, "action": action, "observed_outcome": "immediate_loss",
                           "evidence": observations, "counterexamples": counterexamples})
-    knowledge = dict(version=version, game=game, training_episodes=list(training_ids), rules=rules)
+    knowledge = dict(version=version, game=game, training_episodes=training_ids, rules=rules)
     return knowledge, revisions
