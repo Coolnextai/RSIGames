@@ -16,7 +16,7 @@
 
 按题集公布成功条件、允许的重试次数、部分完成的计分方法和汇总分母。报告每题各次尝试及缺失原因，区分游戏失败、预算耗尽、模型输出无效和基础设施故障。把模型重试与故障补跑分别登记。
 
-当前的[马力欧整关评测](../README.zh-CN.md#马力欧实时整关评测)报告同关复测和跨关测试，[逐局索引与计分核验](../benchmarks/smb1-world-1-1/README.md)注明模型角色、预算和缺失字段。
+当前的[马力欧整关评测](https://github.com/Coolnextai/RSIGames-PlayBench/blob/main/benchmarks/smb1-world-1-1/results.zh-CN.md)报告同关复测和跨关测试，[逐局索引与计分核验](../benchmarks/smb1-world-1-1/README.md)注明模型角色、预算和缺失字段。
 
 [历史短任务题集 smb1-v2](../benchmarks/smb1/README.md) 在 20 道公开短任务上报告通过题数与平均过程分。独立重试和 Harness 使用相同的尝试上限。历史通用场景评分器保留其原始口径，用于复算已有清单。
 
