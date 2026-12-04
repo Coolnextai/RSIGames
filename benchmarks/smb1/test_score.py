@@ -20,8 +20,17 @@ class PublicV2(unittest.TestCase):
         self.assertEqual(len(expected), 25)
         with (RESULTS / "recordings.csv").open(encoding="utf-8", newline="") as f:
             clips = list(csv.DictReader(f))
-        self.assertEqual(len(clips), len(records))
-        self.assertEqual({r["video"] for r in clips}, {r["video"] for r in records})
+        indexed = Counter(
+            (r["model"], r["arm"], r["case"], int(r["attempt"]),
+             r["outcome"], float(r["progress"]), r["video"])
+            for r in clips
+        )
+        verified = Counter(
+            (r["model"], r["arm"], r["case"], r["attempt"],
+             r["recorded"]["outcome"], r["recorded"]["progress"], r["video"])
+            for r in records
+        )
+        self.assertEqual(indexed, verified, "recording index differs from verified attempts")
 
     def test_case_manifest(self):
         expected = {f"{group}{n:02d}" for group in "JHGPR" for n in range(1, 5)}
