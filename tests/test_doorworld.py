@@ -182,3 +182,23 @@ class UnlockDoorTest(unittest.TestCase):
         state = exchange(self.adapter, self.root)
         self.assertTrue(state["ready"])
         self.assertFalse(any(a["id"].startswith(self.adapter.UNLOCK_DOOR) for a in state["actions"]))
+
+    def test_unlock_fits_budget_with_a_different_key_approach(self):
+        run = dict(name="door-test", game="MiniGrid-DoorKey-6x6-v0", seed=4,
+                   limit=6, routes=True, steps=[])
+        write_json(self.episode, run)
+        short = exchange(self.adapter, self.root)
+        self.assertFalse(any(a["id"].startswith(self.adapter.UNLOCK_DOOR) for a in short["actions"]))
+
+        run["limit"] = 7
+        write_json(self.episode, run)
+        state = exchange(self.adapter, self.root)
+        unlocks = [a for a in state["actions"] if a["id"].startswith(self.adapter.UNLOCK_DOOR)]
+        self.assertEqual(len(unlocks), 1)
+        self.assertEqual(unlocks[0]["immediate_effect"]["input_count"], 7)
+        intent = request(state, unlocks[0]["id"], "unlock-in-seven")
+        receipt = exchange(self.adapter, self.root, intent)
+        self.assertEqual(receipt["status"], "completed")
+        self.assertEqual(len(receipt["native_actions"]), 7)
+        self.assertEqual(receipt["after"]["front_tile"], "O")
+        self.assertEqual(exchange(self.adapter, self.root, intent), receipt)

@@ -224,22 +224,26 @@ def change_tile(rows, tile, mark):
     return (*rows[:y], row[:x] + mark + row[x+1:], *rows[y+1:])
 
 
-def path_to_face(rows, start, target):
-    return route_options(start, lambda pose: neighbors(rows, pose, ".O"),
-                         {"target": facing_poses(rows, *target, ".O")}, with_path=True)["target"]
-
-
 def route_with_key(rows, pose, door, key):
-    prefix = ()
-    if key is not None:
-        path = path_to_face(rows, pose, key)
-        if path is None:
-            return None
-        prefix = (*path["steps"], "pickup")
-        pose = path["arrival"]
-        rows = change_tile(rows, key, ".")
-    approach = path_to_face(rows, pose, door)
-    return (*prefix, *approach["steps"], "toggle") if approach else None
+    # The nearest pickup pose can leave the agent facing away from the door.
+    # Search both sides of the pickup in one route, charging one input for it.
+    carrying = key is None
+    cleared = rows if carrying else change_tile(rows, key, ".")
+    pickup_poses = set() if carrying else set(facing_poses(rows, *key, ".O"))
+    door_poses = set(facing_poses(cleared, *door, ".O"))
+
+    def moves(state):
+        head, has_key = state
+        if has_key and head in door_poses:
+            yield "toggle", "opened"
+            return
+        if not has_key and head in pickup_poses:
+            yield "pickup", (head, True)
+        for action, child in neighbors(cleared if has_key else rows, head, ".O"):
+            yield action, (child, has_key)
+
+    route = route_options((pose, carrying), moves, {"door": ["opened"]}, with_path=True)["door"]
+    return route["steps"] if route else None
 
 
 def adjacent_placements(rows, pose, empty):
