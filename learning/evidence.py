@@ -13,35 +13,64 @@ from contextlib import closing
 
 def read_trace(trace):
     """Use observations and action-tool events only, never model prompts."""
-    observations = {}
+    observations = []
+    prefetched = {}
+    ended = set()
     pending = {}
+    awaiting_receipt = {}
     commands = []
     with closing(sqlite3.connect(trace.resolve(strict=True).as_uri() + "?mode=ro", uri=True)) as db:
         events = db.execute(
             "SELECT seq, run_id, phase, summary, detail FROM events "
-            "WHERE phase IN ('prefetch_end', 'tool_start', 'tool_end', 'round_end') ORDER BY seq"
+            "WHERE phase IN ('prefetch_end', 'tool_start', 'action_basis', 'tool_end', 'round_end') ORDER BY seq"
         )
         for seq, run_id, phase, raw_summary, raw_detail in events:
             summary, detail = json.loads(raw_summary), json.loads(raw_detail) or {}
-            if phase == "prefetch_end":
-                observations[run_id] = {"event": seq, "view": detail["observation"]}
+            call_id = summary.get("call_id")
+            key = (run_id, call_id)
+            scheduled = summary.get("tool") == "game_schedule" and bool(call_id)
+            if phase == "prefetch_end" or (phase == "action_basis" and scheduled and key in pending):
+                if phase == "prefetch_end":
+                    prefetched[run_id] = seq
+                else:
+                    pending[key]["observation_event"] = seq
+                view = detail["observation"]
+                observations.append((run_id, {"event": seq, "view": view}))
+                last = view.get("last_result") or {}
+                identity = last.get("session"), last.get("id")
+                command = awaiting_receipt.get(identity)
+                if (command is not None and identity[0] == view.get("session")
+                        and last.get("status") in ("completed", "failed", "cancelled", "rejected")
+                        and not last.get("awaiting_effect")):
+                    submitted = command["receipt"]
+                    effect = last.get("effect_outcome")
+                    if (last.get("action", submitted["action"]) == submitted["action"]
+                            and (last["status"] != "completed" or not effect or effect.get("state") == "completed")):
+                        command.update(submission_receipt=submitted, submission_receipt_event=command["receipt_event"],
+                                       receipt={"action": submitted["action"], **last}, receipt_event=seq)
+                        del awaiting_receipt[identity]
                 continue
-            if phase == "round_end" and run_id in observations:
-                observations[run_id]["ended"] = True
+            if phase == "round_end":
+                ended.add(run_id)
                 continue
-            if summary.get("tool") != "game_schedule" or not summary.get("call_id"):
+            if not scheduled:
                 continue
-            key = (run_id, summary["call_id"])
             if phase == "tool_start":
-                basis = observations.get(run_id, {})
                 arguments = detail.get("arguments", {})
-                pending[key] = {"submission_event": seq, "observation_event": basis.get("event"),
+                pending[key] = {"submission_event": seq, "observation_event": prefetched.get(run_id),
                                 "selection": {key: arguments[key] for key in ("action", "choice") if key in arguments}}
             elif phase == "tool_end" and key in pending:
                 request = pending.pop(key)
                 receipt = {name: value for name, value in detail.items() if name != "task"}
-                commands.append({**request, "receipt_event": seq, "receipt": receipt})
-    return {"observations": list(observations.values()), "commands": commands,
+                command = {**request, "receipt_event": seq, "receipt": receipt}
+                commands.append(command)
+                if (receipt.get("status") in ("accepted", "running")
+                        and all(receipt.get(field) for field in ("id", "session", "action"))):
+                    awaiting_receipt[receipt["session"], receipt["id"]] = command
+    for run_id, observation in observations:
+        if run_id in ended:
+            observation["ended"] = True
+    return {"observations": [observation for _, observation in observations], "commands": commands,
             "unconfirmed_submissions": list(pending.values())}
 
 

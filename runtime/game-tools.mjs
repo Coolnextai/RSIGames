@@ -103,6 +103,7 @@ export default function gameTools(pi) {
   const environment = createEnvironmentBridge();
   const exchange = request => environment.call(request);
   let observation, actionSubmitted, requestId, initialSession, initialParent, initialGoal, initialGoalId, priorGoalResult, findings, currentTask;
+  let prefetchedObservation;
   let batchDecides, readOnlyBatches, initialSituation, situationChange, initialViewer, viewerAnswered;
   const viewerReply = Type.Optional(Type.String({ minLength: 1, maxLength: 240,
     description: '给最新未答复观众的简短回复。游戏回执确认后才能说操作成功。' }));
@@ -172,6 +173,7 @@ export default function gameTools(pi) {
     choiceIds.length = 0;
     batchDecides = false;
     readOnlyBatches = 0;
+    prefetchedObservation = observation;
     trace.write('prefetch_start', {}, null, round.run_id, round.read_started);
     trace.write('prefetch_end', { duration_ms: round.read_ms }, { observation, situation_change: situationChange },
       round.run_id, round.read_finished);
@@ -306,7 +308,7 @@ export default function gameTools(pi) {
       task: taskUpdate, viewer_reply: viewerReply,
     }, { additionalProperties: false }),
     executionMode: 'sequential',
-    async execute(_callId, { action, choice, radius_m, subgoal, task, viewer_reply }) {
+    async execute(callId, { action, choice, radius_m, subgoal, task, viewer_reply }) {
       const reject = reason => ({ ...result({ action: action ?? choice, status: 'rejected', reason }), terminate: true });
       if (actionSubmitted) return reject('action_already_submitted');
       if (!observation?.ready || observation.session !== initialSession || observation.goal !== initialGoal ||
@@ -333,6 +335,8 @@ export default function gameTools(pi) {
       if (observation.pending) intent.parent_id = observation.pending.id;
       if (radius_m !== undefined) intent.radius_m = radius_m;
       if (subgoal) intent.subgoal = subgoal;
+      const roundBasis = prefetchedObservation;
+      let dispatchBasis = observation;
       try {
         let receipt = await exchange(intent);
         if (receipt.status === 'rejected' && receipt.reason === 'observation_changed' &&
@@ -345,7 +349,11 @@ export default function gameTools(pi) {
               fresh.situation?.key === initialSituation && fresh.pending?.id === initialParent &&
               JSON.stringify(sameChoice) === JSON.stringify(chosen)) {
             receipt = await exchange({ ...intent, revision: fresh.revision });
+            dispatchBasis = fresh;
           }
+        }
+        if (dispatchBasis !== roundBasis) {
+          trace.write('action_basis', { tool: 'game_schedule', call_id: callId }, { observation: dispatchBasis });
         }
         const accepted = ['accepted', 'running', 'completed'].includes(receipt.status);
         return { ...result({ action: actionId, ...receipt, task: accepted ? task : undefined,
