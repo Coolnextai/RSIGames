@@ -1,0 +1,285 @@
+{
+  "suite_id": "screenshot-choice-pilot-v1",
+  "models": {
+    "qwen3-vl-4b": {
+      "peak_mib": 9160
+    },
+    "qwen4-35b-a3b": {
+      "peak_mib": 22450
+    }
+  },
+  "cases": [
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000004",
+      "order": "original",
+      "image_sha256": "393dbd9225de661545edd171caeeb6dfdb2db602a3ce978369365f9e2de27d69",
+      "gold": "C",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "C",
+          "latency_s": 0.06355221598641947
+        },
+        "qwen4-35b-a3b": {
+          "reply": "C",
+          "latency_s": 0.1869257960061077
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000164",
+      "order": "original",
+      "image_sha256": "f515f80b6b48d7ce8fc76684f922c74022b6acf2ef188994d7cd4669935c3cc6",
+      "gold": "C",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "C. Fire at (720,490",
+          "latency_s": 0.19617034698603675
+        },
+        "qwen4-35b-a3b": {
+          "reply": "C",
+          "latency_s": 1.2116117110126652
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000524",
+      "order": "original",
+      "image_sha256": "e239f7740a80ec57d0e4ea8b1b0e69519c887bd121abc6dbbf555c6752ca5c82",
+      "gold": "B",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "A",
+          "latency_s": 0.06806242497987114
+        },
+        "qwen4-35b-a3b": {
+          "reply": "B",
+          "latency_s": 0.7947155759902671
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "frame": "000004",
+      "order": "original",
+      "image_sha256": "82f09b8bb2ab8700b97a42ad2e7288106f24d4c4199b2cb64ac538e8f3b69857",
+      "gold": "D",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "D",
+          "latency_s": 0.0694725310022477
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 3.239691736001987
+        }
+      }
+    },
+    {
+      "game": "cavebots",
+      "frame": "000004",
+      "order": "original",
+      "image_sha256": "fcc9f308b7f58b5822d48fcb564a35dcbe7107780ded551b36d8bea60672cce8",
+      "gold": "A",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "A",
+          "latency_s": 0.06748156901448965
+        },
+        "qwen4-35b-a3b": {
+          "reply": "A",
+          "latency_s": 3.6501859269919805
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000004",
+      "order": "original",
+      "image_sha256": "dbe8b9cb8f043701d245a19b7fbc0fa8e607b9db7aba960cb8dfba1a84dc3e17",
+      "gold": "B",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "B. Press Space",
+          "latency_s": 0.09947387399733998
+        },
+        "qwen4-35b-a3b": {
+          "reply": "B. Press Space",
+          "latency_s": 1.692743616993539
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000164",
+      "order": "original",
+      "image_sha256": "0751250a22f5edf5e703bb5dac2e2e315e579cd8ba568e4ce56f4647fb946dda",
+      "gold": "D",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "D. Keep current horizontal position",
+          "latency_s": 0.13281483700848185
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 0.5727222609857563
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000524",
+      "order": "original",
+      "image_sha256": "d1bb86a8a7e5b243a9616a5aa00b345db5412116b64144cb98295ac17ceacda6",
+      "gold": "A",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "A",
+          "latency_s": 0.07474075100617483
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 0.3549772609840147
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000004",
+      "order": "reversed",
+      "image_sha256": "393dbd9225de661545edd171caeeb6dfdb2db602a3ce978369365f9e2de27d69",
+      "gold": "B",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "B",
+          "latency_s": 0.06469551002373919
+        },
+        "qwen4-35b-a3b": {
+          "reply": "B. Click at (500,625",
+          "latency_s": 0.37597146700136364
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000164",
+      "order": "reversed",
+      "image_sha256": "f515f80b6b48d7ce8fc76684f922c74022b6acf2ef188994d7cd4669935c3cc6",
+      "gold": "B",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "B. Fire at (720,490",
+          "latency_s": 0.19565003900788724
+        },
+        "qwen4-35b-a3b": {
+          "reply": "B",
+          "latency_s": 0.2111152180004865
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": "000524",
+      "order": "reversed",
+      "image_sha256": "e239f7740a80ec57d0e4ea8b1b0e69519c887bd121abc6dbbf555c6752ca5c82",
+      "gold": "C",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "C. Fire at (658,355",
+          "latency_s": 0.19680787800461985
+        },
+        "qwen4-35b-a3b": {
+          "reply": "C",
+          "latency_s": 0.20259463801630773
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "frame": "000004",
+      "order": "reversed",
+      "image_sha256": "82f09b8bb2ab8700b97a42ad2e7288106f24d4c4199b2cb64ac538e8f3b69857",
+      "gold": "A",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "A",
+          "latency_s": 0.07191840201267041
+        },
+        "qwen4-35b-a3b": {
+          "reply": "A",
+          "latency_s": 0.5008024649869185
+        }
+      }
+    },
+    {
+      "game": "cavebots",
+      "frame": "000004",
+      "order": "reversed",
+      "image_sha256": "fcc9f308b7f58b5822d48fcb564a35dcbe7107780ded551b36d8bea60672cce8",
+      "gold": "D",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "D. Click at (500,375",
+          "latency_s": 0.1996224339818582
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 0.2800889670033939
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000004",
+      "order": "reversed",
+      "image_sha256": "dbe8b9cb8f043701d245a19b7fbc0fa8e607b9db7aba960cb8dfba1a84dc3e17",
+      "gold": "C",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "C. Press Space",
+          "latency_s": 0.09487374901073053
+        },
+        "qwen4-35b-a3b": {
+          "reply": "C",
+          "latency_s": 0.3019576540100388
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000164",
+      "order": "reversed",
+      "image_sha256": "0751250a22f5edf5e703bb5dac2e2e315e579cd8ba568e4ce56f4647fb946dda",
+      "gold": "A",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "C. Press Space",
+          "latency_s": 0.09474826499354094
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 0.1882961920055095
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": "000524",
+      "order": "reversed",
+      "image_sha256": "d1bb86a8a7e5b243a9616a5aa00b345db5412116b64144cb98295ac17ceacda6",
+      "gold": "D",
+      "answers": {
+        "qwen3-vl-4b": {
+          "reply": "D. Keep current horizontal position",
+          "latency_s": 0.12127159399096854
+        },
+        "qwen4-35b-a3b": {
+          "reply": "D",
+          "latency_s": 0.1847318510117475
+        }
+      }
+    }
+  ]
+}
